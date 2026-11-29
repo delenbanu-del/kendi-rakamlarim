@@ -204,7 +204,7 @@ input[type=range]{width:100%;accent-color:var(--koyu);height:32px}
   <button class="btn" id="btnBg">Hesapla</button>
   <div class="msg" id="m_bg"></div>
   <div class="res" id="r_bg"></div>
-  <div class="notes"><ul><li>Hesap aylık bileşiktir: yıllık oran ÷ 12 her ay uygulanır, katkı ay sonunda eklenir.</li><li>Oran, vergi, masraf ve enflasyon dahil değildir. Geçmiş getiri geleceği garanti etmez.</li></ul></div>
+  <div class="notes"><ul><li>Hesap aylık bileşiktir: yıllık oran aylık eşdeğer orana çevrilir, katkı ay sonunda eklenir.</li><li>Oran, vergi, masraf ve enflasyon dahil değildir. Geçmiş getiri geleceği garanti etmez.</li></ul></div>
 </div></section>
 
 <section id="latte" class="tool"><div class="card">
@@ -219,7 +219,7 @@ input[type=range]{width:100%;accent-color:var(--koyu);height:32px}
   <button class="btn" id="btnLt">Hesapla</button>
   <div class="msg" id="m_lt"></div>
   <div class="res" id="r_lt"></div>
-  <div class="notes"><ul><li>Fiyat sabit, oran sabit varsayılır; ikisi de gerçekte değişir. Getiri garanti değildir.</li><li>Birikim hesabı aylık bileşiktir (yıllık oran ÷ 12).</li><li>Kalori çevirisi yaklaşık bir kuraldır: 7.700 kcal ≈ 1 kg vücut yağı. Yılda 12 × ayda kaç günse o kadar latte sayılır.</li><li>Latte yerine kendi küçük harcamamızı yazabiliriz: fiyat ve kaloriyi değiştirelim.</li></ul></div>
+  <div class="notes"><ul><li>Fiyat sabit, oran sabit varsayılır; ikisi de gerçekte değişir. Getiri garanti değildir.</li><li>Birikim hesabı aylık bileşiktir (yıllık oran aylık eşdeğer orana çevrilir).</li><li>Kalori çevirisi yaklaşık bir kuraldır: 7.700 kcal ≈ 1 kg vücut yağı. Yılda 12 × ayda kaç günse o kadar latte sayılır.</li><li>Latte yerine kendi küçük harcamamızı yazabiliriz: fiyat ve kaloriyi değiştirelim.</li></ul></div>
 </div></section>
 
 <section id="kredi" class="tool"><div class="card">
@@ -382,7 +382,7 @@ const PQ=[
  ["Bize en yakın cümle hangisi?",[["“Dokunmayayım, dursun yerinde.”","K"],["“Herkes alıyorsa bir bildikleri vardır.”","T"],["“Ben piyasadan daha iyi bilirim.”","B"],["“Daha fazla, daha hızlı, hemen şimdi.”","A"]]]
 ];
 const PROF={
- K:{ad:'Muhafazakâr',tag:'En düşük risk iştahı',cum:'“Garanti olsun, dokunmayayım.”',acik:'Sermayeyi korumak bizim için her şeyin önünde. Dalgalanmadan kaçarken, hareketsiz kalmanın da (özellikle enflasyonda) sessiz bir bedeli olabileceğini gözden kaçırabiliriz.',bias:[['Kayıptan kaçınma','Kaybın acısı bizi felç edebilir; zarardakini satamayabiliriz.'],['Statüko yanlılığı','“Dursun yerinde” deyip hiçbir şeyi değiştirmeme eğilimi.'],['Sahiplik etkisi','Elimizdekine olduğundan fazla değer biçebiliriz.']],soru:['Hareketsiz kalmanın bedeli ne olabilir?','Küçük, otomatik ve düşük riskli bir adım neye benzerdi?','Yılda bir kez gözden geçirme tarihimiz ne zaman?']},
+ K:{ad:'Koruyucu',tag:'En düşük risk iştahı',cum:'“Garanti olsun, dokunmayayım.”',acik:'Sermayeyi korumak bizim için her şeyin önünde. Dalgalanmadan kaçarken, hareketsiz kalmanın da (özellikle enflasyonda) sessiz bir bedeli olabileceğini gözden kaçırabiliriz.',bias:[['Kayıptan kaçınma','Kaybın acısı bizi felç edebilir; zarardakini satamayabiliriz.'],['Statüko yanlılığı','“Dursun yerinde” deyip hiçbir şeyi değiştirmeme eğilimi.'],['Sahiplik etkisi','Elimizdekine olduğundan fazla değer biçebiliriz.']],soru:['Hareketsiz kalmanın bedeli ne olabilir?','Küçük, otomatik ve düşük riskli bir adım neye benzerdi?','Yılda bir kez gözden geçirme tarihimiz ne zaman?']},
  T:{ad:'Dengeli',tag:'Orta risk iştahı',cum:'“Ne çok riskli ne çok durağan, ortası.”',acik:'Risk ile getiri arasında orta yolu ararız. Net bir kanaatimiz olmadığında kararı gündeme, çevreye ve son trende bırakabiliriz.',bias:[['Sürü davranışı','Kararı kalabalığın yönüne göre verebiliriz.'],['Güncellik yanlılığı','Son olanı geleceğe uzatırız: “Hep böyle gidecek.”'],['Pişmanlıktan kaçınma','“Kaçırmayayım” korkusu bizi geç kalmış bir alıma itebilir.']],soru:['Bunu ben mi istiyorum, herkes yaptığı için mi?','Bilgi kaynaklarımızı ikiye indirsek ne değişirdi?','Yazılı bir planımız var mı?']},
  B:{ad:'Atak',tag:'Orta–yüksek risk iştahı',cum:'“Fırsatı görürsem değerlendiririm.”',acik:'Büyüme odaklıyız, hesaplı risk almaktan çekinmeyiz, kendi araştırmamıza güveniriz. Bu güven aşırıya kaçınca yalnızca kendimizi haklı çıkaran veriyi seçebiliriz.',bias:[['Aşırı güven','Tahmin gücümüzü ve bilgimizi abartabiliriz.'],['Doğrulama yanlılığı','Yalnızca bizi haklı çıkaran veriyi okuruz.'],['Kendine atfetme','Kâr benim zekâm, zarar kötü şans deriz.']],soru:['Yanılıyor olsaydık nereden anlardık?','Karşı görüşün en güçlü hâli ne?','Tek bir fikre ne kadar yığıldık?']},
  A:{ad:'Agresif',tag:'En yüksek risk iştahı',cum:'“Daha fazla, daha hızlı, hemen şimdi.”',acik:'Kontrolü ve heyecanı severiz, risk almaktan kaçmayız. Hız ve özgüven birleşince çok işlem yapabilir, dürtümüzü durdurmakta zorlanabiliriz.',bias:[['Aşırı güven','Kazanacağımıza dair inanç gerçeğin önüne geçebilir.'],['Kontrol yanılsaması','Sonucu yönetebileceğimizi sanabiliriz.'],['Öz-denetim zaafı','“Bir işlem daha” dürtüsünü durdurmak zor gelebilir.']],soru:['Büyük kararlarda kendimize bekleme süresi tanıdık mı?','Bu işlem planımızın içinde miydi?','Heyecan mı konuşuyor, rakamlar mı?']}
@@ -400,7 +400,7 @@ $('btnPf').addEventListener('click',()=>{let miss=0;PQ.forEach((q,i)=>{if(PA[i]=
 });
 
 /* ---- 5 · Bileşik Getiri ---- */
-function birikim(aylik,yillik,yil,ilk){const r=yillik/12;let b=ilk||0;for(let m=1;m<=yil*12;m++)b=b*(1+r)+aylik;return b;}
+function birikim(aylik,yillik,yil,ilk){const r=Math.pow(1+yillik,1/12)-1;let b=ilk||0;for(let m=1;m<=yil*12;m++)b=b*(1+r)+aylik;return b;}
 $('btnBg').addEventListener('click',()=>{
   const a=num('bg_aylik'),o=num('bg_oran')/100,y=Math.round(num('bg_yil')),ilk=num('bg_ilk');
   if(!(a>0||ilk>0)||!y){err('m_bg','Aylık tutarı ve süreyi yazalım.');return;}if(y>40){err('m_bg','Süre en çok 40 yıl olabilir.');return;}$('m_bg').classList.remove('show');
