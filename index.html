@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kendi Rakamlarımla Barışmak · Tek Araç</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zemin:#EDF4E4; --zemin2:#F1F4EC; --kagit:#FFFEF6; --beyaz:#FFFFFF; --acik:#DBE9D4;
+  --lime:#D3E194; --lime-acik:#F3F8D8; --koyu:#20462F; --koyu2:#234D37; --encoyu:#06211B;
+  --orta:#387660; --metin:#101010; --gri:#525252; --cizgi:#ECEFEC; --cizgiY:#B8CBA5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--zemin);color:var(--metin);line-height:1.5;font-size:16px}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px}
+header.top{padding:8px 4px 18px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--orta)}
+h1{font-size:26px;line-height:1.2;font-weight:700;color:var(--encoyu);margin:6px 0 8px}
+.lead{color:var(--gri);font-size:15px}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.item{display:flex;align-items:center;gap:14px;background:var(--beyaz);border:1px solid var(--cizgi);border-radius:16px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.item:active{background:var(--lime-acik)}
+.num{flex:0 0 34px;height:34px;border-radius:99px;background:var(--lime);color:var(--koyu);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.item b{display:block;font-size:16px;font-weight:700;color:var(--metin)}
+.item span.s{display:block;font-size:13.5px;color:var(--gri)}
+.tool{display:none}
+.tool.on{display:block}
+.back{background:none;border:0;font:inherit;color:var(--orta);font-weight:600;font-size:15px;padding:6px 0 12px;cursor:pointer}
+.card{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:24px;padding:22px 18px;margin-bottom:14px}
+.card h2{font-size:21px;line-height:1.25;font-weight:700;color:var(--encoyu);margin-bottom:6px}
+.card .q{color:var(--gri);font-size:14.5px;margin-bottom:14px}
+.card h3{font-size:16px;font-weight:700;color:var(--koyu);margin:18px 0 8px}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--metin);margin:12px 0 6px}
+label.f small{font-weight:400;color:var(--gri)}
+input[type=number],input[type=text],input[type=date],select{width:100%;height:48px;border:1.5px solid var(--cizgiY);border-radius:8px;padding:0 12px;font:inherit;font-size:16px;background:var(--beyaz);color:var(--metin)}
+input:focus,select:focus{outline:2px solid var(--orta);outline-offset:0;border-color:var(--orta)}
+.row{display:flex;gap:10px}
+.row>div{flex:1;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.seg button{flex:1 1 auto;min-height:44px;padding:8px 12px;border-radius:99px;border:1.5px solid var(--cizgiY);background:var(--beyaz);font:inherit;font-size:14px;font-weight:500;color:var(--metin);cursor:pointer}
+.seg button.on{background:var(--lime-acik);border-color:var(--koyu);color:var(--koyu);font-weight:700}
+.btn{display:block;width:100%;height:52px;border:0;border-radius:99px;background:var(--koyu);color:var(--beyaz);font:inherit;font-size:16px;font-weight:500;margin-top:18px;cursor:pointer}
+.btn:active{background:var(--koyu2)}
+.res{display:none;background:var(--koyu);color:var(--zemin2);border-radius:16px;padding:18px;margin-top:16px}
+.res.show{display:block}
+.res .big{font-size:32px;font-weight:700;color:var(--lime);line-height:1.15}
+.res .lbl{font-size:13px;color:var(--acik)}
+.res p{font-size:14.5px;margin-top:8px;color:var(--zemin2)}
+.res b{color:var(--beyaz)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{background:var(--koyu2);border-radius:12px;padding:10px 12px}
+.tile .v{font-size:18px;font-weight:700;color:var(--lime)}
+.tile .t{font-size:12.5px;color:var(--acik)}
+.steps{list-style:none;margin-top:10px}
+.steps li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(219,233,212,.25);padding:8px 0;font-size:14.5px}
+.steps li span:last-child{font-weight:700;color:var(--lime);white-space:nowrap}
+.bar{height:12px;border-radius:99px;background:rgba(219,233,212,.25);overflow:hidden;margin:6px 0 2px;display:flex}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--acik);flex-wrap:wrap}
+.legend em{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:99px;margin-right:5px;vertical-align:-1px}
+.note{font-size:12.5px;color:var(--gri);margin-top:12px;line-height:1.45}
+.uyari{font-size:12.5px;font-style:italic;color:var(--gri);margin-top:6px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14.5px}
+.chk input{width:22px;height:22px;accent-color:var(--koyu)}
+.qq{border-top:1px solid var(--cizgi);padding:14px 0}
+.qq:first-of-type{border-top:0}
+.qq p{font-size:15px;font-weight:600;margin-bottom:8px}
+.qq.miss p{color:#9B2C1F}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{flex:1 1 30%;min-height:42px;border-radius:99px;border:1.5px solid var(--cizgiY);background:var(--beyaz);font:inherit;font-size:13.5px;cursor:pointer;padding:6px 8px}
+.opts button.on{background:var(--lime-acik);border-color:var(--koyu);color:var(--koyu);font-weight:700}
+.scale{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:12px}
+.scale i{flex:1}
+.pin{position:relative;height:16px}
+.pin b{position:absolute;top:0;width:3px;height:16px;background:var(--lime);border-radius:2px}
+.actcard{background:var(--lime);border-radius:24px;padding:22px 18px;margin-top:16px;display:none;color:var(--koyu)}
+.actcard.show{display:block}
+.actcard .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.actcard .h{font-size:22px;font-weight:700;line-height:1.25;margin:8px 0;color:var(--encoyu)}
+.notes{margin-top:14px;border-top:1px solid var(--cizgi);padding-top:12px}
+.notes h4{font-size:12.5px;font-weight:700;color:var(--orta);letter-spacing:.04em;text-transform:uppercase;margin:10px 0 6px}
+.notes h4:first-child{margin-top:0}
+.notes ul{list-style:none}
+.notes li{font-size:13px;color:var(--gri);line-height:1.45;padding:5px 0 5px 14px;position:relative}
+.notes li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:99px;background:var(--cizgiY)}
+.notes li b{color:var(--metin);font-weight:600}
+.notes table{width:100%;border-collapse:collapse;font-size:13px;color:var(--gri);margin:2px 0 4px}
+.notes td,.notes th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--cizgi)}
+.notes th{color:var(--metin);font-weight:600}
+.notes td:last-child,.notes th:last-child{text-align:right;white-space:nowrap}
+.notes .src{font-size:12px;color:var(--gri);font-style:italic}
+footer{margin-top:26px;font-size:12.5px;color:var(--gri);text-align:center;line-height:1.6}
+footer b{color:var(--encoyu);font-weight:700}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none;position:sticky;top:0;background:var(--zemin);z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--cizgiY);background:var(--beyaz);font:inherit;font-size:14px;font-weight:500;color:var(--metin);cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--koyu);border-color:var(--koyu);color:var(--beyaz);font-weight:600}
+.msg{display:none;font-size:13.5px;color:#9B2C1F;margin-top:10px}
+.msg.show{display:block}
+.bars .b{margin-top:10px}
+.bars .h{display:flex;justify-content:space-between;font-size:13.5px;color:var(--zemin2)}
+.sub{display:flex;gap:10px;margin-top:12px}
+.sub .tile{flex:1}
+
+.wk{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--koyu);background:var(--lime-acik);border-radius:99px;padding:4px 10px;margin-bottom:8px}
+.chips2{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.chip2{background:var(--koyu2);border-radius:12px;padding:10px 12px}
+.chip2 b{display:block;color:var(--lime);font-size:14px}
+.chip2 span{font-size:13.5px;color:var(--zemin2)}
+.rx{list-style:none;margin-top:8px}
+.rx li{font-size:14.5px;color:var(--zemin2);padding:6px 0 6px 16px;position:relative}
+.rx li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:99px;background:var(--lime)}
+.spec{display:flex;justify-content:space-between;font-size:12.5px;color:var(--acik);margin-top:4px}
+.spec .on{color:var(--lime);font-weight:700}
+.tgl{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14.5px}
+.tgl input{width:22px;height:22px;accent-color:var(--koyu)}
+input[type=range]{width:100%;accent-color:var(--koyu);height:32px}
+.rv{font-weight:700;color:var(--koyu)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">8 haftalık canlı seri · Kendi Rakamlarımla Barışmak</div>
+  <h1>Rakamlarımızı birlikte görelim</h1>
+  <p class="lead">On küçük araç, tek sayfa. Her hafta ilgili sekmeyi açıyoruz. Girdiğimiz bilgiler yalnız bu ekranda kalır, hiçbir yere gönderilmez.</p>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-t="test" class="on">1 · İyilik Testi</button>
+  <button data-t="rontgen">2 · Nakit Akışı</button>
+  <button data-t="saglik">3 · Sağlık Kontrolü</button>
+  <button data-t="profil">4 · Yatırımcı Profili</button>
+  <button data-t="bilesik">5 · Bileşik Getiri</button>
+  <button data-t="latte">6 · Günde Bir Latte</button>
+  <button data-t="kredi">7 · Kredi Maliyeti</button>
+  <button data-t="borc">8 · Borç Pusulası</button>
+  <button data-t="findeks">9 · Findeks</button>
+  <button data-t="eylem">10 · Eylem Kartı</button>
+</nav>
+
+<section id="test" class="tool on"><div class="card">
+  <div class="wk">Hafta 1 · Hafta 8</div>
+  <h2>Finansal İyilik Testi</h2>
+  <p class="q">Parayla ilişkimiz bugün nerede duruyor? Doğru ya da yanlış cevap yok; içtenlikle yanıtlayalım.</p>
+  <label class="f">Yaş aralığımız</label>
+  <div class="seg" id="ageSeg"><button class="on" data-a="0">18–61</button><button data-a="1">62 ve üzeri</button></div>
+  <h3>Bu ifade bizi ne kadar iyi tanımlıyor?</h3><div id="p1"></div>
+  <h3>Bu ifade bizim için ne sıklıkla geçerli?</h3><div id="p2"></div>
+  <button class="btn" id="btnFit">Sonucumu gör</button>
+  <div class="msg" id="m_fit"></div>
+  <div class="res" id="r1"></div>
+  <div class="notes"><h4>Kaynak</h4><ul><li>ABD Tüketici Finansal Koruma Bürosu (CFPB) Finansal İyilik Hali Ölçeği, 10 madde; puan resmî dönüşüm tablosuyla 0–100 arasına çevrilir.</li><li>Eğitim ve farkındalık amaçlıdır; danışmanlık ya da tanı aracı değildir.</li></ul></div>
+</div></section>
+
+<section id="rontgen" class="tool"><div class="card">
+  <div class="wk">Hafta 2</div>
+  <h2>Nakit Akışı Röntgeni</h2>
+  <p class="q">Geçen ayı düşünelim; rakamlar yaklaşık olabilir. Amacımız doğru kalem değil, genel resim.</p>
+  <label class="f">Aylık net gelirimiz (TL)</label><input type="number" inputmode="decimal" id="r_gelir" min="0" placeholder="Örn. 60000">
+  <h3>İhtiyaçlar</h3><div id="r_need"></div>
+  <h3>İstekler</h3><div id="r_want"></div>
+  <h3>Geleceğimiz</h3><div id="r_fut"></div>
+  <button class="btn" id="btnR">Röntgenimizi gör</button>
+  <div class="msg" id="m_r"></div>
+  <div class="res" id="r2"></div>
+  <div class="notes"><ul><li>Hedef oranlar kutsal değil; başlangıç noktası. Kendi hayatımıza göre ayarlarız.</li><li>Eğitimdeki başlangıç çerçevesi: %50 ihtiyaç, %30 istek, %20 gelecek.</li></ul></div>
+</div></section>
+
+<section id="saglik" class="tool"><div class="card">
+  <div class="wk">Hafta 2</div>
+  <h2>Nakit Akışı Sağlık Kontrolü</h2>
+  <p class="q">Sekiz cümle. Bugünkü hâlimize en yakın olanı işaretleyelim.</p>
+  <div id="s_qs"></div>
+  <button class="btn" id="btnS">Sağlık durumumuzu gör</button>
+  <div class="msg" id="m_s"></div>
+  <div class="res" id="r3"></div>
+  <div class="notes"><ul><li>Bu bir teşhis değil, kendimize bakma fırsatı.</li></ul></div>
+</div></section>
+
+<section id="profil" class="tool"><div class="card">
+  <div class="wk">Hafta 3</div>
+  <h2>Yatırımcı Profili</h2>
+  <p class="q">Doğru ya da yanlış profil yok. Ne kadar dalgalanmayı rahat taşıdığımızı görelim. On soru, içimizden gelen cevabı işaretleyelim.</p>
+  <div id="pf_qs"></div>
+  <button class="btn" id="btnPf">Profilimi gör</button>
+  <div class="msg" id="m_pf"></div>
+  <div class="res" id="r_pf"></div>
+  <div class="notes"><ul><li>Bu test kendimizi tanımak içindir; yatırım tavsiyesi ya da bir ürün önerisi değildir.</li><li>Profil zamanla ve koşullarla değişebilir.</li></ul></div>
+</div></section>
+
+<section id="bilesik" class="tool"><div class="card">
+  <div class="wk">Hafta 3</div>
+  <h2>Bileşik Getiri Simülatörü</h2>
+  <p class="q">Aylık tutarımızı, süreyi ve oranı yazalım. Oran sabit varsayılır; gerçekte oran değişir.</p>
+  <label class="f">Aylık ayırabileceğimiz tutar (TL)</label><input type="number" inputmode="decimal" id="bg_aylik" min="0" value="5000">
+  <div class="row"><div><label class="f">Yıllık oran (%)</label><input type="number" inputmode="decimal" id="bg_oran" min="0" step="0.5" value="30"></div>
+  <div><label class="f">Süre (yıl)</label><input type="number" inputmode="numeric" id="bg_yil" min="1" max="40" value="10"></div></div>
+  <label class="f">Başlangıç birikimimiz (TL) <small>yoksa boş bırakalım</small></label><input type="number" inputmode="decimal" id="bg_ilk" min="0" placeholder="0">
+  <button class="btn" id="btnBg">Hesapla</button>
+  <div class="msg" id="m_bg"></div>
+  <div class="res" id="r_bg"></div>
+  <div class="notes"><ul><li>Hesap aylık bileşiktir: yıllık oran ÷ 12 her ay uygulanır, katkı ay sonunda eklenir.</li><li>Oran, vergi, masraf ve enflasyon dahil değildir. Geçmiş getiri geleceği garanti etmez.</li></ul></div>
+</div></section>
+
+<section id="latte" class="tool"><div class="card">
+  <div class="wk">Hafta 3</div>
+  <h2>Günde Bir Latte</h2>
+  <p class="q">Küçük ve düzenli bir harcama zamanla ne kadar eder? Yargılamıyoruz, sadece toplamına bakıyoruz.</p>
+  <div class="row"><div><label class="f">Bir latte (TL)</label><input type="number" inputmode="decimal" id="lt_fiyat" min="0" value="235"></div>
+  <div><label class="f">Ayda kaç gün</label><input type="number" inputmode="numeric" id="lt_gun" min="1" max="31" value="30"></div></div>
+  <div class="row"><div><label class="f">Yıllık oran (%)</label><input type="number" inputmode="decimal" id="lt_oran" min="0" step="0.5" value="30"></div>
+  <div><label class="f">Süre (yıl)</label><input type="number" inputmode="numeric" id="lt_yil" min="1" max="40" value="5"></div></div>
+  <label class="f">Bir latte kaç kalori? <small>kcal, süt türüne göre değişir</small></label><input type="number" inputmode="decimal" id="lt_kcal" min="0" value="190">
+  <button class="btn" id="btnLt">Hesapla</button>
+  <div class="msg" id="m_lt"></div>
+  <div class="res" id="r_lt"></div>
+  <div class="notes"><ul><li>Fiyat sabit, oran sabit varsayılır; ikisi de gerçekte değişir. Getiri garanti değildir.</li><li>Birikim hesabı aylık bileşiktir (yıllık oran ÷ 12).</li><li>Kalori çevirisi yaklaşık bir kuraldır: 7.700 kcal ≈ 1 kg vücut yağı. Yılda 12 × ayda kaç günse o kadar latte sayılır.</li><li>Latte yerine kendi küçük harcamamızı yazabiliriz: fiyat ve kaloriyi değiştirelim.</li></ul></div>
+</div></section>
+
+<section id="kredi" class="tool"><div class="card">
+  <div class="wk">Hafta 7</div>
+  <h2>Kredinin Gerçek Maliyeti</h2>
+  <p class="q">Faiz, KKDF, BSMV ve masraflar dahil bankanın tek satırda göstermediği rakamı görelim. Teklifteki rakamlarımızı yazalım.</p>
+  <div class="row"><div><label class="f">Kredi tutarı (TL)</label><input type="number" inputmode="decimal" id="kr_tutar" min="0" value="100000"></div>
+  <div><label class="f">Vade (ay)</label><input type="number" inputmode="numeric" id="kr_vade" min="1" max="120" value="24"></div></div>
+  <label class="f">Aylık faiz oranı (%) <small>teklifteki oran, vergisiz</small></label><input type="number" inputmode="decimal" id="kr_faiz" step="0.01" value="3.50">
+  <div class="tgl"><input type="checkbox" id="kr_vergi" checked><label for="kr_vergi">KKDF ve BSMV faize eklensin (%15 + %15)</label></div>
+  <div class="row"><div><label class="f">Sigorta toplam primi (TL)</label><input type="number" inputmode="decimal" id="kr_sig" min="0" placeholder="0"></div>
+  <div><label class="f">Dosya / ekspertiz (TL)</label><input type="number" inputmode="decimal" id="kr_dosya" min="0" placeholder="0"></div></div>
+  <button class="btn" id="btnKr">Gerçek maliyeti gör</button>
+  <div class="msg" id="m_kr"></div>
+  <div class="res" id="r_kr"></div>
+  <div class="notes"><ul><li>Eşit taksitli hesap. Sigorta ve dosya masrafı peşin ödenmiş sayılır; efektif yıllık maliyet buna göre bulunur.</li><li>Faiz oranları örnektir; kendi teklifimizle değiştirelim. Sonuç resmî teklif değildir.</li></ul></div>
+</div></section>
+
+<section id="borc" class="tool"><div class="card">
+  <div class="wk">Hafta 7</div>
+  <h2>Borç Pusulası</h2>
+  <p class="q">Aynı ihtiyaç için farklı yollar, farklı toplam maliyetler. Rakamlarımızı yazıp yan yana görelim.</p>
+  <div class="row"><div><label class="f">İhtiyacımız (TL)</label><input type="number" inputmode="decimal" id="b_tutar" min="0" value="30000"></div>
+  <div><label class="f">Vade (ay)</label><input type="number" inputmode="numeric" id="b_vade" min="1" max="60" value="12"></div></div>
+  <label class="f">İhtiyaç kredisi aylık faizi (%) <small>teklifteki oran, vergisiz</small></label><input type="number" inputmode="decimal" id="b_kredi" step="0.01" value="3.50">
+  <label class="f">Kart taksiti aylık faizi (%) <small>vergisiz</small></label><input type="number" inputmode="decimal" id="b_kart" step="0.01" value="3.58">
+  <label class="f">Kart limitimiz (TL) <small>asgari ödeme oranı için</small></label><input type="number" inputmode="decimal" id="b_limit" min="0" value="150000">
+  <label class="f">Asgari öderken her ay yeni kart harcamamız (TL)</label><input type="number" inputmode="decimal" id="b_harcama" min="0" value="0">
+  <button class="btn" id="btnB">Yolları karşılaştır</button>
+  <div class="msg" id="m_b"></div>
+  <div class="res" id="r4"></div>
+  <div class="notes"><h4>Varsayımlar</h4><ul><li>Faize %15 KKDF + %15 BSMV eklenir (toplam %30).</li><li>Asgari ödeme oranı kart limitine göre: 100.000 TL ve altı %20, 100.000–200.000 TL arası %30, 200.000 TL üzeri %40 (BDDK, 19 Kasım 2026; haber kaynaklı).</li><li>Asgari ödeme yolunda kart faizi, dönem borcuna göre: 30.000 TL altı %3,08, üzeri %3,58 (TCMB, 1 Aralık 2026; haber kaynaklı). Ödeme önce borçtan düşer, faiz kalan bakiyeye işler, yeni harcama faizden sonra eklenir.</li><li>Asgari ödemede tutar her ay azaldığı için kapanış süresi uzar. Süre satırına da bakalım.</li><li>Kendi tamponumuzdan karşılarsak faiz maliyeti yoktur; asıl maliyet, tamponu yeniden doldurma süresidir.</li></ul></div>
+</div></section>
+
+<section id="findeks" class="tool"><div class="card">
+  <div class="wk">Hafta 7</div>
+  <h2>Findeks Pusulası</h2>
+  <p class="q">Gerçek notumuzu hesaplamaz; davranışlarımızın notu hangi yöne ittiğini gösterir. Gerçek notu findeks.com'dan öğrenebiliriz.</p>
+  <div id="f_qs"></div>
+  <button class="btn" id="btnF">Yönümü gör</button>
+  <div class="msg" id="m_f"></div>
+  <div class="res" id="r5"></div>
+  <div class="notes"><h4>Findeks Kredi Notu bileşenleri</h4><table><tr><td>Kredili ürün ödeme alışkanlıkları</td><td>%45</td></tr><tr><td>Mevcut hesap ve borç durumu</td><td>%32</td></tr><tr><td>Kredi kullanım yoğunluğu</td><td>%18</td></tr><tr><td>Yeni kredili ürün açılışları</td><td>%5</td></tr></table><p class="src">Kaynak: findeks.com, kkb.com.tr (18 Kasım 2026).</p><ul><li>Not 1–1900 arasındadır; gelecek 12 aydaki borç ödeme olasılığını tahmin eder.</li></ul></div>
+</div></section>
+
+<section id="eylem" class="tool"><div class="card">
+  <div class="wk">Hafta 8</div>
+  <h2>Eylem Kartı</h2>
+  <p class="q">Hepsini aynı anda değil; bu hafta tek bir adım seçelim. Eylem kartını her hafta kullanabiliriz.</p>
+  <label class="f">Hedefimiz</label>
+  <select id="e_sel">
+    <option>Sızıntıları fark etmek</option>
+    <option>Acil durum tamponu başlatmak</option>
+    <option>Otomatik ödeme talimatı kurmak</option>
+    <option>Findeks notumu öğrenmek ve takip etmek</option>
+    <option>Kart doluluğumu %40'ın altına çekmek</option>
+    <option value="own">Kendi hedefim</option>
+  </select>
+  <div id="e_ownW" style="display:none"><label class="f">Kendi hedefim</label><input type="text" id="e_own" maxlength="90"></div>
+  <label class="f">Ölçülebilir hâli <small>Örn. Ayda 1.500 TL ayıracağım.</small></label><input type="text" id="e_olc" maxlength="90">
+  <label class="f">İlk adım <small>48 saat içinde</small></label><input type="text" id="e_adim" maxlength="90">
+  <label class="f">Takip tarihi</label><input type="date" id="e_tarih">
+  <button class="btn" id="btnE">Kartımı oluştur</button>
+  <div class="actcard" id="r6"></div>
+  <div class="notes"><ul><li>Kartın ekran görüntüsünü alabiliriz.</li><li>Girdiğimiz bilgiler kaydedilmez.</li></ul></div>
+</div></section>
+
+<footer><b>Banu Delen</b> · Finans Eğitmeni ve Profesyonel Koç<br>Bu içerik finansal okuryazarlık eğitimidir, yatırım tavsiyesi değildir.<br>Güncel oran ve kural notları: Aralık 2026 (BDDK ve TCMB değerleri haber kaynaklıdır).</footer>
+</div>
+<script>
+const TL=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
+const PCT=(n,d=1)=>'%'+n.toFixed(d).replace('.',',');
+const $=id=>document.getElementById(id);
+const val=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:0;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function show(id,h){const o=$(id);o.innerHTML=h;o.classList.add('show');o.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function err(id,t){const m=$(id);m.textContent=t;m.classList.add('show');}
+function clr(id){$(id).classList.remove('show');}
+function pick(box,btn){[...btn.parentNode.children].forEach(x=>x.classList.remove('on'));btn.classList.add('on');}
+
+/* ---- Güncel parametreler (Aralık 2026; BDDK ve TCMB değerleri haber kaynaklıdır) ---- */
+const HEDEF={ihtiyac:50,istek:30,gelecek:20};   // eğitimdeki başlangıç çerçevesi
+const VERGI=0.30;                                  // faize %15 KKDF + %15 BSMV
+const KART_ESIK=30000, KART_DUSUK=0.0308, KART_YUKSEK=0.0358; // TCMB azami kart faizi, 1 Aralık 2026
+const FINDEKS_AGIRLIK={odeme:45,borc:32,yogun:18,yeni:5};     // findeks.com
+
+/* ---- Sekmeler ---- */
+const TABS=['test','rontgen','saglik','profil','bilesik','latte','kredi','borc','findeks','eylem'];
+function go(t){if(!TABS.includes(t))t='test';
+  document.querySelectorAll('.tool').forEach(s=>s.classList.toggle('on',s.id===t));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  const b=document.querySelector('#tabs button.on');if(b&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'});
+  try{history.replaceState(null,'','#'+t);}catch(e){}
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.t);window.scrollTo(0,0);}));
+
+/* ---- 1 · İyilik Testi (CFPB 10 madde) ---- */
+const P1=[["Beklenmedik büyük bir harcamayı karşılayabilirim.",1],["Finansal geleceğimi güvence altına alıyorum.",1],["Para durumum nedeniyle, hayatta istediğim şeylere hiçbir zaman sahip olamayacakmışım gibi hissediyorum.",0],["Paramı yönetme şeklim sayesinde hayattan keyif alabiliyorum.",1],["Finansal olarak ancak idare ediyorum.",0],["Sahip olduğum ya da biriktireceğim paranın bana yetmeyeceğinden endişe ediyorum.",0]];
+const P2=[["Özel bir gün için hediye almak, o ay finansal durumumu zorlar.",0],["Ay sonunda elimde para kalır.",1],["Finansal yükümlülüklerimi yerine getirmekte gerideyim.",0],["Finansal durumum hayatımı kontrol ediyor.",0]];
+const O1=["Tamamen","Çok iyi","Kısmen","Çok az","Hiç"],O2=["Her zaman","Sıklıkla","Bazen","Nadiren","Hiçbir zaman"];
+const CONV={0:[14,14],1:[19,20],2:[22,24],3:[25,26],4:[27,29],5:[29,31],6:[31,33],7:[32,35],8:[34,36],9:[35,38],10:[37,39],11:[38,41],12:[40,42],13:[41,44],14:[42,45],15:[44,46],16:[45,48],17:[46,49],18:[47,50],19:[49,52],20:[50,53],21:[51,54],22:[52,56],23:[54,57],24:[55,58],25:[56,60],26:[58,61],27:[59,63],28:[60,64],29:[62,66],30:[63,67],31:[65,69],32:[66,71],33:[68,73],34:[69,75],35:[71,77],36:[73,79],37:[75,82],38:[78,84],39:[81,88],40:[86,95]};
+const BANDS=[[44,"Kırılgan","Şu an finansal baskı yüksek ve beklenmedik bir gidere karşı tampon zayıf görünüyor. Bu çok yaygın bir başlangıç noktası ve değiştirilebilir."],[57,"Gelişen","Temel alışkanlıklar oturmaya başlamış ama durum dalgalanmalara açık. Birkaç düzenli adım belirgin fark yaratır."],[67,"Dengeli","Sağlam bir zemindeyiz. Bundan sonrası sürdürülebilirlik ve birikimi enflasyona karşı korumak."],[100,"Güçlü","Finansal güvenlik ve seçim özgürlüğü hissi yüksek. Bu konumu korumak için düzenli gözden geçirme yeterli."]];
+
+let AGE=0;const FIT={};
+document.querySelectorAll('#ageSeg button').forEach(b=>b.addEventListener('click',()=>{AGE=+b.dataset.a;pick('ageSeg',b);}));
+(function(){const mk=(arr,opts,st,box)=>{let h='';arr.forEach((q,i)=>{const id='f'+(st+i);h+='<div class="qq" id="w_'+id+'"><p>'+(st+i)+'. '+q[0]+'</p><div class="opts">'+opts.map((o,k)=>'<button data-id="'+id+'" data-k="'+k+'">'+o+'</button>').join('')+'</div></div>';});$(box).innerHTML=h;};mk(P1,O1,1,'p1');mk(P2,O2,7,'p2');})();
+document.querySelectorAll('#p1 .opts button,#p2 .opts button').forEach(b=>b.addEventListener('click',()=>{FIT[b.dataset.id]=+b.dataset.k;pick('',b);$('w_'+b.dataset.id).classList.remove('miss');}));
+$('btnFit').addEventListener('click',()=>{
+  const all=[...P1,...P2];let raw=0,miss=0;
+  all.forEach((q,i)=>{const id='f'+(i+1);if(FIT[id]===undefined){miss++;$('w_'+id).classList.add('miss');return;}raw+=q[1]===1?4-FIT[id]:FIT[id];});
+  if(miss){err('m_fit','Lütfen '+miss+' soruyu da yanıtlayalım.');return;}clr('m_fit');$('m_fit').classList.remove('show');
+  const s=CONV[raw][AGE],band=BANDS.find(b=>s<=b[0]);
+  show('r1','<div class="lbl">Finansal İyilik Skorumuz</div><div class="big">'+s+' / 100 · '+band[1]+'</div><div class="scale"><i style="background:#9FB98A"></i><i style="background:#B9CF95"></i><i style="background:#D3E194"></i><i style="background:#F3F8D8"></i></div><div class="pin"><b style="left:calc('+s+'% - 1px)"></b></div><p>'+band[2]+'</p><p>Skorumuzu not alalım; 30 gün sonra testi yeniden çözüp aradaki farka bakalım.</p>');
+});
+
+
+/* ---- 2 · Nakit Akışı Röntgeni ---- */
+const R=[['need','Kira / aidat'],['need','Market / mutfak'],['need','Ulaşım / yakıt'],['need','Faturalar'],['need','Asgari borç / kredi taksiti'],['want','Dışarıda yemek / kahve'],['want','Abonelikler'],['want','Hobi / alışveriş / eğlence'],['fut','Birikim / acil durum tamponu'],['fut','BES / yatırım']];
+(function(){const box={need:'r_need',want:'r_want',fut:'r_fut'};const h={need:'',want:'',fut:''};
+R.forEach((r,i)=>{h[r[0]]+='<label class="f">'+r[1]+' (TL)</label><input type="number" inputmode="decimal" id="ri'+i+'" min="0">';});
+for(const k in box)$(box[k]).innerHTML=h[k];})();
+$('btnR').addEventListener('click',()=>{
+  const g=val('r_gelir');if(!g){err('m_r','Önce aylık net gelirimizi yazalım.');return;}$('m_r').classList.remove('show');
+  const s={need:0,want:0,fut:0},it=[];R.forEach((r,i)=>{const v=val('ri'+i);s[r[0]]+=v;it.push([r[1],v]);});
+  const harcanan=s.need+s.want+s.fut,akis=g-harcanan;
+  const row=(ad,v,h,c)=>'<div class="b"><div class="h"><span>'+ad+'</span><span><b>'+PCT(v/g*100,0)+'</b> · hedef '+h+'</span></div><div class="bar"><i style="width:'+Math.min(100,v/g*100)+'%;background:'+c+'"></i></div></div>';
+  const top=it.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  show('r2','<div class="lbl">Ay sonunda elimizde kalan / açık</div><div class="big">'+(akis>=0?'':'−')+TL(Math.abs(akis))+'</div><div class="bars">'+row('İhtiyaçlar',s.need,'%'+HEDEF.ihtiyac,'#D3E194')+row('İstekler',s.want,'%'+HEDEF.istek,'#B8CBA5')+row('Gelecek',s.fut,'%'+HEDEF.gelecek,'#F3F8D8')+'</div>'+(top.length?'<p>En büyük üç kalemimiz: <b>'+top.map(x=>x[0]+' ('+TL(x[1])+')').join(', ')+'</b>.</p>':'')+'<p>'+(akis<0?'Giderlerimiz gelirimizi aşıyor. Bu, bu ay bir düzenleme alanı olduğunu gösteriyor; küçük bir kalemden başlayabiliriz.':'Gelirimiz giderlerimizi karşılıyor. Kalanı bilinçli bir hedefe yönlendirmek bir sonraki adım olabilir.')+'</p>');
+});
+
+
+/* ---- 3 · Sağlık Kontrolü ---- */
+const SQ=[["Maaş gelmeden ay sonu param bitiyor.",1],["Kartın asgari tutarını ödediğim aylar oluyor.",1],["Bir borcu başka bir kartla ödüyorum.",1],["Beklenmedik bir masrafı krediye başvurmadan karşılayamam.",1],["Faturalarım son güne ya da gecikmeye kalıyor.",1],["Paramın nereye gittiğini net biliyorum.",0],["Ayrı bir acil durum / tampon param var.",0],["Her ay küçük de olsa düzenli birikim yapıyorum.",0]];
+const SA={};
+$('s_qs').innerHTML=SQ.map((q,i)=>'<div class="qq" id="sw'+i+'"><p>'+(i+1)+'. '+q[0]+'</p><div class="opts"><button data-i="'+i+'" data-k="1">Evet</button><button data-i="'+i+'" data-k="0">Hayır</button></div></div>').join('');
+document.querySelectorAll('#s_qs button').forEach(b=>b.addEventListener('click',()=>{SA[b.dataset.i]=+b.dataset.k;pick('',b);$('sw'+b.dataset.i).classList.remove('miss');}));
+const SONUC=[[2,'Yeşil','Nakit akışımız şu an dengeli görünüyor.',['Tamponumuzun kaç aylık gideri karşıladığını hesaplayalım.','Birikimi otomatik talimata bağlayalım.','Üç ayda bir bu kontrolü tekrarlayalım.']],[4,'Sarı','Bazı işaretler dikkat istiyor; küçük adımlarla rahatlayabiliriz.',['Bu ay yalnız tek bir gider kalemini izleyelim.','Küçük bir tamponu (ilk hedef: 1 aylık gider) başlatalım.','Ödeme tarihlerini takvime işleyelim.']],[99,'Kırmızı','Nakit akışımız şu an baskı altında görünüyor. Bu yaygın bir durum ve adım adım toparlanabilir.',['Tüm borçları ve son ödeme tarihlerini tek listede görelim.','Önce gecikme riski olan ödemeleri güvenceye alalım.','Gerekirse bankamızla vade ve ödeme planını konuşalım.']]];
+$('btnS').addEventListener('click',()=>{let miss=0,risk=0;SQ.forEach((q,i)=>{if(SA[i]===undefined){miss++;$('sw'+i).classList.add('miss');return;}risk+=q[1]===1?SA[i]:1-SA[i];});
+  if(miss){err('m_s','Lütfen '+miss+' cümleyi de işaretleyelim.');return;}$('m_s').classList.remove('show');
+  const r=SONUC.find(x=>risk<=x[0]);
+  show('r3','<div class="lbl">Nakit akışı durumumuz</div><div class="big">'+r[1]+'</div><p>'+r[2]+'</p><ul class="steps">'+r[3].map(t=>'<li><span>'+t+'</span></li>').join('')+'</ul>');
+});
+
+
+
+/* ---- Yardımcı ---- */
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>=0?v:0;};
+
+/* ---- 4 · Yatırımcı Profili ---- */
+const PQ=[
+ ["Portföyümüz bir ayda %20 düştü. İlk içsel tepkimiz?",[["İçim daralır; satmaya da korkarım, bir şey yapmadan beklerim.","K"],["Herkes ne yapıyor diye bakar, ona göre hareket ederim.","T"],["Analizime güvenirim; fırsat görürsem üstüne eklerim.","B"],["Hemen işlem yaparım, durumu çevirmek isterim.","A"]]],
+ ["Yeni bir yatırım kararında en çok neye güveniriz?",[["İçimdeki güvenlik hissine; riskli görünüyorsa uzak dururum.","K"],["Çevrenin, uzmanların ve gündemin yönüne.","T"],["Kendi araştırmama ve rakamlara.","B"],["Sezgime ve hızıma; fırsat kaçmasın.","A"]]],
+ ["“Herkes şu an altın, döviz ya da şu hisseyi alıyor.” Biz?",[["Karışmam; kendi köşemde dururum.","K"],["Bir bildikleri vardır, ben de kaçırmayayım.","T"],["Kalabalık genelde yanılır; tersini düşünürüm.","B"],["Geç kalmadan ben de girerim, hatta fazlasıyla.","A"]]],
+ ["Paramızı düşünürken aklımıza gelen ilk duygu?",[["Kaybetme korkusu, güvende olma ihtiyacı.","K"],["Geride kalma kaygısı.","T"],["Doğru kararı verme, haklı çıkma isteği.","B"],["Büyütme hevesi ve heyecan.","A"]]],
+ ["Ne sıklıkla alım-satım yaparız?",[["Neredeyse hiç; bir kez kurar, dokunmam.","K"],["Gündem hareketlendikçe.","T"],["Planlı; sadece analizim değişince.","B"],["Sık; piyasayı takip etmek hoşuma gider.","A"]]],
+ ["Kârda olan bir yatırımımız var. Ne yaparız?",[["Hemen satar, kârı cebe atarım; kaçmasın.","K"],["Başkaları ne yapıyor diye bakarım.","T"],["Hedef fiyatıma göre planlı çıkarım.","B"],["Daha da yükselir diye tutar, üstüne eklerim.","A"]]],
+ ["Zararda olan bir yatırımımız var. Ne yaparız?",[["Başa baş gelene kadar satmam, beklerim.","K"],["Çevrem ne diyor, ona bakarım.","T"],["Tezim bozulduysa zararı keser, çıkarım.","B"],["Ortalama düşürmek için daha çok alırım.","A"]]],
+ ["Bir yatırım hatası yaptık. Kendimize ne deriz?",[["Keşke hiç girmeseydim; bir daha denemem.","K"],["Herkes kaybetti, normal bir şey.","T"],["Şanssızlıktı; aslında analizim doğruydu.","B"],["Bir dahakine daha hızlı olurum.","A"]]],
+ ["Yatırım bilgimizi ağırlıkla nereden alırız?",[["Çok takip etmem; kafam karışıyor.","K"],["Sosyal medya, gündem, çevre.","T"],["Kendi derin araştırmam, raporlar.","B"],["Hızlı kaynaklar, anlık fırsat sinyalleri.","A"]]],
+ ["Bize en yakın cümle hangisi?",[["“Dokunmayayım, dursun yerinde.”","K"],["“Herkes alıyorsa bir bildikleri vardır.”","T"],["“Ben piyasadan daha iyi bilirim.”","B"],["“Daha fazla, daha hızlı, hemen şimdi.”","A"]]]
+];
+const PROF={
+ K:{ad:'Muhafazakâr',tag:'En düşük risk iştahı',cum:'“Garanti olsun, dokunmayayım.”',acik:'Sermayeyi korumak bizim için her şeyin önünde. Dalgalanmadan kaçarken, hareketsiz kalmanın da (özellikle enflasyonda) sessiz bir bedeli olabileceğini gözden kaçırabiliriz.',bias:[['Kayıptan kaçınma','Kaybın acısı bizi felç edebilir; zarardakini satamayabiliriz.'],['Statüko yanlılığı','“Dursun yerinde” deyip hiçbir şeyi değiştirmeme eğilimi.'],['Sahiplik etkisi','Elimizdekine olduğundan fazla değer biçebiliriz.']],soru:['Hareketsiz kalmanın bedeli ne olabilir?','Küçük, otomatik ve düşük riskli bir adım neye benzerdi?','Yılda bir kez gözden geçirme tarihimiz ne zaman?']},
+ T:{ad:'Dengeli',tag:'Orta risk iştahı',cum:'“Ne çok riskli ne çok durağan, ortası.”',acik:'Risk ile getiri arasında orta yolu ararız. Net bir kanaatimiz olmadığında kararı gündeme, çevreye ve son trende bırakabiliriz.',bias:[['Sürü davranışı','Kararı kalabalığın yönüne göre verebiliriz.'],['Güncellik yanlılığı','Son olanı geleceğe uzatırız: “Hep böyle gidecek.”'],['Pişmanlıktan kaçınma','“Kaçırmayayım” korkusu bizi geç kalmış bir alıma itebilir.']],soru:['Bunu ben mi istiyorum, herkes yaptığı için mi?','Bilgi kaynaklarımızı ikiye indirsek ne değişirdi?','Yazılı bir planımız var mı?']},
+ B:{ad:'Atak',tag:'Orta–yüksek risk iştahı',cum:'“Fırsatı görürsem değerlendiririm.”',acik:'Büyüme odaklıyız, hesaplı risk almaktan çekinmeyiz, kendi araştırmamıza güveniriz. Bu güven aşırıya kaçınca yalnızca kendimizi haklı çıkaran veriyi seçebiliriz.',bias:[['Aşırı güven','Tahmin gücümüzü ve bilgimizi abartabiliriz.'],['Doğrulama yanlılığı','Yalnızca bizi haklı çıkaran veriyi okuruz.'],['Kendine atfetme','Kâr benim zekâm, zarar kötü şans deriz.']],soru:['Yanılıyor olsaydık nereden anlardık?','Karşı görüşün en güçlü hâli ne?','Tek bir fikre ne kadar yığıldık?']},
+ A:{ad:'Agresif',tag:'En yüksek risk iştahı',cum:'“Daha fazla, daha hızlı, hemen şimdi.”',acik:'Kontrolü ve heyecanı severiz, risk almaktan kaçmayız. Hız ve özgüven birleşince çok işlem yapabilir, dürtümüzü durdurmakta zorlanabiliriz.',bias:[['Aşırı güven','Kazanacağımıza dair inanç gerçeğin önüne geçebilir.'],['Kontrol yanılsaması','Sonucu yönetebileceğimizi sanabiliriz.'],['Öz-denetim zaafı','“Bir işlem daha” dürtüsünü durdurmak zor gelebilir.']],soru:['Büyük kararlarda kendimize bekleme süresi tanıdık mı?','Bu işlem planımızın içinde miydi?','Heyecan mı konuşuyor, rakamlar mı?']}
+};
+const PA={};
+$('pf_qs').innerHTML=PQ.map((q,i)=>'<div class="qq" id="pw'+i+'"><p>'+(i+1)+'. '+q[0]+'</p><div class="opts" style="flex-direction:column">'+q[1].map((o,k)=>'<button style="flex:1 1 100%;text-align:left;border-radius:14px" data-i="'+i+'" data-k="'+o[1]+'">'+o[0]+'</button>').join('')+'</div></div>').join('');
+document.querySelectorAll('#pf_qs button').forEach(b=>b.addEventListener('click',()=>{PA[b.dataset.i]=b.dataset.k;pick('',b);$('pw'+b.dataset.i).classList.remove('miss');}));
+$('btnPf').addEventListener('click',()=>{let miss=0;PQ.forEach((q,i)=>{if(PA[i]===undefined){miss++;$('pw'+i).classList.add('miss');}});
+  if(miss){err('m_pf','Lütfen '+miss+' soruyu da yanıtlayalım.');return;}$('m_pf').classList.remove('show');
+  const sc={K:0,T:0,B:0,A:0};Object.values(PA).forEach(k=>sc[k]++);
+  const sirali=['K','T','B','A'].sort((a,b)=>sc[b]-sc[a]);const w=sirali[0],p=PROF[w];
+  const esit=sc[sirali[1]]===sc[w]?PROF[sirali[1]].ad:'';
+  const spec=['K','T','B','A'].map(k=>'<span class="'+(k===w?'on':'')+'">'+PROF[k].ad+'</span>').join('');
+  show('r_pf','<div class="lbl">'+p.tag+'</div><div class="big">'+p.ad+'</div><p><b>'+p.cum+'</b></p><p>'+p.acik+'</p>'+(esit?'<p>İki profilin arasındayız: <b>'+p.ad+'</b> ve <b>'+esit+'</b>. Bu çok normal; profil zamanla ve koşullarla değişir.</p>':'')+'<div class="scale" style="margin-top:12px"><i style="background:#9FB98A"></i><i style="background:#B9CF95"></i><i style="background:#D3E194"></i><i style="background:#F3F8D8"></i></div><div class="spec">'+spec+'</div><h4 style="margin-top:16px;font-size:13px;color:#DBE9D4">Dikkat edebileceğimiz önyargılar</h4><div class="chips2">'+p.bias.map(b=>'<div class="chip2"><b>'+b[0]+'</b><span>'+b[1]+'</span></div>').join('')+'</div><h4 style="margin-top:16px;font-size:13px;color:#DBE9D4">Kendimize soralım</h4><ul class="rx">'+p.soru.map(t=>'<li>'+t+'</li>').join('')+'</ul>');
+});
+
+/* ---- 5 · Bileşik Getiri ---- */
+function birikim(aylik,yillik,yil,ilk){const r=yillik/12;let b=ilk||0;for(let m=1;m<=yil*12;m++)b=b*(1+r)+aylik;return b;}
+$('btnBg').addEventListener('click',()=>{
+  const a=num('bg_aylik'),o=num('bg_oran')/100,y=Math.round(num('bg_yil')),ilk=num('bg_ilk');
+  if(!(a>0||ilk>0)||!y){err('m_bg','Aylık tutarı ve süreyi yazalım.');return;}if(y>40){err('m_bg','Süre en çok 40 yıl olabilir.');return;}$('m_bg').classList.remove('show');
+  const top=birikim(a,o,y,ilk),yat=a*y*12+ilk,get=top-yat;
+  let gec='';if(y>10){const t2=birikim(a,o,y-10,ilk);gec='<p>Aynı tutarla <b>10 yıl geç</b> başlasaydık ('+(y-10)+' yıl): <b>'+TL(t2)+'</b>. Fark: <b>'+TL(top-t2)+'</b>. Kaçırılan şey para değil, zaman.</p>';}
+  show('r_bg','<div class="lbl">'+y+' yıl sonra</div><div class="big">'+TL(top)+'</div><div class="grid2"><div class="tile"><div class="v">'+TL(yat)+'</div><div class="t">Yatırdığımız</div></div><div class="tile"><div class="v">'+TL(get)+'</div><div class="t">Getiri (oran sabit varsayıldı)</div></div></div><p>Birikimimizin <b>'+PCT(top>0?get/top*100:0,0)+'</b> kadarı getiriden geliyor.</p>'+gec+'<p>Oran sabit varsayıldı; gerçekte değişir. Geçmiş getiri geleceği garanti etmez.</p>');
+});
+
+/* ---- 6 · Günde Bir Latte ---- */
+$('btnLt').addEventListener('click',()=>{
+  const f=num('lt_fiyat'),g=Math.round(num('lt_gun')),o=num('lt_oran')/100,y=Math.round(num('lt_yil')),k=num('lt_kcal');
+  if(!f||!g||!y){err('m_lt','Fiyatı, gün sayısını ve süreyi yazalım.');return;}if(y>40||g>31){err('m_lt','Gün en çok 31, süre en çok 40 olabilir.');return;}$('m_lt').classList.remove('show');
+  const ay=f*g,yil=ay*12,top=birikim(ay,o,y,0),yat=ay*y*12,kcal=k*g*12,kg=kcal/7700;
+  show('r_lt','<div class="lbl">Ayda</div><div class="big">'+TL(ay)+'</div><div class="grid2"><div class="tile"><div class="v">'+TL(yil)+'</div><div class="t">Bir yılda</div></div><div class="tile"><div class="v">'+TL(top)+'</div><div class="t">'+y+' yıl sonra, aylık bileşik</div></div></div><p>Yatırılan toplam: <b>'+TL(yat)+'</b>. Oran ve fiyat sabit varsayıldı; garanti değildir.</p>'+(k>0?'<div class="grid2"><div class="tile"><div class="v">'+Math.round(kcal).toLocaleString('tr-TR')+' kcal</div><div class="t">Bir yılda</div></div><div class="tile"><div class="v">≈ '+kg.toFixed(1).replace('.',',')+' kg</div><div class="t">yağ karşılığı (7.700 kcal ≈ 1 kg)</div></div></div>':''));
+});
+
+/* ---- 7 · Kredi Maliyeti ---- */
+$('btnKr').addEventListener('click',()=>{
+  const P0=num('kr_tutar'),n=Math.round(num('kr_vade')),rA=num('kr_faiz')/100,vg=$('kr_vergi').checked?VERGI:0,sig=num('kr_sig'),dos=num('kr_dosya');
+  if(!P0||!n){err('m_kr','Tutarı ve vadeyi yazalım.');return;}if(n>120){err('m_kr','Vade en çok 120 ay olabilir.');return;}$('m_kr').classList.remove('show');
+  const re=rA*(1+vg),tak=pmt(P0,re,n),topT=tak*n,faizV=topT-P0,faiz=faizV/(1+vg),vergi=faizV-faiz,genel=topT+sig+dos,fazla=genel-P0;
+  const cf0=P0-sig-dos;let r=re>0?re:0.01;
+  for(let it=0;it<200;it++){let f=-cf0,df=0;for(let i=1;i<=n;i++){const d=Math.pow(1+r,i);f+=tak/d;df-=i*tak/(d*(1+r));}const st=f/df;r-=st;r=Math.max(r,0.0001);if(Math.abs(st)<1e-10)break;}
+  const eym=(Math.pow(1+r,12)-1)*100;
+  show('r_kr','<div class="lbl">Bankaya ödeyeceğimiz toplam</div><div class="big">'+TL(genel)+'</div><p>Anaparanın <b>'+PCT(fazla/P0*100,0)+'</b> kadarı fazla ödeme: <b>'+TL(fazla)+'</b>.</p><div class="grid2"><div class="tile"><div class="v">'+TL(tak+sig/n)+'</div><div class="t">Aylık taksit (sigorta dahil)</div></div><div class="tile"><div class="v">'+PCT(eym,1)+'</div><div class="t">Efektif yıllık maliyet</div></div><div class="tile"><div class="v">'+TL(faiz)+'</div><div class="t">Faiz</div></div><div class="tile"><div class="v">'+TL(vergi)+'</div><div class="t">KKDF + BSMV</div></div></div><ul class="steps"><li><span>Anapara</span><span>'+TL(P0)+'</span></li><li><span>Faiz</span><span>'+TL(faiz)+'</span></li><li><span>KKDF + BSMV</span><span>'+TL(vergi)+'</span></li><li><span>Sigorta + dosya masrafı</span><span>'+TL(sig+dos)+'</span></li></ul><p>Ödediğimiz her 100 TL\'nin <b>'+Math.round(P0/genel*100)+'</b> TL\'si anapara.</p>');
+});
+
+/* ---- 8 · Borç Pusulası ---- */
+function pmt(P,r,n){return r===0?P/n:P*r/(1-Math.pow(1+r,-n));}
+function asgariOran(limit){return limit<=100000?0.20:(limit<=200000?0.30:0.40);}
+function asgariSim(P,limit,harcama,aySinir){const oran=asgariOran(limit);let b=P,top=0,ay=0;
+  while(true){ay++;const r=(b<KART_ESIK?KART_DUSUK:KART_YUKSEK)*(1+VERGI);const o=Math.min(b,b*oran);top+=o;b=(b-o)*(1+r)+harcama;
+    if(aySinir&&ay===aySinir)return {top,ay,kalan:b};if(!aySinir&&(b<1||ay>=600))return {top,ay,kalan:b};}}
+$('btnB').addEventListener('click',()=>{
+  const P0=num('b_tutar'),n=Math.round(num('b_vade'));
+  if(!P0||!n){err('m_b','Tutarı ve vadeyi yazalım.');return;}if(n>60){err('m_b','Vade en çok 60 ay olabilir.');return;}$('m_b').classList.remove('show');
+  const rk=num('b_kredi')/100*(1+VERGI),rc=num('b_kart')/100*(1+VERGI),lim=num('b_limit')||150000,har=num('b_harcama');
+  const kredi=pmt(P0,rk,n)*n,taksit=pmt(P0,rc,n)*n,asg=asgariSim(P0,lim,0,0),asg6=asgariSim(P0,lim,har,6);
+  const rows=[['Kendi tamponumuz',P0,'faiz maliyeti yok'],['İhtiyaç kredisi',kredi,n+' ay'],['Kart taksiti',taksit,n+' ay'],['Kartta asgari ödeme',asg.top,asg.ay+' ay ('+PCT(asgariOran(lim)*100,0)+' asgari, yeni harcama yok)']];
+  const mx=Math.max(...rows.map(r=>r[1]));
+  show('r4','<div class="lbl">'+TL(P0)+' için toplam geri ödeme</div><div class="bars">'+rows.map(r=>'<div class="b"><div class="h"><span>'+r[0]+'</span><span><b>'+TL(r[1])+'</b></span></div><div class="bar"><i style="width:'+(r[1]/mx*100)+'%;background:#D3E194"></i></div><div class="lbl">'+r[2]+(r[1]>P0?' · fazla ödeme '+TL(r[1]-P0):'')+'</div></div>').join('')+'</div><div class="grid2"><div class="tile"><div class="v">'+TL(asg6.kalan)+'</div><div class="t">Asgari ödeyip ayda '+TL(har)+' harcarsak 6 ay sonra kalan borç</div></div><div class="tile"><div class="v">'+TL(asg6.top)+'</div><div class="t">6 ayda ödediğimiz toplam</div></div></div><p>Asıl soru "hangisi ucuz?" değil, <b>"tamponumuz olsaydı bu maliyete katlanır mıydık?"</b></p><p>Borcu eriten, ödeme ile yeni harcama arasındaki fark.</p>');
+});
+
+/* ---- 5 · Findeks ---- */
+const FQ=[{id:'odeme',t:'Kredi, kart ve KMH ödemelerimi son ödeme tarihinde yapıyorum',o:[['Her zaman',1],['Ara sıra gecikiyor',-0.3],['Sık gecikiyor',-1]]},{id:'borc',t:'Kart doluluğum (borç ÷ limit)',o:[['%40 altı',1],['%40–70',0.2],['%70 üstü',-1]]},{id:'yogun',t:'Kredi ve KMH kullanımım',o:[['Nadiren',1],['Bazen',0.2],['Sürekli',-1]]},{id:'yeni',t:'Son 3 ayda açtığım yeni kart ya da kredi',o:[['Yok',1],['1–2',0],['3 ve üzeri',-1]]}];
+const FA={};
+$('f_qs').innerHTML=FQ.map(q=>'<div class="qq" id="fw_'+q.id+'"><p>'+q.t+'</p><div class="opts">'+q.o.map((o,k)=>'<button data-id="'+q.id+'" data-k="'+k+'">'+o[0]+'</button>').join('')+'</div></div>').join('');
+document.querySelectorAll('#f_qs button').forEach(b=>b.addEventListener('click',()=>{FA[b.dataset.id]=+b.dataset.k;pick('',b);$('fw_'+b.dataset.id).classList.remove('miss');}));
+$('btnF').addEventListener('click',()=>{let miss=0;FQ.forEach(q=>{if(FA[q.id]===undefined){miss++;$('fw_'+q.id).classList.add('miss');}});
+  if(miss){err('m_f','Lütfen tüm satırları işaretleyelim.');return;}$('m_f').classList.remove('show');
+  let sc=0,worst=null;FQ.forEach(q=>{const w=FINDEKS_AGIRLIK[q.id],s=q.o[FA[q.id]][1];sc+=s*w;const loss=(1-s)*w;if(!worst||loss>worst.loss)worst={q,loss};});
+  const pct=Math.max(0,Math.min(100,50+sc/2)),yon=pct>=75?'Yukarı':pct>=50?'Hafif yukarı':pct>=30?'Aşağı':'Belirgin aşağı';
+  const tips={odeme:'Ödemeleri otomatik talimata bağlamak. Ödeme alışkanlığı notun %45\'ini oluşturuyor.',borc:'Kart doluluğunu %40\'ın altına indirmek.',yogun:'KMH ve krediyi sürekli kullanmak yerine küçük bir tampon oluşturmak.',yeni:'Yeni kart ve kredi açılışlarını seyrekleştirmek.'};
+  show('r5','<div class="lbl">Davranışlarımızın notu ittiği yön</div><div class="big">'+yon+'</div><div class="scale"><i style="background:#9FB98A"></i><i style="background:#B9CF95"></i><i style="background:#D3E194"></i><i style="background:#F3F8D8"></i></div><div class="pin"><b style="left:calc('+pct+'% - 1px)"></b></div>'+(worst.loss>0?'<p>En büyük kaldıraç: <b>'+tips[worst.q.id]+'</b></p>':'<p>Dört bileşende de notu destekleyen davranışlardayız. Bu ritmi korumak yeterli.</p>')+'<p>Kredi başvurusunun reddedilmesi tek başına notu düşürmez; belirleyici olan ödeme davranışı ve borç durumudur.</p>');
+});
+
+
+/* ---- 6 · Eylem Kartı ---- */
+(function(){const d=new Date();d.setDate(d.getDate()+7);$('e_tarih').value=d.toISOString().slice(0,10);})();
+$('e_sel').addEventListener('change',e=>{$('e_ownW').style.display=e.target.value==='own'?'block':'none';});
+$('btnE').addEventListener('click',()=>{
+  const s=$('e_sel').value,hedef=s==='own'?($('e_own').value.trim()||'—'):s;
+  const dv=$('e_tarih').value;let ds='';if(dv){const p=dv.split('-');ds=new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});}
+  const o=$('r6');
+  o.innerHTML='<div class="k">Eylem kartım</div><div class="h">'+esc(hedef)+'</div>'+($('e_olc').value.trim()?'<div><b>Ölçü:</b> '+esc($('e_olc').value.trim())+'</div>':'')+($('e_adim').value.trim()?'<div><b>İlk adım (48 saat):</b> '+esc($('e_adim').value.trim())+'</div>':'')+(ds?'<div><b>Takip:</b> '+ds+'</div>':'')+'<div style="margin-top:14px;font-size:13px">Kendi Rakamlarımla Barışmak · Banu Delen</div>';
+  o.classList.add('show');o.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+
+
+/* ---- Doğrudan bağlantı: #test, #rontgen, #saglik, #profil, #bilesik, #latte, #kredi, #borc, #findeks, #eylem ---- */
+function route(){go((location.hash||'').replace('#',''));}
+route();window.addEventListener('hashchange',route);
+
+</script>
+</body>
+</html>
