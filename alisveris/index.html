@@ -50,21 +50,6 @@ input:focus{outline:2px solid var(--orta);outline-offset:0;border-color:var(--or
 .steps li span:last-child{font-weight:700;color:var(--lime);white-space:nowrap}
 .note{font-size:12.5px;color:var(--gri);margin-top:12px;line-height:1.45}
 .uyari{font-size:12.5px;font-style:italic;color:var(--gri);margin-top:6px}
-.qq{border-top:1px solid var(--cizgi);padding:14px 0}
-.qq:first-of-type{border-top:0}
-.qq p{font-size:15px;font-weight:600;margin-bottom:8px}
-.opts{display:flex;flex-wrap:wrap;gap:6px}
-.opts button{flex:1 1 30%;min-height:42px;border-radius:99px;border:1.5px solid var(--cizgiY);background:var(--beyaz);font:inherit;font-size:13.5px;cursor:pointer;padding:6px 8px}
-.opts button.on{background:var(--lime-acik);border-color:var(--koyu);color:var(--koyu);font-weight:700}
-.btn{display:block;width:100%;height:52px;border:0;border-radius:99px;background:var(--koyu);color:var(--beyaz);font:inherit;font-size:16px;font-weight:500;margin-top:16px;cursor:pointer}
-.btn:active{background:var(--koyu2)}
-.kart{display:none;background:var(--lime-acik);border:1.5px solid var(--koyu);border-radius:16px;padding:16px;margin-top:16px}
-.kart.show{display:block}
-.kart h3{font-size:16px;color:var(--encoyu);margin-bottom:8px}
-.kart ul{list-style:none}
-.kart li{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:5px 0;border-bottom:1px solid var(--cizgiY)}
-.kart li span:last-child{font-weight:700;color:var(--koyu);text-align:right}
-.kart .son{margin-top:10px;font-size:14.5px;font-weight:600;color:var(--koyu)}
 footer{font-size:12.5px;color:var(--gri);padding:6px 4px;line-height:1.5}
 footer b{color:var(--encoyu)}
 </style>
@@ -87,11 +72,6 @@ footer b{color:var(--encoyu)}
     <input type="text" id="liste" inputmode="decimal" placeholder="Örn. 12.000" autocomplete="off"></div>
     <div><label class="f" for="fiyat">Ödeyeceğimiz fiyat (TL)</label>
     <input type="text" id="fiyat" inputmode="decimal" placeholder="Örn. 9.000" autocomplete="off"></div>
-  </div>
-  <label class="f">Bu alışveriş bizim için</label>
-  <div class="seg" id="tip">
-    <button type="button" data-v="ihtiyac">İhtiyaç</button>
-    <button type="button" data-v="istek" class="on">İstek</button>
   </div>
 </section>
 
@@ -120,20 +100,19 @@ footer b{color:var(--encoyu)}
 </section>
 
 <section class="card" id="a3">
-  <h2><span class="n">3</span>Bütçemize etkisi</h2>
-  <p class="q">Gelirimizi yazalım. Alışverişin kaç saatlik emeğe denk geldiğini ve bütçedeki yerini görelim.</p>
+  <h2><span class="n">3</span>Emek karşılığı</h2>
+  <p class="q">Gelirimizi yazalım. Ödeyeceğimiz toplam tutarın kaç saatlik emeğe denk geldiğini görelim.</p>
   <div class="row">
     <div><label class="f" for="gelir">Aylık net gelir (TL)</label>
     <input type="text" id="gelir" inputmode="decimal" placeholder="Örn. 60.000" autocomplete="off"></div>
     <div><label class="f" for="saat">Aylık çalışma saati</label>
     <input type="text" id="saat" inputmode="numeric" value="160" autocomplete="off"></div>
   </div>
-  <p class="note">Bütçe modeli 50/30/20: İhtiyaç %50, İstek %30, Gelecek %20. Oranlar başlangıç noktasıdır, kişiye göre ayarlanır.</p>
 </section>
 
 <section class="card" id="a4">
-  <h2><span class="n">4</span>Karar kartımız</h2>
-  <p class="q">Rakamlar yazıldığında sonuç burada görünür.</p>
+  <h2><span class="n">4</span>Sonuç</h2>
+  <p class="q">Rakamlar yazıldığında gerçek maliyet burada görünür.</p>
   <div class="res" id="res">
     <div class="lbl" id="r-lbl">Gerçek maliyet</div>
     <div class="big" id="r-big">0 TL</div>
@@ -145,21 +124,6 @@ footer b{color:var(--encoyu)}
     <ul class="steps" id="r-list"></ul>
   </div>
 
-  <div id="sorular" class="hide">
-    <div class="qq"><p>Bu gerçekten ihtiyaç mı?</p>
-      <div class="opts" data-q="q1"><button type="button" data-v="Evet">Evet</button><button type="button" data-v="Hayır">Hayır</button><button type="button" data-v="Emin değilim">Emin değilim</button></div></div>
-    <div class="qq"><p>Bu ayki bütçemize rahatça sığıyor mu?</p>
-      <div class="opts" data-q="q2"><button type="button" data-v="Evet">Evet</button><button type="button" data-v="Hayır">Hayır</button><button type="button" data-v="Emin değilim">Emin değilim</button></div></div>
-    <div class="qq"><p>24 saat sonra hâlâ isteyecek miyiz? Bunu zamana bırakalım.</p></div>
-    <button class="btn" type="button" id="ekle">24 saat bekleme listesine ekle</button>
-  </div>
-
-  <div class="kart" id="kart">
-    <h3>Bekleme listemdeki alışveriş</h3>
-    <ul id="k-list"></ul>
-    <p class="son" id="k-son"></p>
-    <p class="note">Bu kartın ekran görüntüsünü alalım. 24 saat sonra aynı soruyu tekrar sorarız.</p>
-  </div>
 
   <p class="note" id="varsayim"></p>
   <p class="uyari">Bu araç finansal okuryazarlık içindir, yatırım tavsiyesi değildir.</p>
@@ -174,8 +138,7 @@ const PARAM = {
   // TCMB azami aylık akdi faiz (%), 1 Aralık 2026'dan geçerli: 30.000 TL altı / 30.000-180.000 TL / 180.000 TL üzeri
   akdi: { alt: 3.08, orta: 3.58, ust: 4.08 },
   vergi: 1.30,                    // faiz üzerine %15 BSMV + %15 KKDF
-  asgari: { e1: 100000, e2: 200000, o1: 0.20, o2: 0.30, o3: 0.40 }, // BDDK, 19 Kasım 2026, 11605 sayılı karar
-  kova: { ihtiyac: 0.50, istek: 0.30 }
+  asgari: { e1: 100000, e2: 200000, o1: 0.20, o2: 0.30, o3: 0.40 } // BDDK, 19 Kasım 2026, 11605 sayılı karar
 };
 
 function sayi(s){
@@ -211,7 +174,7 @@ function asgariSim(borc,limit){
 }
 
 /* ---- Durum ---- */
-const S={tip:'istek',odeme:'pesin',q1:'',q2:''};
+const S={odeme:'pesin'};
 const $=id=>document.getElementById(id);
 
 function bindSeg(id,key,after){
@@ -221,68 +184,77 @@ function bindSeg(id,key,after){
     b.classList.add('on'); S[key]=b.dataset.v; after&&after(); hesapla();
   });
 }
-bindSeg('tip','tip');
 bindSeg('odeme','odeme',()=>{
   $('f-taksit').classList.toggle('hide',S.odeme!=='taksit');
   $('f-asgari').classList.toggle('hide',S.odeme!=='asgari');
-});
-document.querySelectorAll('.opts').forEach(g=>{
-  g.addEventListener('click',e=>{
-    const b=e.target.closest('button'); if(!b) return;
-    [...g.children].forEach(x=>x.classList.remove('on'));
-    b.classList.add('on'); S[g.dataset.q]=b.dataset.v;
-  });
 });
 ['urun','liste','fiyat','tN','tT','lim','gelir','saat'].forEach(id=>$(id).addEventListener('input',hesapla));
 
 function satir(a,b){ const li=document.createElement('li'); const x=document.createElement('span'); x.textContent=a; const y=document.createElement('span'); y.textContent=b; li.append(x,y); return li; }
 
-let SON=null;
+/* Taksitin gerçek maliyeti: peşin fiyatı bugün alınmış bir fon sayıp,
+   aylık eşit taksitlerle geri ödemeyi bileşik faiz (iç verim oranı) olarak çözüyoruz. */
+function taksitFaiz(P,n,t){
+  if(n*t<=P+0.5) return {aylik:0,yillik:0,ortFon:P*(n+1)/(2*n)};
+  let lo=0, hi=1;
+  for(let i=0;i<200;i++){
+    const r=(lo+hi)/2;
+    const pv=t*(1-Math.pow(1+r,-n))/r;
+    if(pv>P) lo=r; else hi=r;
+  }
+  const r=(lo+hi)/2;
+  let B=P, top=0;
+  for(let k=0;k<n;k++){ top+=B; B=B*(1+r)-t; }
+  return {aylik:r*100,yillik:(Math.pow(1+r,12)-1)*100,ortFon:top/n};
+}
+const KART_YILLIK=(Math.pow(1+PARAM.akdi.orta/100*PARAM.vergi,12)-1)*100;
+
 function hesapla(){
   const fiyat=sayi($('fiyat').value), liste=sayi($('liste').value);
   const res=$('res');
-  $('kart').classList.remove('show');
-  if(!(fiyat>0)){ res.classList.remove('show'); $('sorular').classList.add('hide'); $('varsayim').textContent=''; SON=null; return; }
+  if(!(fiyat>0)){ res.classList.remove('show'); $('varsayim').textContent=''; return; }
 
-  let maliyet=fiyat, etiket='Peşin ödediğimizde maliyet', ilkAy=fiyat, yorum='', satirlar=[], varsayim='';
+  let maliyet=fiyat, etiket='Peşin ödediğimizde maliyet', yorum='', satirlar=[], varsayim='';
+  let t1v='-', t1t='';
   const gelir=sayi($('gelir').value), saat=sayi($('saat').value);
-  const ihtiyac=S.tip==='ihtiyac';
 
   satirlar.push(['Ödeyeceğimiz fiyat',tl(fiyat)]);
   if(liste>fiyat){
     const ind=liste-fiyat;
     satirlar.push(['İndirim ('+nf1.format(ind/liste*100)+'%)',tl(ind)]);
-    yorum = ihtiyac
-      ? 'İndirim '+tl(ind)+'. İhtiyaç olduğu için fiyat farkı gerçek bir kazanç.'
-      : 'İndirim '+tl(ind)+' görünüyor. İhtiyacımız yoksa kazandığımız değil, harcadığımız tutar '+tl(fiyat)+'.';
-  } else if(!ihtiyac){
-    yorum='İhtiyacımız yoksa bu alışverişte harcadığımız tutar '+tl(fiyat)+'.';
+    yorum='İndirim '+tl(ind)+' görünüyor. Kararı etkileyen, ödeyeceğimiz toplam tutar.';
   } else {
-    yorum='İhtiyaç olan bir alışverişte önemli olan, ödeme şeklinin maliyeti artırıp artırmadığı.';
+    yorum='Kararı etkileyen, ödeyeceğimiz toplam tutar.';
   }
 
   if(S.odeme==='taksit'){
     const n=Math.round(sayi($('tN').value)), t=sayi($('tT').value);
     if(n>0 && t>0){
-      maliyet=n*t; ilkAy=t; etiket='Taksitle toplam ödeyeceğimiz tutar';
+      maliyet=n*t; etiket='Taksitle toplam ödeyeceğimiz tutar';
       const fark=maliyet-fiyat;
+      const f=taksitFaiz(fiyat,n,t);
       satirlar.push([n+' taksit × '+tl(t),tl(maliyet)]);
       satirlar.push(['Fiyata göre fark',(fark>=0?'+':'')+tl(fark)]);
       if(fark>0.5){
-        yorum+=' Taksit toplamı fiyatın '+tl(fark)+' üzerinde; bu fark vade farkı ya da ek maliyet olabilir.';
+        satirlar.push(['Aylık gerçek faiz','%'+nf1.format(f.aylik)]);
+        satirlar.push(['Yıllık bileşik maliyet','%'+nf1.format(f.yillik)]);
+        satirlar.push(['Ortalama kullandığımız fon',tl(f.ortFon)]);
+        t1v='%'+nf1.format(f.yillik); t1t='yıllık bileşik maliyet';
+        yorum+=' Peşin fiyatı ('+tl(fiyat)+') bugün ödeseydik, taksit bize yaklaşık '+tl(f.ortFon)+' tutarında bir fon kullandırıyor ve bunun yıllık bileşik maliyeti %'+nf1.format(f.yillik)+'. Karşılaştırma için, kart borcunda azami faiz ve vergilerle yıllık bileşik maliyet yaklaşık %'+nf1.format(KART_YILLIK)+'.';
       } else {
-        yorum+=' Taksit toplamı fiyatla aynı görünüyor. Maliyet artmıyor; ama her ay '+tl(t)+' sabit çıkış olarak bütçemize giriyor.';
+        t1v='%0'; t1t='yıllık maliyet';
+        yorum+=' Taksit toplamı peşin fiyatla aynı: vade farkı yok. Maliyet artmıyor; ama her ay '+tl(t)+' sabit çıkış olarak bütçemize giriyor.';
       }
-      varsayim='Taksit tutarı mağazanın gösterdiği aylık tutar olarak alındı.';
+      varsayim='Peşin fiyatı bugün alınmış bir fon sayıp aylık eşit taksitlerle geri ödemeyi bileşik faiz olarak hesaplıyoruz. Taksit tutarı mağazanın gösterdiği aylık tutardır. Yıllık oran = (1 + aylık oran)^12 − 1.';
     } else {
-      etiket='Taksit bilgisini yazalım'; maliyet=fiyat;
-      varsayim='Taksit sayısı ve aylık tutarı yazınca toplam maliyet hesaplanır.';
+      etiket='Taksit bilgisini yazalım';
+      varsayim='Taksit sayısı ve aylık tutarı yazınca toplam maliyet ve gerçek faiz hesaplanır.';
     }
   } else if(S.odeme==='asgari'){
     const limit=sayi($('lim').value);
     if(limit>0){
       const r=asgariSim(fiyat,limit);
-      maliyet=r.paid; ilkAy=r.ilk; etiket='Asgari ödemeyle toplam ödeyeceğimiz tutar';
+      maliyet=r.paid; etiket='Asgari ödemeyle toplam ödeyeceğimiz tutar';
       satirlar.push(['Asgari ödeme oranı','%'+Math.round(r.oran*100)]);
       satirlar.push(['İlk ay ödemesi',tl(r.ilk)]);
       if(r.ay12) satirlar.push(['12 ay sonra kalan borç',tl(r.ay12.kalan)]);
@@ -291,53 +263,30 @@ function hesapla(){
       yorum+=' Her ay yalnız asgari tutarı ödersek borç '+r.ay+' ayda biter ve '+tl(fiyat)+' yerine '+tl(r.paid)+' öderiz.';
       varsayim='Varsayımlar: kartta başka borç yok, yeni harcama yok, her ay yalnız asgari ödeme yapılıyor. Faiz: TCMB azami aylık akdi faiz (1 Aralık 2026\'dan geçerli: 30.000 TL altı %3,08 · 30.000–180.000 TL %3,58 · 180.000 TL üzeri %4,08), üzerine %15 BSMV + %15 KKDF. Asgari oran: limit 100.000 TL ve altı %20, 100.000–200.000 TL %30, üzeri %40 (BDDK, 19 Kasım 2026). Gerçek kart koşullarımız farklı olabilir.';
     } else {
-      etiket='Kart limitini yazalım'; maliyet=fiyat;
+      etiket='Kart limitini yazalım';
       varsayim='Limit, asgari ödeme oranını belirler; limiti yazınca hesap yapılır.';
     }
   }
 
-  // Büyük sayı ve ilk karo
   $('r-lbl').textContent=etiket;
   $('r-big').textContent=tl(maliyet);
   $('r-yorum').textContent=yorum;
 
-  // Karolar: emek ve kova
-  let t1v='-',t1t='Gelirimizi yazalım',t2v='-',t2t='Gelirimizi yazalım';
+  let t2v='-',t2t='Gelirimizi yazalım';
   if(gelir>0 && saat>0){
     const saatlik=gelir/saat, emek=maliyet/saatlik;
-    t1v=nf1.format(emek)+' saat'; t1t='emeğe denk ('+nf1.format(emek/8)+' iş günü)';
-    const oran=ihtiyac?PARAM.kova.ihtiyac:PARAM.kova.istek, kovaAd=ihtiyac?'İhtiyaç':'İstek';
-    const kova=gelir*oran;
-    t2v='%'+nf0.format(maliyet/kova*100); t2t='aylık '+kovaAd+' kovamızın (%'+Math.round(oran*100)+', '+tl(kova)+')';
-    satirlar.push(['İlk ay çıkışı / '+kovaAd+' kovası','%'+nf0.format(ilkAy/kova*100)]);
+    t2v=nf1.format(emek)+' saat'; t2t='emeğe denk ('+nf1.format(emek/8)+' iş günü)';
     satirlar.push(['Emek karşılığı',nf1.format(emek)+' saat']);
   }
+  if(t1v==='-'){ t1v=tl(maliyet-fiyat>0?maliyet-fiyat:0); t1t='fiyatın üzerinde ödeme'; }
   $('t1v').textContent=t1v; $('t1t').textContent=t1t;
   $('t2v').textContent=t2v; $('t2t').textContent=t2t;
 
   const ul=$('r-list'); ul.textContent='';
-  satirlar.forEach(s=>ul.appendChild(satir(s[0],s[1])));
+  satirlar.forEach(x=>ul.appendChild(satir(x[0],x[1])));
   res.classList.add('show');
-  $('sorular').classList.remove('hide');
   $('varsayim').textContent=varsayim;
-  SON={maliyet:maliyet,fiyat:fiyat};
 }
-
-$('ekle').addEventListener('click',()=>{
-  if(!SON) return;
-  const urun=$('urun').value.trim()||'Alışveriş';
-  const sonra=new Date(Date.now()+24*3600*1000);
-  const tarih=sonra.toLocaleString('tr-TR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-  const ul=$('k-list'); ul.textContent='';
-  ul.appendChild(satir('Ürün',urun));
-  ul.appendChild(satir('Ödeyeceğimiz fiyat',tl(SON.fiyat)));
-  ul.appendChild(satir('Gerçek maliyet',tl(SON.maliyet)));
-  ul.appendChild(satir('İhtiyaç mı?',S.q1||'Henüz cevaplamadık'));
-  ul.appendChild(satir('Bütçemize sığıyor mu?',S.q2||'Henüz cevaplamadık'));
-  $('k-son').textContent='Karar zamanı: '+tarih+'. Bugün almıyoruz, yarın yeniden bakıyoruz.';
-  $('kart').classList.add('show');
-  $('kart').scrollIntoView({behavior:'smooth',block:'center'});
-});
 </script>
 </body>
 </html>
