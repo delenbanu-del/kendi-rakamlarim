@@ -110,6 +110,11 @@ svg{width:100%;height:auto;display:block}
       <button data-p="2">Atak<small>Orta–yüksek risk</small></button>
       <button data-p="3">Agresif<small>En yüksek risk</small></button>
     </div>
+    <div id="sendBox" class="hide">
+      <p style="font-size:14.5px;margin-bottom:4px"><b>Takma ad veya masa no</b> <span style="color:var(--mut);font-weight:400">(isteğe bağlı)</span></p>
+      <input id="nick" maxlength="20" placeholder="örn. Masa 3" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:6px">
+      <p style="font-size:12.5px;color:var(--mut);margin-bottom:14px">Oyun bitince sonucun, eğitmenin grup görünümü için isimsiz olarak gönderilir. Gerçek adın istenmez.</p>
+    </div>
     <button class="btn gold" id="start" disabled>Başla</button>
     <p class="foot">Kurgusal bir simülasyondur. Şirketler ve haberler gerçek değildir; yatırım tavsiyesi değildir.</p>
   </div>
@@ -200,6 +205,15 @@ const FRAME={
   Z:'Bağımsız bir analiz kuruluşu: A hissesinin önümüzdeki dönemde değer kaybetme olasılığı %30.'
 };
 const PROF=['Muhafazakâr','Dengeli','Atak','Agresif'];
+/* Sonuçları toplu görmek için: Google Apps Script web uygulaması adresini buraya yapıştır. Boşsa hiçbir şey gönderilmez. */
+const SHEET_URL='https://script.google.com/macros/s/AKfycby5IgnEAI83qT7bRUd7HDWMdAxd8b2fNMSVQ3s6nSbr1hHFt-yr_7MfOaI3auHFwlnd/exec';
+let SENT=false;
+function sendResult(d){
+  if(!SHEET_URL||SENT)return;SENT=true;
+  const q=new URLSearchParams(location.search);
+  d.oturum=q.get('oturum')||'';d.takma=($('nick').value||'').trim();
+  try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});}catch(e){}
+}
 const PLINE=['Garanti olsun, dokunmayayım.','Ne çok riskli ne çok durağan — ortası.','Fırsatı görürsem değerlendiririm.','Daha fazla, daha hızlı.'];
 const TL=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const PCT=n=>(n>=0?'+':'')+n.toFixed(1).replace('.',',')+'%';
@@ -221,7 +235,7 @@ document.querySelectorAll('#prof button').forEach(b=>b.onclick=()=>{
   S.prof=+b.dataset.p;$('start').disabled=false;});
 function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb&&cb(b);});}
 seg('modeSel',b=>{});seg('lenSel',b=>{$('ln').textContent=b.dataset.n;});
-(function(){const q=new URLSearchParams(location.search);
+(function(){if(SHEET_URL)$('sendBox').classList.remove('hide');const q=new URLSearchParams(location.search);
   if(q.get('tur')==='10'){document.querySelector('#lenSel [data-n="10"]').click();}
   if(q.get('mod')==='masa'){document.querySelector('#modeSel [data-m="masa"]').click();}})();
 $('start').onclick=()=>{setLen(+document.querySelector('#lenSel .on').dataset.n);TEAM=document.querySelector('#modeSel .on').dataset.m==='masa';
@@ -409,9 +423,10 @@ function report(){
       else cmpHTML='<div class="card"><p style="font-size:14.5px">Bireysel oyun sonucu bu telefonda kayıtlı değil. Masadan bir kişi kendi telefonundaki bireysel sonucunu okuyarak karşılaştırabilir.</p></div>';}
   }catch(e){}
   $('teamcmp').innerHTML=cmpHTML;
+  sendResult({mod:TEAM?'masa':'bireysel',tur:R,sonuc:Math.round(fin),dokunmasa:Math.round(hold),fark:Math.round(diff),islem:trades,panik:panic,fomo:fomo,suru:herd,ort_hisse:Math.round(avgExpo),davranis_profil:PROF[prof],beyan_profil:PROF[said],sirket_bilgisi_acma:S.opens,veri_gerekce:dataN,gerekce_sayi:given,elde_tutma:sB>sA?1:0,cerceve:S.frame});
   show('s-report');
 }
-$('again').onclick=()=>{fresh();TEAM=false;document.querySelectorAll('#prof button').forEach(x=>x.classList.remove('on'));$('start').disabled=true;show('s-intro');};
+$('again').onclick=()=>{SENT=false;fresh();TEAM=false;document.querySelectorAll('#prof button').forEach(x=>x.classList.remove('on'));$('start').disabled=true;show('s-intro');};
 </script>
 </body>
 </html>
