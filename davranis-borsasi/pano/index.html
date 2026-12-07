@@ -22,13 +22,13 @@ h1{font-size:28px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:18px}
 <script>
 // Apps Script web uygulaması adresi (oyundaki SHEET_URL ile aynı). Ya da ?api=... ile verilir.
 const API='https://script.google.com/macros/s/AKfycby5IgnEAI83qT7bRUd7HDWMdAxd8b2fNMSVQ3s6nSbr1hHFt-yr_7MfOaI3auHFwlnd/exec';
-const q=new URLSearchParams(location.search),api=q.get('api')||API,oturum=q.get('oturum')||'';
+const q=new URLSearchParams(location.search),api=q.get('api')||API,oturum=q.get('oturum')||'';const modF=q.get('mod')||'';
 const P=['Muhafazakâr','Dengeli','Atak','Agresif'],TL=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 function bars(el,counts,total){document.getElementById(el).innerHTML=P.map((p,i)=>`<div class="r"><div class="l">${p}</div><div class="bar"><i style="width:${total?counts[i]/total*100:0}%"></i></div><div class="n">${counts[i]}</div></div>`).join('');}
 function draw(rows){
   const n=rows.length,num=k=>rows.map(r=>+r[k]||0);
-  document.getElementById('sub').textContent=(oturum?'Oturum: '+oturum+' · ':'')+n+' katılımcı sonucu · her 6 saniyede yenilenir';
+  document.getElementById('sub').textContent=(oturum?'Oturum: '+oturum+' · ':'')+(modF?(modF==='masa'?'Masa modu · ':'Bireysel mod · '):'')+n+' katılımcı sonucu · her 6 saniyede yenilenir';
   const fark=avg(num('fark'));
   document.getElementById('kpi').innerHTML=
    `<div class="k"><b>${n}</b><span>Tamamlanan oyun</span></div>`+
@@ -44,7 +44,7 @@ function draw(rows){
 async function yukle(){
   if(!api){document.getElementById('sub').textContent='Adres tanımlı değil. Sayfa adresinin sonuna ?api=APPS_SCRIPT_ADRESI ekle.';return;}
   try{const u=api+(api.includes('?')?'&':'?')+'ozet=1'+(oturum?'&oturum='+encodeURIComponent(oturum):'');
-    const d=await (await fetch(u)).json();draw(d.satirlar||[]);document.getElementById('st').textContent='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR');}
+    const d=await (await fetch(u)).json();draw((d.satirlar||[]).filter(r=>!modF||r.mod===modF));document.getElementById('st').textContent='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR');}
   catch(e){document.getElementById('st').textContent='Veri alınamadı, yeniden denenecek.';}
 }
 yukle();setInterval(yukle,6000);
