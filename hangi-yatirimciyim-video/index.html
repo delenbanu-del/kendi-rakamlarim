@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hangi Yatırımcıyım? — Davranışsal Finans</title>
+<meta name="claude:search" content="On soruluk davranışsal finans testi: kişinin dört yatırımcı tipinden hangisine yakın olduğunu, baskın önyargılarını ve koruma reçetesini gösterir. Beyaz zemin, mor düğmeler, renkli risk çizelgesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A2540; --mor:#635BFF; --amor:#7A73FF; --cam:#00D4FF; --yes:#15BE53; --kir:#F5476B; --sar:#FFB020;
+    --gri:#697386; --koy:#425466; --ciz:#E3E8EE; --zem:#F6F9FC; --morsoft:#EEEDFF;
+    --kor:#00D4FF; --tak:#15BE53; --bag:#FFB020; --atl:#F5476B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);min-height:100vh;background:#fff;
+    display:flex;align-items:center;justify-content:center;padding:34px 16px 28px;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;left:0;right:0;top:0;height:10px;z-index:5;
+    background:linear-gradient(90deg,var(--mor),var(--cam),var(--yes),var(--sar),var(--kir),var(--mor));background-size:200% 100%;animation:stripe 8s linear infinite}
+  @keyframes stripe{to{background-position:200% 0}}
+  .wrap{width:100%;max-width:680px;position:relative;z-index:1}
+  .card{background:#fff;border:1px solid var(--ciz);border-radius:20px;padding:38px 34px 34px;
+    box-shadow:0 2px 4px rgba(10,37,64,.04),0 18px 44px rgba(10,37,64,.10);animation:fadein .5s ease both}
+  @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #intro,#quiz,#result{animation:fadein .5s ease both}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--mor);
+    font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  h1{font-weight:800;font-size:34px;line-height:1.1;letter-spacing:-.5px;color:var(--ink);margin-bottom:14px}
+  h1 .thin{font-weight:500;color:var(--gri);display:block;font-size:19px;letter-spacing:0;margin-top:8px}
+  .lead{font-weight:500;font-size:16px;line-height:1.6;color:var(--koy);margin-bottom:26px;max-width:52ch}
+  .hairline{height:1px;background:var(--ciz);margin:22px 0}
+  .btn{font-family:inherit;cursor:pointer;border:none;border-radius:999px;font-weight:800;font-size:15px;
+    padding:15px 28px;background:var(--mor);color:#fff;transition:transform .15s ease,box-shadow .15s ease,background .15s;
+    box-shadow:0 8px 20px rgba(99,91,255,.28)}
+  .btn:hover{transform:translateY(-2px);background:#4B44D9}
+  .btn:focus-visible,.opt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .btn.ghost{background:#fff;color:var(--mor);border:2px solid var(--mor);box-shadow:none}
+  .btn.ghost:hover{background:var(--morsoft);color:#4B44D9}
+  .meta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .meta div{font-size:12.5px;color:var(--gri);font-weight:600;background:var(--zem);border:1px solid var(--ciz);border-radius:14px;padding:10px 16px}
+  .meta b{display:block;color:var(--mor);font-weight:800;font-size:21px;margin-bottom:2px;letter-spacing:-.3px}
+
+  .ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .pcount{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mor);font-weight:800}
+  .pbar{height:8px;border-radius:8px;background:var(--ciz);overflow:hidden;margin-bottom:28px}
+  .pfill{height:100%;background:linear-gradient(90deg,var(--mor),var(--cam));width:0;transition:width .4s ease;border-radius:8px}
+  .q{font-weight:800;font-size:22px;line-height:1.3;color:var(--ink);margin-bottom:22px;letter-spacing:-.3px}
+  .opt{display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--ciz);
+    border-radius:14px;padding:16px 18px;margin-bottom:12px;color:var(--ink);font-size:15px;font-weight:600;line-height:1.45;
+    transition:all .15s ease;position:relative;box-shadow:0 1px 2px rgba(10,37,64,.04)}
+  .opt:hover{border-color:var(--mor);background:var(--morsoft);transform:translateX(3px)}
+  .opt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:14px 0 0 14px;background:transparent;transition:background .15s}
+  .opt:hover::before{background:var(--mor)}
+
+  .badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;
+    font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;margin-bottom:18px;color:var(--ink)}
+  .ptitle{font-weight:800;font-size:40px;line-height:1;letter-spacing:-1px;color:var(--ink);margin-bottom:10px}
+  .ptag{font-weight:600;font-style:italic;font-size:17px;color:var(--mor);margin-bottom:20px}
+  .pdesc{font-weight:500;font-size:15.5px;line-height:1.65;color:var(--koy);margin-bottom:8px}
+  .sect{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mor);font-weight:800;margin:26px 0 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:var(--zem);border:1px solid var(--ciz);border-radius:14px;padding:12px 14px;font-size:13px;flex:1 1 170px}
+  .chip b{display:block;color:var(--ink);font-weight:800;font-size:14px;margin-bottom:3px}
+  .chip span{color:var(--gri);font-weight:500;line-height:1.4;font-size:12.5px}
+  .rx{list-style:none}
+  .rx li{position:relative;padding:11px 0 11px 28px;font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.5;border-bottom:1px solid var(--ciz)}
+  .rx li:last-child{border-bottom:none}
+  .rx li::before{content:"";position:absolute;left:2px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--yes)}
+  .spectrum{margin:6px 0 4px}
+  .spec-track{position:relative;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--kor),var(--tak),var(--bag),var(--atl));margin:16px 0 12px}
+  .spec-dot{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;transform:translate(-50%,-50%);background:#fff;border:4px solid var(--ink);box-shadow:0 2px 8px rgba(10,37,64,.25);opacity:0;transition:left .7s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .spec-labels{display:flex}
+  .spec-labels span{flex:1;text-align:center;font-size:11.5px;color:var(--gri);font-weight:600}
+  .spec-labels span.on{color:var(--ink);font-weight:800;font-size:12.5px}
+  .qabox{background:var(--morsoft);border:1px solid #D9D6FF;border-radius:16px;padding:18px 20px;margin-top:26px}
+  .qabox p{font-size:14px;font-weight:500;line-height:1.6;color:var(--ink)}
+  .qabox b{color:#4B44D9;font-weight:800}
+  .actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .foot{text-align:center;margin-top:20px;font-size:12px;color:var(--gri);font-weight:600;letter-spacing:.02em}
+  .foot b{color:var(--ink);font-weight:800}
+  .hidden{display:none}
+  @media(max-width:520px){.card{padding:28px 22px}h1{font-size:27px}.ptitle{font-size:32px}.q{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card">
+
+    <!-- INTRO -->
+    <div id="intro">
+      <div class="kicker">Davranışsal Finans · Banu Delen</div>
+      <h1>Hangi Yatırımcıyım?<span class="thin">Bilip de neden doğru davranamadığını keşfet.</span></h1>
+      <p class="lead">10 kısa soru. Sonunda dört davranışsal yatırımcı tipinden hangisine yakın olduğunu, en güçlü önyargılarını ve sana özel “koruma reçeteni” göreceksin. Doğru ya da yanlış cevap yok — sadece dürüst olan var.</p>
+      <button class="btn" onclick="start()">Teste Başla</button>
+      <div class="meta">
+        <div><b>10</b>soru</div>
+        <div><b>~4 dk</b>süre</div>
+        <div><b>4</b>yatırımcı tipi</div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz" class="hidden">
+      <div class="ptop"><span class="pcount" id="pcount">Soru 1 / 10</span></div>
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+      <div class="q" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="hidden"></div>
+
+  </div>
+  <div class="foot"><b>Banu Delen</b> · Finans Eğitmeni ve Profesyonel Koç<br>Davranışsal Finans · interaktif araç</div>
+</div>
+
+<script>
+const Q = [
+ {q:"Portföyün bir ayda %20 düştü. İlk içsel tepkin?",
+  a:[["İçim daralır; satmaya da korkarım, bir şey yapmadan beklerim.","K"],
+     ["Herkes ne yapıyor diye bakar, ona göre hareket ederim.","T"],
+     ["Analizime güvenirim; fırsat görürsem üstüne eklerim.","B"],
+     ["Hemen işlem yaparım, durumu çevirmek isterim.","A"]]},
+ {q:"Yeni bir yatırım kararında en çok neye güvenirsin?",
+  a:[["İçimdeki güvenlik hissine; riskli görünüyorsa uzak dururum.","K"],
+     ["Çevrenin, uzmanların ve gündemin yönüne.","T"],
+     ["Kendi araştırmama ve rakamlara.","B"],
+     ["Sezgime ve hızıma; fırsat kaçmasın.","A"]]},
+ {q:"“Herkes şu an altın / döviz / şu hisseyi alıyor.” Sen?",
+  a:[["Karışmam; kendi köşemde dururum.","K"],
+     ["Bir bildikleri vardır, ben de kaçırmayayım.","T"],
+     ["Kalabalık genelde yanılır; tersini düşünürüm.","B"],
+     ["Geç kalmadan ben de girerim, hatta fazlasıyla.","A"]]},
+ {q:"Paranı düşünürken aklındaki ilk duygu hangisi?",
+  a:[["Kaybetme korkusu / güvende olma ihtiyacı.","K"],
+     ["Geride kalma kaygısı.","T"],
+     ["Doğru kararı verme, haklı çıkma isteği.","B"],
+     ["Büyütme hevesi ve heyecan.","A"]]},
+ {q:"Ne sıklıkla alım-satım yaparsın?",
+  a:[["Neredeyse hiç; bir kez kurar, dokunmam.","K"],
+     ["Gündem hareketlendikçe.","T"],
+     ["Planlı; sadece analizim değişince.","B"],
+     ["Sık; piyasayı takip etmek hoşuma gider.","A"]]},
+ {q:"Kârda olan bir yatırımın var. Ne yaparsın?",
+  a:[["Hemen satar, kârı cebe atarım; kaçmasın.","K"],
+     ["Başkaları ne yapıyor diye bakarım.","T"],
+     ["Hedef fiyatıma göre planlı çıkarım.","B"],
+     ["Daha da yükselir diye tutar, üstüne eklerim.","A"]]},
+ {q:"Zararda olan bir yatırımın var. Ne yaparsın?",
+  a:[["Başa baş gelene kadar satmam, beklerim.","K"],
+     ["Çevrem ne diyor, ona bakarım.","T"],
+     ["Tezim bozulduysa zararı keser, çıkarım.","B"],
+     ["Ortalama düşürmek için daha çok alırım.","A"]]},
+ {q:"Bir yatırım hatası yaptın. Kendine ne dersin?",
+  a:[["Keşke hiç girmeseydim; bir daha denemem.","K"],
+     ["Herkes kaybetti, normal bir şey.","T"],
+     ["Şanssızlıktı; aslında analizim doğruydu.","B"],
+     ["Bir dahakine daha hızlı olurum.","A"]]},
+ {q:"Yatırım bilgini ağırlıkla nereden alırsın?",
+  a:[["Çok takip etmem; kafam karışıyor.","K"],
+     ["Sosyal medya, gündem, çevre.","T"],
+     ["Kendi derin araştırmam, raporlar.","B"],
+     ["Hızlı kaynaklar, anlık fırsat sinyalleri.","A"]]},
+ {q:"Sana en yakın cümle hangisi?",
+  a:[["“Dokunmayayım, dursun yerinde.”","K"],
+     ["“Herkes alıyorsa bir bildikleri vardır.”","T"],
+     ["“Ben piyasadan daha iyi bilirim.”","B"],
+     ["“Daha fazla, daha hızlı, hemen şimdi.”","A"]]},
+];
+
+const P = {
+ K:{name:"MUHAFAZAKÂR", color:"#00D4FF", tag:"En düşük risk",
+    line:"“Garanti olsun, dokunmayayım.”",
+    desc:"Sermayeni korumak senin için her şeyin önünde gelir; kaybetmekten kaçınmak en güçlü yönün. Ama dalgalanmadan kaçarken, harekete geçmemenin —özellikle enflasyonda— sessiz bir kayıp olduğunu gözden kaçırabilirsin.",
+    bias:[["Kayıptan kaçınma","Kaybın acısı seni felç eder; zarardakini satamazsın."],
+          ["Statüko yanlılığı","“Dursun yerinde” deyip değiştirmeme eğilimi."],
+          ["Sahiplik etkisi","Elindekine olduğundan fazla değer biçersin."]],
+    rx:["Harekete geçmemenin de bir risk olduğunu yaz: “Beklemek = reel kayıp.”",
+        "Küçük, otomatik ve düşük riskli adımlarla başla; karar erteleme.",
+        "Yatırımı tarihe bağla (her ayın 1’i), iç sese değil.",
+        "Yılda bir kez gözden geçirme randevusu koy; arada karıştırma."]},
+ T:{name:"DENGELİ", color:"#15BE53", tag:"Orta risk",
+    line:"“Ne çok riskli ne çok durağan — ortası.”",
+    desc:"Risk ile getiri arasında orta yolu ararsın, aşırıya kaçmazsın. Ama net bir kanaatin olmadığında kararı gündeme, çevreye ve son trende bırakırsın — herkesle aynı anda heyecanlanır, aynı anda çekilirsin.",
+    bias:[["Sürü davranışı","Kararını kalabalığın yönüne göre verirsin."],
+          ["Güncellik yanlılığı","Son olanı geleceğe uzatırsın: “Hep böyle gidecek.”"],
+          ["Pişmanlıktan kaçınma","“Kaçırmayayım” korkusu seni geç kalmış alıma iter."]],
+    rx:["İşlem öncesi tek soru: “Bunu ben mi istiyorum, herkes aldığı için mi?”",
+        "Bilgi kaynaklarını ikiye indir; gündem gürültüsünü kıs.",
+        "Bir yazılı plan yap, kalabalık değişince planı değil gerekçeni sorgula.",
+        "Otomatik, kurallı birikim kur — gündeme tepki verme ihtiyacını azalt."]},
+ B:{name:"ATAK", color:"#FFB020", tag:"Orta–yüksek risk",
+    line:"“Fırsatı görürsem değerlendiririm.”",
+    desc:"Büyüme odaklısın, hesaplı risk almaktan çekinmezsin; kendi araştırmana güvenir, kalabalığa karşı gidebilirsin. Bu güven aşırıya kaçınca kendi tezini doğrulayan veriyi seçer, yanıldığında “şanssızlık” dersin.",
+    bias:[["Aşırı güven","Tahmin gücünü ve bilgini abartırsın."],
+          ["Doğrulama yanlılığı","Sadece seni haklı çıkaran veriyi okursun."],
+          ["Kendine atfetme","Kâr = benim zekâm, zarar = kötü şans."]],
+    rx:["Karar günlüğü tut: her tahmini tarihle yaz, sonra puanla.",
+        "Her tez için zorunlu bir “şeytanın avukatı” karşı görüş yaz.",
+        "Çeşitlendirmeyi kural yap; tek bir “kesin” fikre yığma.",
+        "İşlem öncesi sor: “Yanılıyor olsaydım, nereden anlardım?”"]},
+ A:{name:"AGRESİF", color:"#F5476B", tag:"En yüksek risk",
+    line:"“Daha fazla, daha hızlı, hemen şimdi.”",
+    desc:"Kontrolü ve heyecanı seversin, risk almaktan kaçmazsın. Enerjin fırsatları görmeni sağlar; ama hız ve özgüven birleşince çok işlem yapar, kendini kontrol etmekte zorlanır ve komisyona/duyguya yenilirsin.",
+    bias:[["Aşırı güven","Kazanacağına dair inancın gerçeğin önüne geçer."],
+          ["Kontrol yanılsaması","Sonucu yönetebileceğini sanırsın."],
+          ["Öz-denetim zaafı","“Bir işlem daha” dürtüsünü durdurmak zor gelir."]],
+    rx:["İşlem sayısına haftalık tavan koy; aşınca dur.",
+        "Büyük kararda 48 saat soğuma süresi uygula.",
+        "Heyecanı küçük bir “oyun hesabına” hapset (örn. portföyün %5’i).",
+        "Ana portföyü otomatiğe bağla; ona elini sürme."]},
+};
+
+let idx=0, scores={K:0,T:0,B:0,A:0};
+
+function start(){ idx=0; scores={K:0,T:0,B:0,A:0};
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+function render(){
+  const item=Q[idx];
+  document.getElementById('pcount').textContent="Soru "+(idx+1)+" / "+Q.length;
+  document.getElementById('pfill').style.width=((idx)/Q.length*100)+"%";
+  document.getElementById('qtext').textContent=item.q;
+  const wrap=document.getElementById('opts'); wrap.innerHTML="";
+  item.a.forEach(([txt,key])=>{
+    const b=document.createElement('button'); b.className="opt"; b.textContent=txt;
+    b.onclick=()=>{ scores[key]++; idx++;
+      if(idx<Q.length){ document.getElementById('pfill').style.width=(idx/Q.length*100)+"%"; render(); }
+      else showResult();
+    };
+    wrap.appendChild(b);
+  });
+}
+function showResult(){
+  document.getElementById('quiz').classList.add('hidden');
+  const order=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]);
+  const win=order[0]; const p=P[win];
+  const labels={K:"Muhafazakâr",T:"Dengeli",B:"Atak",A:"Agresif"};
+  const specOrder=["K","T","B","A"];
+  const idx=specOrder.indexOf(win);
+  const pos=(idx+0.5)/4*100;
+  const specLabels=specOrder.map(k=>`<span class="${k===win?'on':''}">${labels[k]}</span>`).join("");
+  const spectrum=`<div class="spectrum"><div class="spec-track"><div class="spec-dot" id="specDot" style="left:${pos}%"></div></div><div class="spec-labels">${specLabels}</div></div>`;
+  const chips=p.bias.map(b=>`<div class="chip"><b>${b[0]}</b><span>${b[1]}</span></div>`).join("");
+  const rx=p.rx.map(r=>`<li>${r}</li>`).join("");
+  const r=document.getElementById('result');
+  r.innerHTML=`
+    <div class="badge" style="background:${p.color}">${p.tag}</div>
+    <div class="ptitle">${p.name}</div>
+    <div class="ptag">${p.line}</div>
+    <p class="pdesc">${p.desc}</p>
+    <div class="hairline"></div>
+    <div class="sect">Risk profilin</div>
+    ${spectrum}
+    <div class="sect">Baskın önyargıların</div>
+    <div class="chips">${chips}</div>
+    <div class="sect">Sana özel koruma reçetesi</div>
+    <ul class="rx">${rx}</ul>
+    <div class="qabox"><p><b>Neden bilip de yapamıyoruz?</b> Çünkü doğru davranışın bilgisi zihnin yavaş, mantıklı katmanında durur; ama karar anını korku, heyecan ve kalabalık baskısıyla hızlı zihin yönetir. Çözüm daha çok bilmek değil — bu reçeteyi bir <b>sisteme</b> çevirip kararı o ana bırakmamaktır.</p></div>
+    <div class="actions">
+      <button class="btn" onclick="commit('${win}')">Koruma Kuralımı Yaz</button>
+      <button class="btn ghost" onclick="start()">Testi Tekrarla</button>
+    </div>`;
+  r.classList.remove('hidden');
+  setTimeout(()=>{const d=document.getElementById('specDot'); if(d)d.style.opacity=1;},80);
+}
+function commit(win){
+  const labels={K:"Muhafazakâr",T:"Dengeli",B:"Atak",A:"Agresif"};
+  const p=P[win];
+  const r=document.getElementById('result');
+  r.innerHTML=`
+    <div class="kicker">Kapanış Taahhüdü</div>
+    <h1 style="font-size:27px">Tek Cümlelik Koruma Kuralı<span class="thin">Niyet değil, sistem yaz.</span></h1>
+    <div class="qabox" style="margin-top:8px"><p style="font-size:15.5px;line-height:1.9">
+      Ben bir <b>${labels[win]}</b> yatırımcıyım.<br>
+      En çok <b>${p.bias[0][0].toLowerCase()}</b> tuzağına düşüyorum.<br>
+      Bunu önlemek için bundan sonra <b>______________________</b> yapacağım.
+    </p></div>
+    <p class="pdesc" style="margin-top:18px">Boşluğu otomatik, kurallı, tarihli ve ölçülebilir bir sisteme çevir. Örnek: <i>“Her ayın 1’inde otomatik 2.000 TL yatıracağım ve büyük al-sat kararlarında 48 saat bekleyeceğim.”</i> Bu kuralı telefonunun takvimine tekrarlayan bir hatırlatma olarak ekle.</p>
+    <div class="actions">
+      <button class="btn ghost" onclick="showResult()">Geri Dön</button>
+      <button class="btn" onclick="start()">Yeniden Başla</button>
+    </div>`;
+}
+</script>
+</body>
+</html>

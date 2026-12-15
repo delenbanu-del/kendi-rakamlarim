@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50/20/20/10 Bütçe Hesaplayıcı · Banu Delen</title>
+<meta name="claude:search" content="Mobil uyumlu bütçe hesaplayıcı: net aylık geliri girince 50/20/20/10 dağılımını renkli çubuk ve kartlarla gösterir, gerçek harcamayı ideal dağılımla karşılaştırır. Beyaz zemin, mor, camgöbeği, yeşil ve sarı renkler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;--card:#FFFFFF;--ink:#0A2540;--muted:#697386;--accent:#635BFF;--accent-dark:#0A2540;
+    --line:#E3E8EE;--soft:#F6F9FC;--pos:#15BE53;--steel:#425466;--warn:#F5476B;--gold:#FFB020;
+    --c-need:#635BFF;--c-life:#00D4FF;--c-invest:#15BE53;--c-flex:#FFB020;
+    --shadow:0 2px 4px rgba(10,37,64,.04),0 18px 44px rgba(10,37,64,.10);--shadow-sm:0 4px 14px rgba(10,37,64,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    background:var(--bg);
+    
+    color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;padding:30px 16px 32px;
+  }
+  body::before{content:"";position:fixed;left:0;right:0;top:0;height:10px;z-index:5;
+    background:linear-gradient(90deg,#635BFF,#00D4FF,#15BE53,#FFB020,#F5476B,#635BFF);background-size:200% 100%;animation:stripe 8s linear infinite}
+  @keyframes stripe{to{background-position:200% 0}
+
+  }
+  .wrap{width:100%;max-width:560px}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-left:4px}
+  .brand .dot{width:34px;height:34px;border-radius:999px;background:var(--accent);display:grid;place-items:center;
+    color:#fff;font-family:'Manrope';font-weight:800;font-size:16px;box-shadow:var(--shadow-sm)}
+  .brand .t{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .brand .t b{display:block;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);font-weight:700}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    padding:26px 22px;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  h1{font-family:'Manrope';font-weight:800;font-size:24px;line-height:1.18;letter-spacing:-.01em;margin-bottom:8px}
+  h1 .hl{color:var(--accent)}
+  .lead{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+
+  .field{margin-bottom:18px}
+  .field .lab{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:9px;display:block}
+  .money{position:relative}
+  .money input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:15px 44px 15px 16px;
+    font-family:'Manrope';font-weight:700;font-size:22px;color:var(--ink);outline:none;background:#fff;transition:border .15s}
+  .money input:focus{border-color:var(--accent)}
+  .money .cur{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:'Manrope';font-weight:700;font-size:20px;color:var(--muted)}
+
+  .seg{display:flex;background:var(--soft);border-radius:999px;padding:5px;margin-bottom:22px}
+  .seg button{flex:1;border:none;background:transparent;cursor:pointer;font-family:'Manrope';font-weight:600;
+    font-size:14.5px;color:var(--muted);padding:11px 8px;border-radius:999px;transition:all .2s}
+  .seg button.on{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+
+  .panel{animation:fade .3s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .hidden{display:none}
+
+  .split-title{font-family:'Manrope';font-weight:700;font-size:15px;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+  .split-title:before{content:"";width:6px;height:18px;background:var(--accent);border-radius:3px}
+
+  .compbar{display:flex;height:38px;border-radius:11px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:18px;background:var(--soft)}
+  .compbar > div{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;font-family:'Manrope';transition:flex-grow .4s ease}
+  .compbar.small{height:26px;margin-bottom:0}
+  .compbar.small > div{font-size:0}
+
+  .row{display:flex;align-items:center;gap:13px;padding:15px 16px;border:1.5px solid var(--line);border-radius:15px;margin-bottom:11px}
+  .row .ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:19px;flex-shrink:0;color:#fff}
+  .row .mid{flex:1;min-width:0}
+  .row .mid .name{font-weight:700;font-size:15px;color:var(--ink)}
+  .row .mid .ex{font-size:12.5px;color:var(--muted);line-height:1.4}
+  .row .amt{text-align:right;flex-shrink:0}
+  .row .amt .v{font-family:'Manrope';font-weight:800;font-size:18px;color:var(--ink);white-space:nowrap}
+  .row .amt .p{font-size:12px;color:var(--muted);font-weight:600}
+
+  .highlight{background:#E7F8EE;border-left:4px solid var(--pos);border-radius:13px;padding:15px 16px;font-size:14px;color:var(--ink);margin-top:6px}
+  .highlight b{color:#0B7A36}
+  .highlight.warn{background:#FEECF0;border-left-color:var(--warn)}
+  .highlight.warn b{color:#C8264A}
+
+  .tip{background:#EEEDFF;border-left:4px solid var(--accent);border-radius:13px;padding:14px 16px;font-size:13.5px;color:var(--ink);margin-top:11px}
+  .tip b{color:var(--accent-dark)}
+
+  /* compare panel */
+  .cintro{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+  .cinput{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .cinput .cl{flex:1;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink)}
+  .cinput .cl i{width:12px;height:12px;border-radius:4px;flex-shrink:0}
+  .cinput .money{width:150px;flex-shrink:0}
+  .cinput .money input{font-size:16px;padding:11px 38px 11px 13px}
+  .cinput .money .cur{font-size:15px;right:13px}
+
+  .shape{margin:18px 0 6px}
+  .shape-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .shape-row .sl{width:46px;font-size:12.5px;font-weight:700;color:var(--muted);flex-shrink:0}
+  .shape-row .compbar{flex:1}
+
+  .crow{padding:13px 0;border-bottom:1px solid var(--line)}
+  .crow:last-child{border-bottom:none}
+  .crow .cname{font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:3px}
+  .crow .cvals{font-size:12.5px;color:var(--muted)}
+  .crow .cvals b{color:var(--ink);font-family:'Manrope';font-weight:700}
+  .crow .cbadge{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .cbadge.ok{color:#0B7A36;background:#E7F8EE}
+  .cbadge.warn{color:#C8264A;background:#FEECF0}
+  .cnote{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .cnote b{color:var(--ink)}
+  .leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+  .leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+  .disc{font-size:11.5px;color:var(--muted);margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);line-height:1.5}
+  footer{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);font-weight:600}
+  footer b{color:var(--ink);font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="dot">BD</div>
+    <div class="t">Finansal Wellbeing Eğitimi<b>Banu Delen</b></div>
+  </div>
+
+  <div class="card">
+    <h1>Maaşını <span class="hl">50/20/20/10</span> ile böl</h1>
+    <p class="lead">Net aylık gelirini gir; ideal dağılımı gör, sonra gerçek harcamanla karşılaştır.</p>
+
+    <div class="field">
+      <label class="lab">Net aylık gelirin</label>
+      <div class="money">
+        <input type="number" id="income" value="40000" min="0" step="1000" inputmode="numeric">
+        <span class="cur">₺</span>
+      </div>
+    </div>
+
+    <div class="seg">
+      <button id="tabIdeal" class="on" onclick="setTab('ideal')">İdeal Dağılım</button>
+      <button id="tabCompare" onclick="setTab('compare')">Karşılaştır</button>
+    </div>
+
+    <!-- IDEAL -->
+    <div id="panel-ideal" class="panel">
+      <div class="split-title">İdeal dağılımın</div>
+      <div class="compbar" id="compbar"></div>
+      <div id="rows"></div>
+      <div class="highlight" id="hl"></div>
+      <div class="tip">
+        <b>Önce kendine öde:</b> Maaşın gelince önce %20'lik yatırım & birikim payını ayır, geri kalanıyla yaşa. "Ayda ne artarsa biriktiririm" demek, çoğu zaman hiç biriktirmemektir.
+      </div>
+    </div>
+
+    <!-- COMPARE -->
+    <div id="panel-compare" class="panel hidden">
+      <p class="cintro">Her kaleme ayda gerçekte ne kadar harcadığını/ayırdığını gir. İdeale göre nerede olduğunu görelim.</p>
+      <div id="cinputs"></div>
+
+      <div class="shape">
+        <div class="shape-row"><span class="sl">Senin</span><div class="compbar small" id="barYou"></div></div>
+        <div class="shape-row"><span class="sl">İdeal</span><div class="compbar small" id="barIdeal"></div></div>
+        <div class="leg" id="leg"></div>
+      </div>
+
+      <div id="crows" style="margin-top:14px"></div>
+      <div class="highlight" id="chl" style="margin-top:16px"></div>
+      <div class="cnote" id="cnote"></div>
+    </div>
+
+    <div class="disc">Bu model bir başlangıç rehberidir ve kişisel koşullara göre uyarlanmalıdır. Yatırım veya mali danışmanlık tavsiyesi niteliği taşımaz.</div>
+    <footer><b>Banu Delen</b> · Finans Eğitmeni ve Profesyonel Koç<br>delenbanu@gmail.com</footer>
+  </div>
+</div>
+
+<script>
+const fmt = n => new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0}).format(Math.round(n)) + " ₺";
+const fmtP = p => "%" + (p>=10 ? Math.round(p) : (p<=0?0:p.toFixed(1)));
+const $ = id => document.getElementById(id);
+
+const CATS = [
+  { key:"need",   pct:50, name:"Temel Giderler", ex:"Kira, faturalar, market, ulaşım", color:"#635BFF", fg:"#FFFFFF", ico:"🏠" },
+  { key:"life",   pct:20, name:"Yaşam Kalitesi", ex:"Tatil, hobi, dışarıda yemek, giyim", color:"#00D4FF", fg:"#0A2540", ico:"✨" },
+  { key:"invest", pct:20, name:"Yatırım & Birikim", ex:"BES, fon, mevduat — önce kendine öde", color:"#15BE53", fg:"#0A2540", ico:"📈" },
+  { key:"flex",   pct:10, name:"Esnek Alan", ex:"Acil fon, hediye, beklenmedik gider", color:"#FFB020", fg:"#0A2540", ico:"🛟" },
+];
+
+let tab = "ideal";
+function setTab(t){
+  tab=t;
+  $("tabIdeal").classList.toggle("on", t==="ideal");
+  $("tabCompare").classList.toggle("on", t==="compare");
+  $("panel-ideal").classList.toggle("hidden", t!=="ideal");
+  $("panel-compare").classList.toggle("hidden", t!=="compare");
+  recalc();
+}
+
+function income(){ return Math.max(0, parseFloat($("income").value)||0); }
+
+function calcIdeal(){
+  const inc = income();
+  $("compbar").innerHTML = CATS.map(c=>`<div style="flex:${c.pct} 0 0;background:${c.color};color:${c.fg}">%${c.pct}</div>`).join("");
+  $("rows").innerHTML = CATS.map(c=>{
+    const amt = inc*c.pct/100;
+    return `<div class="row">
+      <div class="ico" style="background:${c.color}">${c.ico}</div>
+      <div class="mid"><div class="name">${c.name}</div><div class="ex">${c.ex}</div></div>
+      <div class="amt"><div class="v">${fmt(amt)}</div><div class="p">%${c.pct}</div></div>
+    </div>`;
+  }).join("");
+  $("hl").className = "highlight";
+  $("hl").innerHTML = `Her ay <b>${fmt(inc*0.20)}</b> yatırım & birikime gider. Bunu 3 katmanlı sistemine dağıt: önce güvenlik (acil fon), sonra büyüme (fon, hisse, altın), sonra özgürlük (BES).`;
+}
+
+function buildCompareInputs(){
+  $("cinputs").innerHTML = CATS.map(c=>`
+    <div class="cinput">
+      <span class="cl"><i style="background:${c.color}"></i>${c.name}</span>
+      <div class="money"><input type="number" id="act-${c.key}" min="0" step="500" inputmode="numeric" placeholder="0"><span class="cur">₺</span></div>
+    </div>`).join("");
+  $("leg").innerHTML = CATS.map(c=>`<span><i style="background:${c.color}"></i>${c.name}</span>`).join("");
+  CATS.forEach(c=> $("act-"+c.key).addEventListener("input", calcCompare));
+}
+
+function calcCompare(){
+  const inc = income();
+  const actual={}; let sum=0;
+  CATS.forEach(c=>{ const v=Math.max(0,parseFloat(($("act-"+c.key)||{}).value)||0); actual[c.key]=v; sum+=v; });
+
+  $("barYou").innerHTML = sum>0
+    ? CATS.map(c=>`<div title="${c.name}" style="flex:${actual[c.key]} 0 0;min-width:${actual[c.key]>0?'4px':'0'};background:${c.color}"></div>`).join("")
+    : `<div style="flex:1;background:var(--soft)"></div>`;
+  $("barIdeal").innerHTML = CATS.map(c=>`<div style="flex:${c.pct} 0 0;background:${c.color}"></div>`).join("");
+
+  $("crows").innerHTML = CATS.map(c=>{
+    const ideal = inc*c.pct/100;
+    const you = actual[c.key];
+    const youPct = inc>0 ? you/inc*100 : 0;
+    const diff = you - ideal;
+    const absd = Math.abs(diff);
+    let cls, txt;
+    if(c.key==="invest"){
+      if(you >= ideal-1){ cls="ok"; txt = absd<1?"ideal ✓":fmt(absd)+" fazla 👏"; }
+      else { cls="warn"; txt = fmt(absd)+" az"; }
+    } else {
+      if(you > ideal+1){ cls="warn"; txt = fmt(absd)+" fazla"; }
+      else { cls="ok"; txt = absd<1?"ideal ✓":fmt(absd)+" az"; }
+    }
+    return `<div class="crow">
+      <div class="cname">${c.name}</div>
+      <div class="cvals">Senin <b>${fmt(you)}</b> · ${fmtP(youPct)} &nbsp;|&nbsp; İdeal ${fmt(ideal)} · ${fmtP(c.pct)}</div>
+      <span class="cbadge ${cls}">${txt}</span>
+    </div>`;
+  }).join("");
+
+  const investYou = actual.invest, investIdeal = inc*0.20;
+  if(investYou < investIdeal-1){
+    $("chl").className="highlight warn";
+    $("chl").innerHTML = `Yatırım & birikime ideale göre <b>${fmt(investIdeal-investYou)}</b> az ayırıyorsun. İlk hamleni burada yap — küçük bir kaydırma uzun vadede en büyük farkı yaratır.`;
+  } else {
+    $("chl").className="highlight";
+    $("chl").innerHTML = `Yatırım & birikim payın ideal seviyede ya da üzerinde. 👏 Şimdi temel giderlerini de kontrol altında tutmaya odaklan.`;
+  }
+
+  const leftover = inc - sum;
+  let note="";
+  if(sum > inc+1) note = `⚠️ Toplam harcaman gelirini <b>${fmt(sum-inc)}</b> aşıyor.`;
+  else if(leftover > 1) note = `Gelirinden <b>${fmt(leftover)}</b> dağıtılmamış — bunu yatırım & birikime yönlendirebilirsin.`;
+  $("cnote").innerHTML = note;
+}
+
+function recalc(){ if(tab==="ideal") calcIdeal(); else calcCompare(); }
+
+$("income").addEventListener("input", recalc);
+buildCompareInputs();
+calcIdeal();
+</script>
+</body>
+</html>
