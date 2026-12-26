@@ -122,11 +122,7 @@ input[type=text]:focus{outline:2px solid var(--orta);border-color:var(--orta)}
         <button type="button" data-age="1">62 ve üzeri</button>
       </div>
 
-      <label class="f" for="code">Eşleştirme kodu <small>(isteğe bağlı)</small></label>
-      <input type="text" id="code" maxlength="12" autocomplete="off" placeholder="AY1434">
-      <p class="hint">Testi daha sonra tekrar çözüp ilk sonucumuzla karşılaştırmak istersek kullanırız. Annemizin adının ilk 2 harfi + doğum günümüz + doğduğumuz ilin plaka kodu. Örnek: Ayşe / 14 / İstanbul → AY1434. Adımızı sormuyoruz.</p>
-
-      <div class="note">Testi bugün, bir ay sonra ve üç ay sonra tekrar çözebiliriz. Asıl mesele bugünkü skor değil, ölçümler arasındaki fark.</div>
+      <div class="note">Testi bugün, bir ay sonra ve üç ay sonra tekrar çözebiliriz. Skorumuzu bir kâğıda not alırsak, asıl mesele olan farkı görürüz. Adımızı ya da başka kişisel bilgimizi hiçbir yerde yazmıyoruz.</div>
       <button class="btn" id="startBtn" type="button">Teste başlayalım</button>
     </div>
   </section>
@@ -190,7 +186,7 @@ input[type=text]:focus{outline:2px solid var(--orta);border-color:var(--orta)}
     <div class="card">
       <h2>Sıradaki tek adım</h2>
       <div class="step"><b id="stepTitle"></b><p id="stepText"></p></div>
-      <p class="hint" style="margin-top:12px">Skorumuzu ve kodumuzu not alalım. Testi bir ay sonra tekrar çözdüğümüzde aradaki farka birlikte bakarız.</p>
+      <p class="hint" style="margin-top:12px">Skorumuzu ve tarihi bir kâğıda not alalım. Testi bir ay sonra tekrar çözdüğümüzde aradaki farka birlikte bakarız.</p>
       <button class="btn ghost" id="retryBtn" type="button">Testi yeniden çözelim</button>
     </div>
 
@@ -357,8 +353,6 @@ function show(score,ssA,ssB,x){
   document.getElementById('interpFocus').innerHTML=band.focus;
   document.getElementById('ssA').textContent=ssA;
   document.getElementById('ssB').textContent=ssB;
-  const cd=document.getElementById('code').value.trim().toUpperCase();
-  document.getElementById('nameCap').textContent=cd?("Kod: "+cd+" · Finansal İyilik Hali Skoru"):"Finansal İyilik Hali Skoru";
   animate('scoreVal',score);
   setTimeout(()=>{document.getElementById('pointer').style.left="calc("+score+"% - 3px)"},120);
 
