@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finansal İyilik Hali Testi · Banu Delen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zemin:#EDF4E4; --zemin2:#F1F4EC; --kagit:#FFFEF6; --beyaz:#FFFFFF; --acik:#DBE9D4;
+  --lime:#D3E194; --lime-acik:#F3F8D8; --koyu:#20462F; --koyu2:#234D37; --encoyu:#06211B;
+  --orta:#387660; --metin:#101010; --gri:#525252; --cizgi:#ECEFEC; --cizgiY:#B8CBA5;
+  --uyari:#9A4A12; --uyari-zemin:#FBEFE3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--zemin);color:var(--metin);line-height:1.5;font-size:16px}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px}
+header.top{padding:8px 4px 16px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--orta)}
+h1{font-size:26px;line-height:1.2;font-weight:700;color:var(--encoyu);margin:6px 0 8px}
+.lead{color:var(--gri);font-size:15px}
+.card{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:24px;padding:22px 18px;margin-bottom:14px}
+.card h2{font-size:18px;line-height:1.3;font-weight:700;color:var(--encoyu);margin-bottom:4px}
+.card .sub{color:var(--gri);font-size:14.5px;margin-bottom:6px}
+label.f{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+label.f small{font-weight:400;color:var(--gri)}
+input[type=text]{width:100%;height:48px;border:1.5px solid var(--cizgiY);border-radius:8px;padding:0 12px;font:inherit;font-size:16px;background:var(--beyaz);color:var(--metin)}
+input[type=text]:focus{outline:2px solid var(--orta);border-color:var(--orta)}
+.hint{font-size:12.5px;color:var(--gri);margin-top:6px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:44px;padding:8px 12px;border-radius:99px;border:1.5px solid var(--cizgiY);background:var(--beyaz);font:inherit;font-size:14px;font-weight:500;color:var(--metin);cursor:pointer}
+.seg button.on{background:var(--lime-acik);border-color:var(--koyu);color:var(--koyu);font-weight:700}
+.btn{display:block;width:100%;min-height:52px;border:none;border-radius:99px;background:var(--koyu);color:#fff;font:inherit;font-size:16px;font-weight:500;cursor:pointer;margin-top:18px}
+.btn:active{background:var(--koyu2)}
+.btn.ghost{background:var(--beyaz);color:var(--koyu);border:1.5px solid var(--cizgiY)}
+.note{background:var(--lime-acik);border-radius:16px;padding:12px 14px;font-size:13.5px;color:var(--koyu);margin-top:16px}
+.hide{display:none}
+
+/* ilerleme */
+.prog{position:sticky;top:0;z-index:5;background:var(--zemin);padding:8px 4px 10px}
+.prog .bar{height:8px;border-radius:99px;background:var(--acik);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--koyu);border-radius:99px;transition:width .2s}
+.prog .txt{font-size:12.5px;color:var(--gri);margin-top:5px;display:flex;justify-content:space-between}
+
+/* sorular */
+.sec{display:flex;gap:10px;align-items:flex-start;margin:22px 4px 10px}
+.sec .n{flex:0 0 30px;height:30px;border-radius:99px;background:var(--lime);color:var(--koyu);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.sec .t{font-size:15px;font-weight:700;color:var(--encoyu);line-height:1.35}
+.sec .s{font-size:13px;font-weight:400;color:var(--gri);display:block;margin-top:2px}
+.divider{margin:26px 0 4px;padding:14px 16px;border-radius:16px;background:var(--kagit);border:1px solid var(--cizgiY)}
+.divider b{display:block;color:var(--koyu);font-size:14px;margin-bottom:3px}
+.divider p{font-size:13.5px;color:var(--gri)}
+.q{background:var(--beyaz);border:1.5px solid var(--cizgi);border-radius:16px;padding:14px 14px 12px;margin-bottom:10px}
+.q.eksik{border-color:var(--uyari);background:var(--uyari-zemin)}
+.q .stmt{font-size:15px;font-weight:500;margin-bottom:10px}
+.q .stmt b{color:var(--orta);margin-right:5px}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.opts.k3{grid-template-columns:repeat(3,1fr)}
+.opts.k4{grid-template-columns:repeat(4,1fr)}
+.opts.k1{grid-template-columns:1fr;gap:7px}
+.o{position:relative}
+.o input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.o span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 3px;border:1.5px solid var(--cizgiY);border-radius:12px;font-size:11.5px;font-weight:500;line-height:1.2;color:var(--gri);background:var(--beyaz)}
+.opts.k3 .o span,.opts.k4 .o span{font-size:13px;min-height:46px}
+.opts.k1 .o span{justify-content:flex-start;text-align:left;font-size:14px;padding:11px 14px;min-height:0}
+.o input:checked+span{background:var(--koyu);border-color:var(--koyu);color:#fff;font-weight:700}
+.o input:focus-visible+span{outline:2px solid var(--orta);outline-offset:2px}
+.err{display:none;color:var(--uyari);font-weight:600;font-size:14px;text-align:center;margin-top:12px}
+.err.show{display:block}
+
+/* sonuç */
+.res{background:var(--koyu);color:var(--zemin2);border-radius:24px;padding:22px 18px;margin-bottom:14px}
+.res .band{display:inline-block;background:var(--lime);color:var(--koyu);font-weight:700;font-size:13px;border-radius:99px;padding:4px 14px}
+.res .big{font-size:56px;line-height:1.05;font-weight:700;color:var(--lime);margin-top:10px}
+.res .big small{font-size:20px;color:var(--acik);font-weight:500}
+.res .cap{font-size:13px;color:var(--acik);margin-top:2px}
+.gauge{position:relative;height:12px;border-radius:99px;margin-top:18px;background:linear-gradient(90deg,#B9C9A9 0%,#B9C9A9 44%,#C9D98E 44%,#C9D98E 57%,#8DB39F 57%,#8DB39F 67%,#F1F4EC 67%,#F1F4EC 100%)}
+.gauge i{position:absolute;top:-4px;width:6px;height:20px;border-radius:3px;background:var(--beyaz);border:2px solid var(--encoyu);left:0;transition:left .8s}
+.gscale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--acik);margin-top:6px}
+.res p{font-size:14.5px;margin-top:14px;color:var(--zemin2)}
+.res p b{color:var(--beyaz)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tile{background:var(--koyu2);border-radius:12px;padding:10px 12px}
+.tile .v{font-size:20px;font-weight:700;color:var(--lime)}
+.tile .v small{font-size:13px;color:var(--acik);font-weight:500}
+.tile .t{font-size:12.5px;color:var(--acik)}
+.rows{margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--cizgi);font-size:14px}
+.row:last-child{border-bottom:none}
+.row .l{flex:1;color:var(--metin)}
+.row .v{font-weight:700;text-align:right;max-width:46%}
+.v.iyi{color:var(--koyu)} .v.orta{color:var(--orta)} .v.dikkat{color:var(--uyari)}
+.step{background:var(--lime-acik);border-radius:16px;padding:14px 16px;margin-top:6px}
+.step b{display:block;color:var(--koyu);font-size:15px;margin-bottom:4px}
+.step p{font-size:14.5px;color:var(--metin)}
+.foot{font-size:12.5px;color:var(--gri);margin-top:14px;line-height:1.55}
+.foot p{margin-top:8px}
+.kimlik{text-align:center;font-size:12.5px;color:var(--orta);margin-top:20px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Finansal İyi Oluş</div>
+    <h1>Finansal İyilik Hali Testi</h1>
+    <p class="lead">Parayla ilişkimizin bugünkü durumuna bakan 25 soruluk kısa bir test. Yaklaşık 7 dakika sürer. Doğru ya da yanlış cevap yok; amaç, kontrol hissimizi güçlendirmek için bugünü net görmek.</p>
+  </header>
+
+  <!-- GİRİŞ -->
+  <section id="intro">
+    <div class="card">
+      <h2>Başlamadan önce</h2>
+      <p class="sub">Aşağıdaki ifadeleri kendi durumumuzu düşünerek içtenlikle yanıtlayalım. Yanıtlarınız bu sayfada kalır, kimseye gönderilmez.</p>
+
+      <label class="f">Yaş aralığımız</label>
+      <div class="seg" id="ageSeg">
+        <button type="button" class="on" data-age="0">18 – 61</button>
+        <button type="button" data-age="1">62 ve üzeri</button>
+      </div>
+
+      <div class="note">Testi bugün, bir ay sonra ve üç ay sonra tekrar çözebiliriz. Skorumuzu bir kâğıda not alırsak, asıl mesele olan farkı görürüz. Adımızı ya da başka kişisel bilgimizi hiçbir yerde yazmıyoruz.</div>
+      <button class="btn" id="startBtn" type="button">Teste başlayalım</button>
+    </div>
+  </section>
+
+  <!-- SORULAR -->
+  <section id="quiz" class="hide">
+    <div class="prog"><div class="bar"><i id="progBar"></i></div><div class="txt"><span id="progTxt">0 / 25</span><span>Cevaplanan soru</span></div></div>
+
+    <div class="sec"><div class="n">1</div><div class="t">Bu ifade bizi ya da durumumuzu ne kadar iyi tanımlıyor?</div></div>
+    <div id="part1"></div>
+
+    <div class="sec"><div class="n">2</div><div class="t">Bu ifade bizim için ne sıklıkla geçerli?</div></div>
+    <div id="part2"></div>
+
+    <div class="divider"><b>Ek göstergeler</b><p>Aşağıdaki 15 soru <b style="display:inline">iyilik hali skoruna dâhil değildir.</b> Stres, dayanıklılık, günlük alışkanlıklar, tutumlar ve gelecek planı gibi alanları ayrı ayrı gösterir.</p></div>
+
+    <div class="sec"><div class="n">3</div><div class="t">Stres ve öz-yeterlik</div></div>
+    <div id="part3"></div>
+
+    <div class="sec"><div class="n">4</div><div class="t">Finansal dayanıklılık</div></div>
+    <div id="part4"></div>
+
+    <div class="sec"><div class="n">5</div><div class="t">Günlük para alışkanlıkları<span class="s">Bu ifade bizi ne kadar iyi tanımlıyor?</span></div></div>
+    <div id="part5"></div>
+
+    <div class="sec"><div class="n">6</div><div class="t">Para konusundaki tutumlarımız<span class="s">Bu ifade bizi ne kadar iyi tanımlıyor?</span></div></div>
+    <div id="part6"></div>
+
+    <div class="sec"><div class="n">7</div><div class="t">Gelecek ve borç yükü</div></div>
+    <div id="part7"></div>
+
+    <div class="sec"><div class="n">8</div><div class="t">İş ve para</div></div>
+    <div id="part8"></div>
+
+    <div class="err" id="err">Lütfen tüm soruları yanıtlayalım. Eksik kalanlar işaretlendi.</div>
+    <button class="btn" id="resultBtn" type="button">Sonucumu göster</button>
+  </section>
+
+  <!-- SONUÇ -->
+  <section id="result" class="hide">
+    <div class="res">
+      <span class="band" id="bandPill"></span>
+      <div class="big"><span id="scoreVal">0</span><small> / 100</small></div>
+      <div class="cap" id="nameCap">Finansal İyilik Hali Skoru</div>
+      <div class="gauge"><i id="pointer"></i></div>
+      <div class="gscale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+      <p id="interpText"></p>
+      <p id="interpFocus"></p>
+      <div class="grid2">
+        <div class="tile"><div class="v"><span id="ssA">0</span><small> / 24</small></div><div class="t">Güvence ve dayanıklılık</div></div>
+        <div class="tile"><div class="v"><span id="ssB">0</span><small> / 16</small></div><div class="t">Günlük yönetim</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ek göstergelerimiz</h2>
+      <p class="sub">Skora dâhil değil. Her satır, ilgili sorulara verdiğimiz yanıtların kısa bir okuması.</p>
+      <div class="rows" id="extraRows"></div>
+    </div>
+
+    <div class="card">
+      <h2>Sıradaki tek adım</h2>
+      <div class="step"><b id="stepTitle"></b><p id="stepText"></p></div>
+      <p class="hint" style="margin-top:12px">Skorumuzu ve tarihi bir kâğıda not alalım. Testi bir ay sonra tekrar çözdüğümüzde aradaki farka birlikte bakarız.</p>
+      <button class="btn ghost" id="retryBtn" type="button">Testi yeniden çözelim</button>
+    </div>
+
+    <div class="foot">
+      <p><b>Uyarı:</b> Bu test finansal okuryazarlık eğitimidir; yatırım tavsiyesi ya da finansal danışmanlık değildir, tanı aracı da değildir. Ek göstergelerdeki okumalar eğitsel yorumdur, resmî eşik değildir.</p>
+      <p><b>Kaynaklar:</b> İyilik hali skoru: ABD Tüketici Finansal Koruma Bürosu (CFPB), <i>Financial Well-Being Scale</i>, kendi kendine yanıtlanan 10 maddelik form ve resmî puan dönüşüm tablosu. Ek göstergelerden stres, öz-yeterlik ve finansal dayanıklılık maddeleri OECD (2026), <i>OECD/INFE Toolkit for Measuring Financial Literacy, Inclusion and Well-Being 2026</i> (CC BY 4.0); tutum maddeleri OECD/INFE (2020) uluslararası yetişkin finansal okuryazarlık anketinden uyarlanmıştır. Günlük alışkanlık, borç yükü ve emeklilik planı soruları Banu Delen'in eğitim amaçlı soruları olup bu soruların geçerlilik çalışması yapılmamıştır. Bu, OECD tarafından hazırlanan orijinal bir eserin uyarlamasıdır; bu uyarlamada ifade edilen görüşler OECD'nin ya da üye ülkelerinin resmî görüşleri olarak değerlendirilmemelidir.</p>
+    </div>
+  </section>
+
+  <p class="kimlik">Banu Delen · Finans Eğitmeni ve Profesyonel Koç</p>
+</div>
+
+<script>
+/* ---------- CFPB 10 madde (skor) ---------- */
+const OPTS1=["Tamamen","Çok iyi","Kısmen","Çok az","Hiç"];
+const OPTS2=["Her zaman","Sıklıkla","Bazen","Nadiren","Hiçbir zaman"];
+const PART1=[
+ {t:"Beklenmedik büyük bir harcamayı karşılayabilirim.",type:"pos"},
+ {t:"Finansal geleceğimi güvence altına alıyorum.",type:"pos"},
+ {t:"Para durumum nedeniyle, hayatta istediğim şeylere hiçbir zaman sahip olamayacakmışım gibi hissediyorum.",type:"neg"},
+ {t:"Paramı yönetme şeklim sayesinde hayattan keyif alabiliyorum.",type:"pos"},
+ {t:"Finansal olarak ancak idare ediyorum.",type:"neg"},
+ {t:"Sahip olduğum veya biriktireceğim paranın bana yetmeyeceğinden endişe ediyorum.",type:"neg"}
+];
+const PART2=[
+ {t:"Düğün, doğum günü veya başka bir özel gün için hediye almak, o ay finansal durumumu zorlar.",type:"neg"},
+ {t:"Ay sonunda elimde para kalır.",type:"pos"},
+ {t:"Finansal yükümlülüklerimi yerine getirmekte gerideyim.",type:"neg"},
+ {t:"Finansal durumum hayatımı kontrol ediyor.",type:"neg"}
+];
+
+/* ---------- Ek göstergeler (skora dâhil değil) ---------- */
+/* type: pos = ilk seçenek en olumlu, neg = ilk seçenek en olumsuz */
+const PART3=[
+ {key:"stres",t:"Finansal durumum hayatımda bir stres kaynağı.",opts:OPTS2},
+ {key:"ozy",t:"Finansal durumumu yönetme becerime güveniyorum.",opts:OPTS1}
+];
+const PART4=[
+ {key:"sok",cls:"k3",t:"Bugün <b>aylık gelirimize eşit</b> büyük bir masrafla karşılaşsak, borç almadan ya da aileden, arkadaştan yardım istemeden ödeyebilir miydik?",opts:["Evet","Hayır","Bilmiyorum"]},
+ {key:"dayanma",cls:"k1",t:"Bugün ana gelir kaynağımızı kaybetsek, borç almadan ve ev değiştirmeden yaşam giderlerimizi ne kadar süre karşılamaya devam edebilirdik?",opts:["Bir haftadan az","En az bir hafta, bir aydan az","En az bir ay, üç aydan az","En az üç ay, altı aydan az","Altı ay veya daha fazla"]},
+ {key:"acik",cls:"k1",t:"Son 12 ayda giderlerimiz gelirimizi aştığı için borçlandığımız ya da bir ödemeyi ertelediğimiz oldu mu?",opts:["Hayır, olmadı","Bir ya da iki kez oldu","Birkaç kez oldu","Sık sık oldu"]}
+];
+const PART5=[
+ {key:"alabilirmiyim",type:"pos",opts:OPTS1,t:"Bir şey satın almadan önce bunu karşılayıp karşılayamayacağımı dikkatle düşünürüm."},
+ {key:"fatura",type:"pos",opts:OPTS1,t:"Faturalarımı zamanında öderim."},
+ {key:"takip",type:"pos",opts:OPTS1,t:"Aylık gelir ve giderlerimi yakından takip ederim."},
+ {key:"hedef",type:"pos",opts:OPTS1,t:"Uzun vadeli finansal hedefler koyar ve bunlara ulaşmak için adım atarım."},
+ {key:"birikim",type:"pos",opts:OPTS1,t:"Gelir elime geçer geçmez birikim için düzenli bir pay ayırırım."}
+];
+const PART6=[
+ {key:"bugun",type:"neg",opts:OPTS1,t:"Bugünü yaşarım, yarın kendi haline bakar."},
+ {key:"harcamak",type:"neg",opts:OPTS1,t:"Parayı uzun vadede biriktirmek yerine harcamak bana daha tatmin edici gelir."}
+];
+const PART7=[
+ {key:"emeklilik",cls:"k3",t:"Emeklilikte yaşam giderlerimizi karşılamak için bir plan yaptık mı?",opts:["Evet, bir planımız var","Kısmen, bazı adımlarımız var","Hayır, henüz yok"]},
+ {key:"yuk",cls:"k1",t:"Kredi taksitleri, kart ve diğer borç ödemeleri aylık gelirimizin yaklaşık ne kadarını alıyor?",opts:["Yüzde 10'dan az / borcum yok","Yüzde 10 – 25","Yüzde 25 – 40","Yüzde 40'tan fazla","Bilmiyoruz, hesaplamadık"]}
+];
+const PART8=[
+ {key:"issaat",cls:"k4",t:"Geçen hafta, <b>iş saatleri içinde</b> kişisel finansal konuları düşünmeye yaklaşık ne kadar zaman ayırdık?",opts:["0–1 saat","1–3 saat","3–5 saat","5 saatten fazla"]}
+];
+
+/* ---------- CFPB resmî dönüşüm tablosu (kendi kendine yanıtlanan form): ham puan -> [18-61, 62+] ---------- */
+const CONV={0:[14,14],1:[19,20],2:[22,24],3:[25,26],4:[27,29],5:[29,31],6:[31,33],7:[32,35],8:[34,36],9:[35,38],
+10:[37,39],11:[38,41],12:[40,42],13:[41,44],14:[42,45],15:[44,46],16:[45,48],17:[46,49],18:[47,50],19:[49,52],
+20:[50,53],21:[51,54],22:[52,56],23:[54,57],24:[55,58],25:[56,60],26:[58,61],27:[59,63],28:[60,64],29:[62,66],
+30:[63,67],31:[65,69],32:[66,71],33:[68,73],34:[69,75],35:[71,77],36:[73,79],37:[75,82],38:[78,84],39:[81,88],40:[86,95]};
+
+const BANDS=[
+ {max:44,title:"Kırılgan",text:"Şu an finansal baskı yüksek ve beklenmedik bir gidere karşı tamponumuz zayıf görünüyor. Bu çok yaygın bir başlangıç noktası ve değiştirilebilir bir durum.",focus:"<b>Odağımız:</b> Önce nakit akışını görünür kılalım. Küçük ama düzenli bir acil durum fonu, bu testteki en çok zorlayan kalemleri doğrudan rahatlatır."},
+ {max:57,title:"Gelişen",text:"Temel finansal alışkanlıklarımız oturmaya başlamış, ancak durumumuz hâlâ dalgalanmalara açık. Birkaç sistemli adım bizi belirgin biçimde yukarı taşır.",focus:"<b>Odağımız:</b> Otomatik ve düzenli birikim alışkanlığı kuralım. Gelir elimize geçmeden ayrılan küçük bir pay, iradeye yüklenmeden ilerlememizi sağlar."},
+ {max:67,title:"Dengeli",text:"Finansal durumumuz sağlam bir zeminde. Beklenmedik giderleri karşılayabiliyor, geleceğe dönük adımlar atabiliyoruz. Buradan sonrası sürdürülebilirlik ve büyüme.",focus:"<b>Odağımız:</b> Birikimimizi enflasyona karşı koruyacak şekilde sürdürülebilir kılalım ve uzun vadeli hedeflerimizi netleştirelim."},
+ {max:100,title:"Güçlü",text:"Finansal güvenlik ve seçim özgürlüğü hissimiz yüksek. Para, hayatımızdaki tercihleri kısıtlayan değil, mümkün kılan bir araç konumunda.",focus:"<b>Odağımız:</b> Bu konumu koruyalım. Hedeflerimizi düzenli aralıklarla gözden geçirmek kazanımımızı kalıcı kılar."}
+];
+
+let ageIdx=0, TOTAL=25;
+
+function qHTML(n,text,opts,name,cls){
+  const o=opts.map((l,i)=>`<label class="o"><input type="radio" name="${name}" value="${i}"><span>${l}</span></label>`).join("");
+  return `<div class="q" data-q="${name}"><div class="stmt"><b>${n}.</b>${text}</div><div class="opts ${cls||""}">${o}</div></div>`;
+}
+function build(){
+  let n=1;
+  const put=(id,list,optsOf,nameOf,clsOf)=>{
+    const el=document.getElementById(id);
+    list.forEach((q,i)=>{el.insertAdjacentHTML('beforeend',qHTML(n++,q.t,optsOf(q),nameOf(q,i),clsOf?clsOf(q):""));});
+  };
+  put('part1',PART1,q=>OPTS1,(q,i)=>"q"+(i+1));
+  put('part2',PART2,q=>OPTS2,(q,i)=>"q"+(i+7));
+  put('part3',PART3,q=>q.opts,q=>"e_"+q.key);
+  put('part4',PART4,q=>q.opts,q=>"e_"+q.key,q=>q.cls);
+  put('part5',PART5,q=>q.opts,q=>"e_"+q.key);
+  put('part6',PART6,q=>q.opts,q=>"e_"+q.key);
+  put('part7',PART7,q=>q.opts,q=>"e_"+q.key,q=>q.cls);
+  put('part8',PART8,q=>q.opts,q=>"e_"+q.key,q=>q.cls);
+}
+function answered(name){return document.querySelector(`input[name="${name}"]:checked`)}
+function val(name,type){const s=answered(name);if(!s)return null;const i=+s.value;return type==='pos'?4-i:i}
+function updateProg(){
+  const names=new Set([...document.querySelectorAll('#quiz input[type=radio]')].map(r=>r.name));
+  let c=0;names.forEach(n=>{if(answered(n))c++});
+  document.getElementById('progTxt').textContent=c+" / "+TOTAL;
+  document.getElementById('progBar').style.width=(c/TOTAL*100)+"%";
+}
+
+/* ---------- Olaylar ---------- */
+document.querySelectorAll('#ageSeg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#ageSeg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');ageIdx=+b.dataset.age;
+}));
+document.getElementById('startBtn').addEventListener('click',()=>{
+  document.getElementById('intro').classList.add('hide');
+  document.getElementById('quiz').classList.remove('hide');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('quiz').addEventListener('change',e=>{
+  if(e.target.matches('input[type=radio]')){
+    const q=e.target.closest('.q'); if(q) q.classList.remove('eksik');
+    updateProg();
+  }
+});
+document.getElementById('resultBtn').addEventListener('click',calc);
+document.getElementById('retryBtn').addEventListener('click',()=>{
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  document.querySelectorAll('.q').forEach(q=>q.classList.remove('eksik'));
+  document.getElementById('result').classList.add('hide');
+  document.getElementById('intro').classList.remove('hide');
+  updateProg();window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- Hesap ---------- */
+function calc(){
+  let raw=0,ssA=0,ssB=0,missing=false;
+  document.querySelectorAll('.q').forEach(q=>q.classList.remove('eksik'));
+  const flag=name=>{missing=true;document.querySelector(`[data-q="${name}"]`).classList.add('eksik')};
+
+  PART1.forEach((q,i)=>{const v=val("q"+(i+1),q.type);if(v===null)return flag("q"+(i+1));raw+=v;if([0,1,2,5].includes(i))ssA+=v;else ssB+=v;});
+  PART2.forEach((q,i)=>{const v=val("q"+(i+7),q.type);if(v===null)return flag("q"+(i+7));raw+=v;if([0,2].includes(i))ssA+=v;else ssB+=v;});
+
+  const x={};
+  [...PART3,...PART4,...PART5,...PART6,...PART7,...PART8].forEach(q=>{
+    const name="e_"+q.key,s=answered(name);
+    if(!s)return flag(name);
+    x[q.key]={idx:+s.value,label:q.opts[+s.value],type:q.type};
+  });
+
+  if(missing){
+    document.getElementById('err').classList.add('show');
+    const f=document.querySelector('.q.eksik');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  document.getElementById('err').classList.remove('show');
+  show(CONV[raw][ageIdx],ssA,ssB,x);
+}
+
+function setRow(rows,label,text,tone){rows.push(`<div class="row"><span class="l">${label}</span><span class="v ${tone}">${text}</span></div>`)}
+
+function show(score,ssA,ssB,x){
+  const band=BANDS.find(b=>score<=b.max);
+  document.getElementById('quiz').classList.add('hide');
+  document.getElementById('result').classList.remove('hide');
+
+  document.getElementById('bandPill').textContent=band.title+" düzey";
+  document.getElementById('interpText').textContent=band.text;
+  document.getElementById('interpFocus').innerHTML=band.focus;
+  document.getElementById('ssA').textContent=ssA;
+  document.getElementById('ssB').textContent=ssB;
+  animate('scoreVal',score);
+  setTimeout(()=>{document.getElementById('pointer').style.left="calc("+score+"% - 3px)"},120);
+
+  /* ek göstergeler */
+  const rows=[];
+  const stresL=["Çok yüksek","Yüksek","Orta","Düşük","Yok denecek kadar az"],stresT=["dikkat","dikkat","orta","iyi","iyi"];
+  setRow(rows,"Finansal stres",stresL[x.stres.idx],stresT[x.stres.idx]);
+  const ozyL=["Çok yüksek","Yüksek","Orta","Düşük","Çok düşük"],ozyT=["iyi","iyi","orta","dikkat","dikkat"];
+  setRow(rows,"Öz-yeterlik",ozyL[x.ozy.idx],ozyT[x.ozy.idx]);
+  setRow(rows,"Aylık gelir kadar ani gideri karşılama",x.sok.label,x.sok.idx===0?"iyi":(x.sok.idx===1?"dikkat":"orta"));
+  setRow(rows,"Gelir kaybında dayanma süresi",x.dayanma.label,["dikkat","dikkat","orta","orta","iyi"][x.dayanma.idx]);
+  setRow(rows,"Son 12 ayda gelir açığı",x.acik.label,["iyi","orta","dikkat","dikkat"][x.acik.idx]);
+
+  const hab=["alabilirmiyim","fatura","takip","hedef","birikim"].reduce((s,k)=>s+(4-x[k].idx),0); // 0-20
+  const habL=hab<=8?"Kurulma aşamasında":(hab<=14?"Gelişiyor":"Yerleşmiş");
+  setRow(rows,"Günlük para alışkanlıkları ("+hab+" / 20)",habL,hab<=8?"dikkat":(hab<=14?"orta":"iyi"));
+  const tut=x.bugun.idx+x.harcamak.idx; // 0-8, yüksek = uzun vadeye yakın
+  const tutL=tut<=3?"Bugüne yakın":(tut<=5?"Dengeli":"Uzun vadeye yakın");
+  setRow(rows,"Zaman bakışı ("+tut+" / 8)",tutL,tut<=3?"dikkat":(tut<=5?"orta":"iyi"));
+  setRow(rows,"Emeklilik planı",x.emeklilik.label,["iyi","orta","dikkat"][x.emeklilik.idx]);
+  setRow(rows,"Borç ödemelerinin gelire oranı",x.yuk.label,["iyi","orta","dikkat","dikkat","orta"][x.yuk.idx]);
+  const issT=["iyi","orta","dikkat","dikkat"];
+  setRow(rows,"İş saatinde para düşünme",x.issaat.label+" / hafta",issT[x.issaat.idx]);
+  document.getElementById('extraRows').innerHTML=rows.join("");
+
+  /* tek adım */
+  let st;
+  if(x.dayanma.idx<=1||x.sok.idx===1)
+    st=["Acil durum fonuna ilk hedef: bir aylık gider","Önce bir aylık zorunlu giderimizi hesaplayıp tek bir rakam yazalım. Sonra aylık gelirimizden küçük, sabit bir tutarı bu hedefe ayıralım. Küçük başlamak, hiç başlamamaktan iyidir."];
+  else if(x.acik.idx>=2||x.yuk.idx===2||x.yuk.idx===3)
+    st=["Borçlarımızı tek sayfada görünür kılalım","Her borcun adını, aylık ödemesini ve kalan tutarını bir kâğıda yazalım. Amacımız borçla barışıp neyle karşı karşıya olduğumuzu net görmek; karar ondan sonra gelir."];
+  else if(x.yuk.idx===4)
+    st=["Borç ödemelerimizin gelire oranını hesaplayalım","Aylık toplam borç ödememizi aylık net gelirimize bölelim. Bu tek rakam, bundan sonraki kararlarımız için iyi bir başlangıç noktası olur."];
+  else if(x.takip.idx>=3||x.alabilirmiyim.idx>=3)
+    st=["Bir haftalık harcama takibi","Önümüzdeki 7 gün boyunca her harcamayı bir notlar uygulamasına yazalım. Yargılamadan yalnızca paranın nereye aktığını görelim."];
+  else if(x.birikim.idx>=3)
+    st=["Gelir gelince ayrılan küçük bir pay","Gelirimiz hesaba geçtiği gün, küçük bir tutarı otomatik talimatla ayrı bir hesaba aktaralım. Tutar küçük olabilir; önemli olan düzenli olması."];
+  else if(x.emeklilik.idx===2)
+    st=["Emeklilik için tek bir adım","Mevcut BES ya da uzun vadeli birikimimizi bir kez gözden geçirelim: ne kadar var, ne kadar ekliyoruz. Detayı sonraya bırakıp önce rakamı görelim."];
+  else
+    st=["Mevcut düzenimizi gözden geçirelim","Üç ayda bir bu testi tekrar çözelim ve hedeflerimizin hâlâ bize uyup uymadığına bakalım. İyi giden şeyi sürdürmek de bir adımdır."];
+  document.getElementById('stepTitle').textContent=st[0];
+  document.getElementById('stepText').textContent=st[1];
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function animate(id,target){
+  const el=document.getElementById(id);let cur=0;const step=Math.max(1,Math.round(target/28));
+  (function tick(){cur+=step;if(cur>=target){el.textContent=target}else{el.textContent=cur;requestAnimationFrame(tick)}})();
+}
+build();
+</script>
+</body>
+</html>
