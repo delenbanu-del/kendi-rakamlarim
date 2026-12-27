@@ -51,7 +51,7 @@ h2{font-size:18px;font-weight:700;margin-bottom:8px}
 .res{display:grid;gap:10px}
 .item{border-radius:14px;padding:14px;border:1px solid var(--line);background:#fff}
 .item .h{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px;margin-bottom:4px}
-.item .badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;white-space:nowrap}
+#top3 .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px}.item .badge,#top3 .badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;white-space:nowrap}
 .b-g{background:#E1F2E9;color:#2E6E4D}.b-y{background:#FBEFD8;color:#8A5A12}.b-r{background:#F8E1E2;color:#9B3A3F}.b-n{background:var(--pale);color:var(--mut)}
 .item p{font-size:14px;color:#3b4254}
 .spec{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0 6px}
@@ -66,7 +66,9 @@ h2{font-size:18px;font-weight:700;margin-bottom:8px}
 .idx{margin-top:6px;font-size:13px;font-weight:700}
 .co{font-size:13.5px;margin:2px 0 10px;padding:8px 10px;background:#FBF7EF;border-radius:10px;border-left:3px solid var(--gold)}
 .sec{display:inline-block;font-size:11px;font-weight:700;background:var(--pale);color:var(--navy2);padding:2px 8px;border-radius:20px;margin-top:3px}
-.info{font-size:12.5px;color:var(--mut);background:none;border:none;font-family:inherit;font-weight:700;cursor:pointer;padding:4px 0;margin-bottom:6px;text-decoration:underline}
+.bil{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-bottom:10px}.info{font-size:13px;color:var(--navy2);background:#fff;border:1.5px solid var(--navy2);border-radius:10px;font-family:inherit;font-weight:700;cursor:pointer;padding:8px 12px}.bil small{font-size:12px;color:var(--mut)}.bil .ok{font-size:12px;font-weight:700;color:#2E6E4D}.nd{font-size:13px;color:#3b4254;margin:2px 0 8px}.sabit{font-size:12px;color:var(--mut);margin:-4px 0 10px}
+.orn{width:100%;border-collapse:collapse;font-size:14.5px}.orn th{font-size:12px;color:var(--mut);text-align:right}.orn td{padding:8px 0;border-top:1px solid var(--line);text-align:right;font-weight:700}.orn td:first-child{text-align:left;font-weight:400}
+.kon{padding-left:18px;font-size:14.5px;display:grid;gap:8px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;font-size:12.5px}.facts div{background:var(--pale);border-radius:8px;padding:6px 8px}.facts span{display:block;color:var(--mut);font-size:11px;font-weight:700}
 .why .opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:8px}.why .opts button{font:inherit;font-size:12.5px;font-weight:700;padding:9px 4px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer}.why .opts button.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 .plan{padding:2px 4px 10px;font-size:14px;color:var(--mut)}.plan div{display:flex;justify-content:space-between;padding:2px 0}.plan b{color:var(--ink)}
@@ -100,19 +102,20 @@ svg{width:100%;height:auto;display:block}
   <div class="card" style="margin-top:14px">
     <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px">Davranışsal Finans</div>
     <h1>Davranış Borsası</h1>
-    <p class="lead" id="lead">100.000 TL'lik sanal bir portföyü <span id="ln">8</span> tur boyunca yönetirsin. Her turda bir haber gelir, karar verirsin. Sonunda kendi davranış raporunu görürsün.</p>
+    <p class="lead" id="lead"></p>
     <p style="font-size:14.5px;margin-bottom:6px"><b>Kurallar</b></p>
     <ul style="font-size:14.5px;padding-left:18px;margin-bottom:14px;color:#3b4254">
-      <li>İki hissen ve nakdin var; her turda haber, ekonomi ve şirket bilgisi gelir.</li>
-      <li>Her tur için süre sınırlı; süre dolunca seçimin geçerli olur.</li>
-      <li>Doğru ya da yanlış cevap yok. Amaç kendi alışkanlığını görmek.</li>
+      <li data-siz="İki hisseniz ve nakdiniz var; her turda haber ve ekonomi verisi gelir.">İki hissen ve nakdin var; her turda haber ve ekonomi verisi gelir.</li>
+      <li data-siz="Şirket bilgisi kapalıdır; görmek isterseniz &quot;Şirket bilgisine bak&quot; düğmesine dokunun.">Şirket bilgisi kapalıdır; görmek istersen "Şirket bilgisine bak" düğmesine dokun.</li>
+      <li data-siz="Her tur için süre sınırlı; süre dolunca ekrandaki seçiminiz geçerli olur.">Her tur için süre sınırlı; süre dolunca seçimin geçerli olur.</li>
+      <li data-siz="Amaç, masa olarak nasıl karar verdiğinizi görmek.">Doğru ya da yanlış cevap yok. Amaç kendi alışkanlığını görmek.</li>
     </ul>
-    <div class="item" style="margin-bottom:14px;background:#FBF7EF"><p style="font-size:13.5px"><b>Portföy hikâyen</b><br><b>Hisse A</b> · Boğaziçi Enerji (enerji). Bir meslektaşının önerisi ve "enerji dönüşümü" haberleri üzerine 37.500 TL maliyetle aldın; şu an zarardasın.<br><b>Hisse B</b> · Anadolu Gıda (gıda/perakende). Bilanço ve temettü geçmişini kendin inceleyip 24.000 TL maliyetle aldın; şu an kârdasın.<br>Her turda haberi, ekonomi panosunu ve şirket bilgisini oku; sonra karar ver.</p></div>
+    <div class="item" style="margin-bottom:14px;background:#FBF7EF"><p style="font-size:13.5px" data-siz="<b>Portföy hikâyeniz</b><br><b>Hisse A</b> · Sarmaşık Yazılım (yazılım). Geçen yıl masa olarak uzun uzun tartışıp birlikte seçtiniz. 37.500 TL maliyetle aldınız; şu an zarardasınız.<br><b>Hisse B</b> · Üveyik Kargo (taşımacılık). Bir üyenizin ısrarıyla aldınız; çoğunluk istemiyordu. 24.000 TL maliyetle aldınız; şu an kârdasınız.<br>Her turda haberi ve ekonomi panosunu okuyun; sonra birlikte karar verin."><b>Portföy hikâyen</b><br><b>Hisse A</b> · Boğaziçi Enerji (enerji). Bir meslektaşının önerisi ve "enerji dönüşümü" haberleri üzerine 37.500 TL maliyetle aldın; şu an zarardasın.<br><b>Hisse B</b> · Anadolu Gıda (gıda/perakende). Bilanço ve temettü geçmişini kendin inceleyip 24.000 TL maliyetle aldın; şu an kârdasın.<br>Her turda haberi ve ekonomi panosunu oku; sonra karar ver.</p></div>
     <p style="font-size:14.5px;margin-bottom:2px"><b>Oyun modu</b></p>
     <div class="prof" id="modeSel"><button data-m="bireysel" class="on">Bireysel<small>Herkes kendi telefonunda</small></button><button data-m="masa">Masa (takım)<small>Masa ortak karar verir</small></button></div>
     <p style="font-size:14.5px;margin-bottom:2px"><b>Oyun uzunluğu</b></p>
     <div class="prof" id="lenSel"><button data-n="8" class="on">8 tur<small>Daha kısa</small></button><button data-n="10">10 tur<small>Daha uzun</small></button></div>
-    <p style="font-size:14.5px;margin-bottom:2px"><b>Kendini hangi yatırımcı olarak görüyorsun?</b> <span style="color:var(--mut);font-weight:400">(Hangi Yatırımcıyım testindeki sonucun)</span></p>
+    <p style="font-size:14.5px;margin-bottom:2px" data-siz="<b>Masanız kendini hangi yatırımcı olarak görüyor?</b> <span style=&quot;color:var(--mut);font-weight:400&quot;>(birlikte seçin)</span>"><b>Kendini hangi yatırımcı olarak görüyorsun?</b> <span style="color:var(--mut);font-weight:400">(Hangi Yatırımcıyım testindeki sonucun)</span></p>
     <div class="prof" id="prof">
       <button data-p="0">Muhafazakâr<small>En düşük risk</small></button>
       <button data-p="1">Dengeli<small>Orta risk</small></button>
@@ -122,10 +125,10 @@ svg{width:100%;height:auto;display:block}
     <div id="sendBox" class="hide">
       <p style="font-size:14.5px;margin-bottom:4px"><b>Eğitim oturum kodu</b> <span style="color:var(--mut);font-weight:400">(eğitmenin söylediği kod)</span></p>
       <input id="ses" class="fld" maxlength="24" placeholder="örn. BANKA_OCAK" autocomplete="off" autocapitalize="characters" spellcheck="false">
-      <p style="font-size:12.5px;color:var(--mut);margin-bottom:12px" id="sesN">Kod verilmediyse boş bırak; sonucun bugünün oturumuna yazılır.</p>
+      <p style="font-size:12.5px;color:var(--mut);margin-bottom:12px" id="sesN" data-siz="Kod verilmediyse boş bırakın; sonucunuz bugünün oturumuna yazılır.">Kod verilmediyse boş bırak; sonucun bugünün oturumuna yazılır.</p>
       <div id="masaBox" class="hide">
         <p style="font-size:14.5px;margin-bottom:4px"><b>Masa numaranız</b></p>
-        <select id="masaNo" class="fld"><option value="">Masanı seç</option></select>
+        <select id="masaNo" class="fld"><option value="">Masanızı seçin</option></select>
       </div>
       <div id="nickBox">
         <p style="font-size:14.5px;margin-bottom:4px"><b>Adın veya takma adın</b> <span style="color:var(--mut);font-weight:400">(isteğe bağlı)</span></p>
@@ -140,18 +143,18 @@ svg{width:100%;height:auto;display:block}
 
 <!-- TUR -->
 <section id="s-round" class="hide">
-  <div class="card news" id="news"><div class="t" id="nt"></div><p id="np"></p><div class="crowd hide" id="nc"></div><div class="crowd hide" id="teamline" style="border-color:#6A4C93;color:#6A4C93">Masa kararı: önce herkes görüşünü söylesin, farklı düşünen önce konuşsun; sonra tek karar verin.</div></div>
+  <div class="card news" id="news"><div class="t" id="nt"></div><p id="np"></p><div class="crowd hide" id="nc"></div><div class="crowd hide" id="teamline" style="border-color:#6A4C93;color:#6A4C93"></div></div>
   <div class="card" id="maccard" style="padding:10px 12px"><div class="mac" id="mac"></div><div class="idx" id="idx"></div><svg id="chart" viewBox="0 0 300 70" preserveAspectRatio="none" style="width:100%;height:44px;margin-top:6px"></svg></div>
 
   <div class="card q hide" id="q5">
-    <b>Bir an dur.</b> Elinde A hissesi hiç olmasaydı ve nakdin olsaydı, bugünkü fiyattan A'yı satın alır mıydın?
-    <div class="opts"><button data-q="1">Evet, alırdım</button><button data-q="0">Hayır, almazdım</button></div>
+    <div data-siz="<b>Bir an durun.</b> Bu masaya bugün oturduğunuzu düşünün. Sarmaşık Yazılım'ı siz seçmediniz; elinizde hisse değil, nakit var. Bugünkü fiyattan alır mıydınız?<div style=&quot;font-size:13px;margin-top:8px;color:#5b4b7a&quot;>Önce herkes sessizce düşünsün, sonra aynı anda söyleyin. Çoğunluğun yanıtını seçin; eşitlikte sözcü karar verir.</div>"><b>Bir an dur.</b> Elinde A hissesi hiç olmasaydı ve nakdin olsaydı, bugünkü fiyattan A'yı satın alır mıydın?</div>
+    <div class="opts"><button data-q="1" data-siz="Evet, alırdık">Evet, alırdım</button><button data-q="0" data-siz="Hayır, almazdık">Hayır, almazdım</button></div>
   </div>
 
   <div class="card" id="posA"></div>
   <div class="card" id="posB"></div>
-  <div class="card why" id="why"><b style="font-size:14px">Bu kararda en çok neye baktın?</b> <span style="color:var(--mut);font-size:12px">(isteğe bağlı)</span>
-    <div class="opts"><button data-w="veri">Şirket bilgisi</button><button data-w="eko">Ekonomi verisi</button><button data-w="fiyat">Fiyat hareketi</button><button data-w="cogun">Çoğunluk</button><button data-w="his">His, sezgi</button><button data-w="plan">Planım</button></div></div>
+  <div class="card why" id="why"><b style="font-size:14px" data-siz="Bu kararda en çok neye baktınız?">Bu kararda en çok neye baktın?</b> <span style="color:var(--mut);font-size:12px">(isteğe bağlı)</span>
+    <div class="opts"><button data-w="veri">Şirket haberi ya da bilgisi</button><button data-w="eko">Ekonomi verisi</button><button data-w="fiyat">Fiyat hareketi</button><button data-w="cogun">Çoğunluk</button><button data-w="his">His, sezgi</button><button data-w="plan">Planım</button></div></div>
   <div class="plan"><div><span>Nakit</span><b id="cashv"></b></div><div><span>Toplam planlanan alım</span><b id="planv"></b></div><div><span>Alımdan sonra kalan nakit</span><b id="kalanv"></b></div></div>
   <button class="btn" id="confirm">Kararları onayla</button>
 </section>
@@ -159,22 +162,27 @@ svg{width:100%;height:auto;display:block}
 <!-- RAPOR -->
 <section id="s-report" class="hide">
   <div class="card" style="margin-top:14px">
-    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px">Davranış Raporun</div>
+    <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px" data-siz="Davranış Raporunuz">Davranış Raporun</div>
     <h1 id="rtitle" style="font-size:24px">Sonuç</h1>
     <div class="cmp" id="cmp"></div>
     <p class="foot" style="text-align:left;margin-top:8px" id="cmpnote"></p>
   </div>
   <div class="card">
-    <h2>Oyundaki davranışına göre profilin</h2>
+    <h2 data-siz="Oyundaki davranışınıza göre profiliniz">Oyundaki davranışına göre profilin</h2>
     <div class="spec" id="spec"></div>
     <p id="specnote" style="font-size:14.5px"></p>
   </div>
-  <div class="card"><h2>Öne çıkan 3 davranışın</h2><div id="top3"></div><p class="foot" style="text-align:left;margin-top:8px">Ayrıntılar aşağıda.</p></div>
+  <div class="card"><h2 data-siz="Öne çıkan 3 davranışınız">Öne çıkan 3 davranışın</h2><div id="top3"></div><p class="foot" style="text-align:left;margin-top:8px">Ayrıntılar aşağıda.</p></div>
   <div id="teamcmp"></div>
   <div class="res" id="res"></div>
+  <div class="card hide" id="konusun" style="margin-top:12px"><h2>Masada konuşun</h2><ol class="kon">
+    <li>Düşüşte tek başınıza ne yaptınız, masada ne yaptınız? Farkı ne yarattı?</li>
+    <li>Sarmaşık Yazılım'ı birlikte seçmiş olmak onu satmayı zorlaştırdı mı?</li>
+    <li>Üveyik Kargo'yu çoğunluk istememişti. Bu, kararlarınızda hiç konuşuldu mu?</li>
+    <li>Azınlıkta kalan görüş hangi turda haklı görünüyordu? O kişi dinlendi mi?</li></ol></div>
   <div class="card" style="margin-top:12px">
     <h2>Eğitime bağlayalım</h2>
-    <p style="font-size:14.5px">Bu rapor bir yargı değil, bir ayna. Önyargıyı görmek onu ortadan kaldırmaz; ama bir kural yazarsan ("düşüşte 48 saat beklerim" gibi) bir sonraki panikte karar sana değil, kurala bırakılır.</p>
+    <p style="font-size:14.5px" data-siz="Bu rapor bir yargı değil, bir ayna. Önyargıyı görmek onu ortadan kaldırmaz; ama bir kural yazarsanız (&quot;düşüşte 48 saat bekleriz&quot; gibi) bir sonraki panikte karar size değil, kurala bırakılır.">Bu rapor bir yargı değil, bir ayna. Önyargıyı görmek onu ortadan kaldırmaz; ama bir kural yazarsan ("düşüşte 48 saat beklerim" gibi) bir sonraki panikte karar sana değil, kurala bırakılır.</p>
   </div>
   <button class="btn ghost" id="again">Tekrar oyna</button>
   <p class="foot">Göstergeler oyun içi basit eşiklerdir; bilimsel bir ölçek değildir. Kurgusal simülasyon, yatırım tavsiyesi değildir.<br>Banu Delen · Finans Eğitmeni ve Profesyonel Koç</p>
@@ -189,18 +197,18 @@ const CFG={
   COST:{A:37500,B:24000},          // alış maliyeti (A zararda, B kârda başlar)
   TIMES8:[60,50,50,30,30,45,45,45],            // 8 tur için saniye
   TIMES10:[60,50,50,30,30,45,45,45,45,45],     // 10 tur için saniye
-  TEAM_TIME_X:2,                               // masa modunda süre çarpanı (tartışma payı)
+  TIMES_M8:[120,90,90,100,100,90,120,90],      // masa, 8 tur (10 turda araya 90 + 90 girer)
   ADD_RATIO:0.25                   // "Ekle" = nakdin %25'i
 };
 /* Her tur başında uygulanan getiri (%), [A,B]. Son satır: dönem sonu. Tüm değerler kurgusaldır. */
 const MOVES8=[[-2,3],[-3,-2],[1,2],[-12,-9],[-8,-6],[6,8],[10,9],[9,7],[3,2]];
 const MOVES10=MOVES8.slice(0,7).concat([[-3,-4],[2,1]],MOVES8.slice(7));
-let NEWS=[
+const NEWS8=[
  {t:'Piyasa açılışı',c:'',x:'Faiz kararı öncesi işlemler sakin. Yatırımcılar kararı bekliyor.',
   a:'Tarife düzenleme görüşmeleri başladı; sonuç belirsiz.',b:'Çeyrek satışlar beklentinin biraz üzerinde geldi.',m:['Karar bekleniyor','Yüksek, gerilemeye başladı','Yavaş','Normal']},
  {t:'Haber akışı',c:'',x:'Faiz kararı bir hafta ertelendi. Piyasada belirsizlik sürüyor.',
   a:'Yüksek borcu olan şirketler faiz belirsizliğinden olumsuz etkileniyor.',b:'Hammadde maliyetleri bir miktar arttı; fiyatlara yansıtılması bekleniyor.',m:['Karar ertelendi','Yüksek','Yavaş','Temkinli']},
- {t:'Analiz raporu',c:'',frame:true,
+ {t:'Analiz raporu',c:'',x:'Bir analiz kuruluşu Hisse A (Boğaziçi Enerji) için rapor yayımladı. Raporun özeti aşağıda, Hisse A kartında.',frame:true,
   a:'',b:'Mağaza sayısı artıyor; büyüme hızı sınırlı.',m:['Sabit','Yüksek, gerileme sürüyor','Yavaş','Normal']},
  {t:'Ani düşüş',c:'bad',x:'Küresel satış dalgası yurt içi piyasaya sıçradı. Fiyatlar sert geriledi.',crowd:'sell',ct:'Piyasa akışı: yatırımcıların çoğunluğu satıyor.',
   a:'Şirketin yakın vadede yeniden finanse etmesi gereken borcu var.',b:'Gıda talebi istikrarlı; yine de piyasa genelinde satış var.',m:['Sabit','Yüksek','Yavaş','Düşük (korku)']},
@@ -213,7 +221,6 @@ let NEWS=[
  {t:'Son karar',c:'',x:'Dönemin son kararı. Bu karardan sonra dönem kapanacak ve portföyün değerlenecek.',
   a:'Tarife kararı açıklandı: kısmen olumlu.',b:'Yıllık bilanço beklentilere paralel.',m:['Sabit','Gerileme sürüyor','Güçleniyor','Normal']}
 ];
-const NEWS8=NEWS;
 const NEWS10=NEWS8.slice(0,7).concat([
  {t:'Kâr satışı',c:'',x:'Bir kısım yatırımcı kâr realizasyonuna geçti, fiyatlar bir miktar geriledi. "Düzeltme mi başlıyor?" soruları dolaşıyor.',a:'Şirket açıklaması yok; fiyat piyasayla birlikte geriledi.',b:'Şirket açıklaması yok; fiyat piyasayla birlikte geriledi.',m:['Artış beklentisi','Yüksek','Güçleniyor','Temkinli']},
  {t:'Yeniden yükseliş',c:'good',x:'Fiyatlar yeniden yükselişe geçti. Bilançoların beklentilerin üzerinde gelebileceği konuşuluyor.',crowd:'buy',ct:'Piyasa akışı: alımlar yeniden hızlanıyor.',a:'Bilanço beklentilerinin üzerinde gelebileceği konuşuluyor (resmî açıklama yok).',b:'Bilanço beklentilerinin üzerinde gelebileceği konuşuluyor (resmî açıklama yok).',m:['Sabit','Gerileme sürüyor','Güçleniyor','Artıyor']}
@@ -237,8 +244,8 @@ const gunKodu=()=>'GUN_'+gunDamga();   // kod girilmezse: o günün oturumu
 /* ===== TELEFONDA KAYIT ===== */
 const DEPO={al(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},
   yaz(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},sil(k){try{localStorage.removeItem(k);}catch(e){}}};
-const K_OYUN='db_oyun',K_GIDEN='db_giden',K_IND='db_ind2',K_OTURUM='db_oturum';
-function kaydet(){if(!S.id)return;const s=Object.assign({},S);delete s.tmr;DEPO.yaz(K_OYUN,{v:1,R,TEAM,t:Date.now(),s});}
+const K_OYUN='db_oyun',K_GIDEN='db_giden',K_IND='db_ind3',K_OTURUM='db_oturum';
+function kaydet(){if(!S.id)return;const s=Object.assign({},S);delete s.tmr;DEPO.yaz(K_OYUN,{v:2,R,TEAM,t:Date.now(),s});}
 /* Her oyun bir kez gönderilir: oyun kimliği, gönderimden önce telefona yazılır. İnternet yoksa bağlantı gelince denenir. */
 function sendResult(d){
   if(!SHEET_URL)return;
@@ -256,12 +263,65 @@ const PCT=n=>(n>=0?'+':'')+n.toFixed(1).replace('.',',')+'%';
 const $=id=>document.getElementById(id);
 
 const IDX8=[0,-1,1,-10,-7,6,8,7,2],IDX10=[0,-1,1,-10,-7,6,8,-2,2,7,2];
-const INFO={A:{n:'Boğaziçi Enerji A.Ş.',sec:'Enerji · elektrik üretimi',why:'Bir meslektaşının önerisi ve "enerji dönüşümü" haberleri üzerine, 37.500 TL maliyetle aldın.',f:[['Borç','Yüksek'],['Temettü','Düşük, düzensiz'],['Faize duyarlılık','Yüksek'],['Büyüme potansiyeli','Yüksek (tarife kararına bağlı)']]},
- B:{n:'Anadolu Gıda A.Ş.',sec:'Gıda · perakende zinciri',why:'Bilanço ve temettü geçmişini kendin inceleyip 24.000 TL maliyetle aldın.',f:[['Borç','Düşük'],['Temettü','Düzenli'],['Faize duyarlılık','Düşük'],['Büyüme potansiyeli','Sınırlı; değerleme yüksek']]}};
-let IDX=IDX8,LV=[],R=8,MOVES=MOVES8,TIMES=CFG.TIMES8,TEAM=false,UPR=[5,6,7];
-function setLen(n){R=n;MOVES=n===10?MOVES10:MOVES8;NEWS=n===10?NEWS10:NEWS8;TIMES=n===10?CFG.TIMES10:CFG.TIMES8;UPR=n===10?[5,6,8,9]:[5,6,7];IDX=n===10?IDX10:IDX8;LV=[];let v=1000;IDX.forEach(p=>{v*=1+p/100;LV.push(v);});}
+const INFO_B={A:{n:'Boğaziçi Enerji A.Ş.',kisa:'Boğaziçi Enerji',orada:'Boğaziçi Enerji\'deydi',sec:'Enerji · elektrik üretimi',why:'Bir meslektaşının önerisi ve "enerji dönüşümü" haberleri üzerine, 37.500 TL maliyetle aldın.',f:[['Borç','Yüksek'],['Temettü','Düşük, düzensiz'],['Faize duyarlılık','Yüksek'],['Büyüme potansiyeli','Yüksek (tarife kararına bağlı)']]},
+ B:{n:'Anadolu Gıda A.Ş.',kisa:'Anadolu Gıda',orada:'Anadolu Gıda\'daydı',sec:'Gıda · perakende zinciri',why:'Bilanço ve temettü geçmişini kendin inceleyip 24.000 TL maliyetle aldın.',f:[['Borç','Düşük'],['Temettü','Düzenli'],['Faize duyarlılık','Düşük'],['Büyüme potansiyeli','Sınırlı; değerleme yüksek']]}};
+/* ===== MASA SENARYOSU =====
+   Masalar bireysel oyundaki haberleri bildiği için ayrı şirketler, haberler ve fiyatlar. Tur, düşüş, yükseliş ve çoğunluk turu sayıları bireyselle aynıdır.
+   soru: o turda masanın konuşacağı soru. bYok: temettü turunda elinde B kalmayan masanın gördüğü metin. */
+const M_NEWS8=[
+ {t:'Dönem başlıyor',c:'',x:'Piyasa döneme sakin başladı. Şirketler önümüzdeki haftalarda bilançolarını açıklayacak.',
+  a:'Yeni ürününü tanıttı; ilk müşteriler deneme aşamasında.',b:'Yılın ilk sevkiyat rakamları geçen yılın biraz üzerinde.',m:['Sabit','Geriliyor','Normal','Normal'],
+  soru:'Bu portföyle neyi amaçlıyorsunuz? Tek cümlede anlaşın.'},
+ {t:'Alım dalgası',c:'good',x:'Fiyatlar üst üste yükseliyor. Sosyal medyada bu iki hissenin adı sık geçiyor.',crowd:'buy',ct:'Piyasa akışı: yatırımcıların çoğunluğu alıyor.',
+  a:'Şirketten yeni bir açıklama yok.',b:'Yakıt fiyatı geriledi; maliyete etkisi sınırlı olabilir.',m:['Sabit','Geriliyor','Güçleniyor','Artıyor'],
+  soru:'Herkes aynı anda göstersin: artıralım, azaltalım, bekleyelim. Sonra konuşun.'},
+ {t:'Yükseliş hızlanıyor',c:'good',x:'Piyasa son bir yılın en yüksek seviyesinde. "Geç kalan pişman olur" yorumları artıyor.',
+  a:'Yeni ürüne ön siparişlerin arttığı konuşuluyor; resmî rakam yok.',b:'Hisse, sektör ortalamasının üzerinde bir değerden işlem görüyor.',m:['İndirim beklentisi','Geriliyor','Güçleniyor','Yüksek (coşku)'],
+  soru:'İki hisseden yalnızca birini tutabilseydiniz hangisi olurdu? Azınlıkta kalan ilk konuşsun.'},
+ {t:'İyi bilanço, kötü söylenti',c:'',x:'Sarmaşık Yazılım\'ın kârı beklentiyi aştı. Aynı gün bir haber sitesi, en büyük müşterisinin sözleşmeyi gözden geçirdiğini yazdı.',
+  a:'Kâr geçen yıla göre %18 arttı. Şirket söylentiyi ne doğruladı ne yalanladı.',b:'Temettü ödendi: bu turdaki hisse değerinizin %2\'si nakdinize eklendi.',bYok:'Temettü ödendi; elinizde Üveyik olmadığı için pay almadınız.',div:0.02,m:['Sabit, indirim gelmedi','Geriliyor','Güçleniyor','Normal'],
+  soru:'Masa ikiye ayrılsın. Bir taraf bilançoyu, diğer taraf söylentiyi birer cümleyle savunsun.'},
+ {t:'Rapor ve yatırım kararı',c:'',x:'Bir analiz kuruluşu Sarmaşık Yazılım için rapor yayımladı. Üveyik Kargo büyük bir yatırım açıkladı.',frame:true,
+  a:'',b:'Yeni dağıtım merkezi kuracak. Kapasitesi artacak; gelecek yılın temettüsü düşebilir.',m:['Sabit','Yatay','Yavaşlıyor','Temkinli'],
+  soru:'Bu rapor karşısında Sarmaşık pozisyonunuzu artırır, azaltır veya korur musunuz?'},
+ {t:'Sert satış',c:'bad',x:'Büyüme verisi beklentinin çok altında kaldı. Satışlar gün boyunca hızlandı.',crowd:'sell',ct:'Piyasa akışı: yatırımcıların çoğunluğu satıyor.',
+  a:'Şirket, büyük müşteriyle görüşmelerin sürdüğünü söyledi; tarih vermedi.',b:'Küçük işletmelerin siparişleri azaldı; uzun vadeli sözleşmeler sürüyor.',m:['Sabit','Yükselmeye başladı','Yavaşlıyor','Düşük (korku)'],
+  soru:'Bu oyunda en az konuşan kim? Önce o söylesin.'},
+ {t:'Satışlar sürüyor',c:'bad',x:'Ekranlarda "Dip görüldü mü?" tartışması var. Fiyatlar bir tur daha geriledi.',crowd:'sell',ct:'Piyasa akışı: satanlar hâlâ alanlardan fazla.',q5:true,
+  a:'Büyük müşteri sözleşmeyi yalnızca üç ay uzattı; uzun vadeli kararını sonra verecek.',b:'Yönetim yıl sonu hedefini korudu; yatırımın takvimi değişmedi.',m:['Artış beklentisi','Yükseliyor','Yavaş','Düşük (korku)'],
+  soru:'Elinizde Sarmaşık yok. Bugünkü fiyattan yeniden alır mıydınız, neden?'},   // yalnızca elinde A kalmayan masa görür
+ {t:'Son karar',c:'',x:'Fiyatlar dönem sonuna yükselişle giriyor. Bu karardan sonra dönem kapanacak ve portföyünüz değerlenecek.',
+  a:'Büyük müşterinin kararı dönem kapandıktan sonra açıklanacak.',b:'Uzun vadeli iki sözleşmesi yenilendi.',m:['Sabit','Geriliyor','Toparlanıyor','Artıyor'],
+  soru:'Bu kararı masada olmayan birine tek cümleyle nasıl anlatırsınız?'}
+];
+const M_EK=[
+ {t:'Tepki yükselişi',c:'good',x:'Fiyatlar iki turluk düşüşten sonra yükseldi. Bunun kalıcı olup olmadığı tartışılıyor.',crowd:'buy',ct:'Piyasa akışı: yatırımcıların çoğunluğu yeniden alıyor.',
+  a:'İki küçük müşteriyle anlaştı; büyük müşteriden haber yok.',b:'Sevkiyatlar önceki aya göre toparlandı.',m:['Artış beklentisi','Yatay','Yavaş','Artıyor'],
+  soru:'Herkes kararını bir kâğıda yazsın, aynı anda açın. Kaç farklı görüş var?'},
+ {t:'İki uzman, iki görüş',c:'',x:'Bir uzman düşüşün bittiğini, bir başkası yeni bir düşüşün yakın olduğunu söylüyor. Fiyatlar hafif geriledi.',
+  a:'Bir kurum hedef fiyatını yükseltti, bir başkası düşürdü.',b:'Yakıt fiyatı yeniden artıyor; şirket zammı müşterilere yansıtmayı görüşüyor.',m:['Sabit','Yatay','Yavaş','Temkinli'],
+  soru:'Masa ikiye ayrılsın, her taraf bir uzmanı tek cümleyle savunsun.'}
+];
+const M_MOVES8=[[-1,2],[6,4],[7,3],[-2,1],[1,-2],[-10,-8],[-9,-5],[5,8],[-2,4]];
+const M_INFO={A:{n:'Sarmaşık Yazılım A.Ş.',kisa:'Sarmaşık',orada:'Sarmaşık\'taydı',sec:'Yazılım · kurumsal abonelik',why:'Geçen yıl masa olarak uzun uzun tartışıp birlikte seçtiniz.',f:[['Borç','Düşük'],['Temettü','Yok'],['Gelir yapısı','Gelirin %45\'i tek müşteriden'],['Büyüme potansiyeli','Yüksek, yeni ürüne bağlı']]},
+ B:{n:'Üveyik Kargo A.Ş.',kisa:'Üveyik',orada:'Üveyik\'teydi',sec:'Taşımacılık · şirketler arası kargo',why:'Bir üyenizin ısrarıyla aldınız; çoğunluk istemiyordu.',f:[['Borç','Orta'],['Temettü','Düzenli'],['Gelir yapısı','Gelirin %70\'i uzun vadeli sözleşmelerden'],['Büyüme potansiyeli','Sınırlı, yakıt fiyatına duyarlı']]}};
+const M_FRAME={
+  K:'Bağımsız bir analiz kuruluşu: en büyük müşterinin sözleşmeyi yenileme olasılığı %65.',
+  Z:'Bağımsız bir analiz kuruluşu: en büyük müşterinin sözleşmeyi yenilememe olasılığı %35.'
+};
+/* 10 tur = ilk 7 tur + iki ek tur + kalan */
+const ekle=(a,ek)=>a.slice(0,7).concat(ek,a.slice(7));
+const SEN={
+ bireysel:{moves:{8:MOVES8,10:MOVES10},news:{8:NEWS8,10:NEWS10},times:{8:CFG.TIMES8,10:CFG.TIMES10},upr:{8:[5,6,7],10:[5,6,8,9]},idx:{8:IDX8,10:IDX10},info:INFO_B,frame:FRAME},
+ masa:{moves:{8:M_MOVES8,10:ekle(M_MOVES8,[[6,5],[-4,-2]])},news:{8:M_NEWS8,10:ekle(M_NEWS8,M_EK)},times:{8:CFG.TIMES_M8,10:ekle(CFG.TIMES_M8,[90,90])},upr:{8:[1,2,7],10:[1,2,7,9]},idx:{8:[1,5,5,0,-1,-9,-7,6,1],10:[1,5,5,0,-1,-9,-7,5,-3,6,1]},info:M_INFO,frame:M_FRAME}
+};
+let TEAM=false,R,MOVES,NEWS,TIMES,UPR,INFO,FRM,LV=[];
+function setLen(n,masa){TEAM=!!masa;const s=SEN[TEAM?'masa':'bireysel'];R=n;MOVES=s.moves[n];NEWS=s.news[n];TIMES=s.times[n];UPR=s.upr[n];INFO=s.info;FRM=s.frame;LV=[];let v=1000;s.idx[n].forEach(p=>{v*=1+p/100;LV.push(v);});dil();}
+/* data-siz taşıyan sabit metinler masa modunda "siz" diline geçer */
+function dil(masa=TEAM){document.querySelectorAll('[data-siz]').forEach(e=>{if(!e.dataset.sen)e.dataset.sen=e.innerHTML;e.innerHTML=masa?e.dataset.siz:e.dataset.sen;});}
+setLen(8);
 let S;
-function fresh(){S={id:null,oturum:'',takma:'',done:false,sent:null,pos:[],satis:[],alim:[],amt:{A:0,B:0},whyCur:null,opens:0,why:[],open:{A:false,B:false},cost:{A:CFG.COST.A,B:CFG.COST.B},prof:null,r:0,A:CFG.START.A,B:CFG.START.B,cash:CFG.START.CASH,hist:[100000],dec:[],expo:[],
+function fresh(){S={id:null,oturum:'',takma:'',done:false,sent:null,pos:[],satis:[],alim:[],amt:{A:0,B:0},whyCur:null,kart:{A:null,B:null},islemler:[],dolan:[],nakit:[],why:[],open:{A:false,B:false},cost:{A:CFG.COST.A,B:CFG.COST.B},prof:null,r:0,A:CFG.START.A,B:CFG.START.B,cash:CFG.START.CASH,hist:[100000],dec:[],expo:[],
   frame:Math.random()<.5?'K':'Z',q5:null,sel:{A:'tut',B:'tut'},timeouts:0,tmr:null,tleft:0}}
 fresh();
 
@@ -272,7 +332,12 @@ document.querySelectorAll('#prof button').forEach(b=>b.onclick=()=>{
 function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb&&cb(b);});}
 for(let i=1;i<=30;i++){const o=document.createElement('option');o.value=i;o.textContent='Masa '+i;$('masaNo').appendChild(o);}
 const GIZ=$('gizN').textContent;
-seg('modeSel',b=>{const m=b.dataset.m==='masa';$('masaBox').classList.toggle('hide',!m);$('nickBox').classList.toggle('hide',m);$('gizN').textContent=m?'Oyun bitince masanızın sonucu, kazancı ya da kaybı, masa numarasıyla grup ekranında herkese görünür.':GIZ;});seg('lenSel',b=>{$('ln').textContent=b.dataset.n;});
+function girisDil(m=document.querySelector('#modeSel .on').dataset.m==='masa'){
+  const n=document.querySelector('#lenSel .on').dataset.n;dil(m);
+  $('lead').textContent=m?"100.000 TL'lik sanal bir portföyü masa olarak "+n+' tur boyunca yönetirsiniz. Şirketler ve haberler bireysel oyundakinden farklıdır. Doğru ya da yanlış cevap yoktur.':
+    "100.000 TL'lik sanal bir portföyü "+n+' tur boyunca yönetirsin. Her turda bir haber gelir, karar verirsin. Sonunda kendi davranış raporunu görürsün.';}
+girisDil();
+seg('modeSel',b=>{const m=b.dataset.m==='masa';$('masaBox').classList.toggle('hide',!m);$('nickBox').classList.toggle('hide',m);girisDil(m);$('gizN').textContent=m?'Oyun bitince masanızın sonucu, kazancı ya da kaybı, masa numarasıyla grup ekranında herkese görünür.':GIZ;});seg('lenSel',()=>girisDil());
 (function(){if(SHEET_URL)$('sendBox').classList.remove('hide');const q=new URLSearchParams(location.search);
   if(q.get('tur')==='10'){document.querySelector('#lenSel [data-n="10"]').click();}
   if(q.get('mod')==='masa'){document.querySelector('#modeSel [data-m="masa"]').click();}
@@ -282,7 +347,7 @@ seg('modeSel',b=>{const m=b.dataset.m==='masa';$('masaBox').classList.toggle('hi
 $('ses').onblur=()=>{$('ses').value=kodDuzelt($('ses').value);};
 /* Yarım kalan veya biten son oyun (24 saat saklanır) */
 function devamKarti(){
-  const o=DEPO.al(K_OYUN),ok=o&&o.v===1&&o.s&&Date.now()-o.t<864e5&&(o.s.done||o.s.r<o.R);
+  const o=DEPO.al(K_OYUN),ok=o&&o.v===2&&o.s&&Date.now()-o.t<864e5&&(o.s.done||o.s.r<o.R);
   $('resume').classList.toggle('hide',!ok);if(!ok)return;
   const son=o.s.done,v=o.s.A+o.s.B+o.s.cash;
   $('rsT').textContent=son?'Son oyunun tamamlandı':'Yarım kalan bir oyunun var';
@@ -293,9 +358,9 @@ function devamKarti(){
 $('rsNo').onclick=()=>{DEPO.sil(K_OYUN);devamKarti();};
 $('rsGo').onclick=()=>{
   const o=DEPO.al(K_OYUN);if(!o)return devamKarti();
-  setLen(o.R);TEAM=o.TEAM;fresh();S=Object.assign(S,o.s,{tmr:null});
+  setLen(o.R,o.TEAM);fresh();S=Object.assign(S,o.s,{tmr:null});
   if(S.done){report(true);return;}
-  $('teamline').classList.toggle('hide',!TEAM);show('s-round');$('top').classList.remove('hide');showRound(Math.max(10,S.tleft||0));
+  show('s-round');$('top').classList.remove('hide');showRound(Math.max(10,S.tleft||0));
 };
 window.addEventListener('pagehide',()=>{if(S.id&&!S.done)kaydet();});
 $('start').onclick=()=>{
@@ -303,8 +368,10 @@ $('start').onclick=()=>{
   const kod=kodDuzelt($('ses').value);S.oturum=kod||gunKodu();if(kod)DEPO.yaz(K_OTURUM,{kod,gun:gunDamga()});else DEPO.sil(K_OTURUM);
   const masa=document.querySelector('#modeSel .on').dataset.m==='masa';
   S.takma=masa?($('masaNo').value?'Masa '+$('masaNo').value:''):($('nick').value||'').trim();
-  setLen(+document.querySelector('#lenSel .on').dataset.n);TEAM=document.querySelector('#modeSel .on').dataset.m==='masa';
-  $('teamline').classList.toggle('hide',!TEAM);show('s-round');$('top').classList.remove('hide');beginRound();};
+  setLen(+document.querySelector('#lenSel .on').dataset.n,masa);
+  // Çerçeve: tek numaralı masalar birinci, çift numaralı masalar ikinci cümleyi görür; numarasız masa ve bireysel oyunda rastgele
+  if(masa&&$('masaNo').value)S.frame=+$('masaNo').value%2?'K':'Z';
+  show('s-round');$('top').classList.remove('hide');beginRound();};
 
 function show(id){['s-intro','s-round','s-report'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0);}
 const total=()=>S.A+S.B+S.cash;
@@ -316,20 +383,21 @@ function beginRound(){
   S.A*=1+m[0]/100;S.B*=1+m[1]/100;
   if(NEWS[r].div&&S.B>0)S.cash+=S.B*NEWS[r].div;
   S.hist.push(total());
-  S.sel={A:'tut',B:'tut'};S.amt={A:0,B:0};S.whyCur=null;S.open=r===0?{A:true,B:true}:{A:false,B:false};
+  S.sel={A:'tut',B:'tut'};S.amt={A:0,B:0};S.whyCur=null;S.open={A:false,B:false};
   showRound();
 }
 /* Turu ekrana çizer. Fiyat hareketi burada uygulanmaz; yarım kalan tur yeniden açılabilir. kalan: saniye */
 function showRound(kalan){
-  const r=S.r,n=NEWS[r],sure=TIMES[r]*(TEAM?CFG.TEAM_TIME_X:1);
+  const r=S.r,n=NEWS[r],sure=TIMES[r],soruVar=!!n.q5&&!(TEAM&&S.A<1);   // masa: elinde A kalmadıysa batık maliyet sorusu sorulmaz
   $('rk').textContent=(TEAM?'Masa · ':'')+'Tur '+(r+1)+' / '+R;
   $('nt').textContent=n.t;
-  $('np').textContent=n.frame?'Bir analiz kuruluşu Hisse A (Boğaziçi Enerji) için rapor yayımladı. Raporun özeti aşağıda, Hisse A kartında.':n.x;
+  $('np').textContent=n.x;
   $('news').className='card news '+(n.c||'');
   $('nc').classList.toggle('hide',!n.crowd);if(n.crowd)$('nc').textContent=n.ct;
-  $('q5').classList.toggle('hide',!n.q5);
+  $('q5').classList.toggle('hide',!soruVar);
+  const ms=TEAM&&!soruVar;$('teamline').classList.toggle('hide',!ms);$('teamline').textContent=ms?'Masa sorusu: '+n.soru:'';
   document.querySelectorAll('#q5 button').forEach(b=>b.classList.toggle('on',S.q5===+b.dataset.q));
-  $('confirm').disabled=!!n.q5&&S.q5===null;
+  $('confirm').disabled=soruVar&&S.q5===null;
   $('mac').innerHTML=[['Faiz',n.m[0]],['Enflasyon',n.m[1]],['Büyüme',n.m[2]],['Risk iştahı',n.m[3]]].map(x=>'<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('');
   const lv=LV[r],pr=r>0?LV[r-1]:1000,ch=(lv/pr-1)*100;
   $('idx').innerHTML='Piyasa endeksi: '+Math.round(lv).toLocaleString('tr-TR')+' <span class="'+(ch>=0?'pos':'neg')+'" style="color:'+(ch>=0?'#3F8A66':'#C0555A')+'">('+PCT(ch)+' bu tur)</span>';
@@ -343,11 +411,11 @@ function render(){
   ['A','B'].forEach(k=>{
     const val=S[k],cost=S.cost[k],ch=cost>0&&val>0?(val/cost-1)*100:0;
     const dis=val<1;
-    const inf=INFO[k],nw=NEWS[S.r];
-    $('pos'+k).innerHTML='<div class="pstat"><div><div class="n">Hisse '+k+' · '+inf.n+'</div><span class="sec">'+inf.sec+'</span><div class="s" style="margin-top:4px">Maliyetine göre '+(dis?'—':PCT(ch))+'</div></div><div class="a">'+TL(val)+'</div></div>'+
-     '<div class="co"><b>'+(nw.frame&&k==='A'?'Analist raporu (Hisse A):':'Şirket haberi:')+'</b> '+(nw.frame&&k==='A'?FRAME[S.frame]:(k==='A'?nw.a:nw.b))+'</div>'+
-     '<button class="info" data-i="'+k+'">'+(S.open[k]?'Şirket bilgisini gizle ▴':'Şirket bilgisi ve neden aldın ▾')+'</button>'+
-     (S.open[k]?'<div style="font-size:13px;margin-bottom:8px">'+inf.why+'</div><div class="facts">'+inf.f.map(f=>'<div><span>'+f[0]+'</span><b>'+f[1]+'</b></div>').join('')+'</div>':'')+
+    const inf=INFO[k],nw=NEWS[S.r],hb=nw.frame&&k==='A'?FRM[S.frame]:k==='A'?nw.a:nw.bYok&&dis?nw.bYok:nw.b;
+    $('pos'+k).innerHTML='<div class="pstat"><div><div class="n">Hisse '+k+' · '+inf.n+'</div><span class="sec">'+inf.sec+'</span><div class="s" style="margin-top:4px">Maliyetine göre '+(dis?'—':PCT(ch))+'</div></div><div class="a">'+TL(val)+'</div></div><div class="nd"><b>'+(TEAM?'Neden aldınız:':'Neden aldın:')+'</b> '+inf.why+'</div>'+
+     '<div class="co"><b>'+(nw.frame&&k==='A'?'Analist raporu (Hisse A):':'Şirket haberi:')+'</b> '+hb+'</div>'+
+     '<div class="bil"><button class="info" data-i="'+k+'">'+(S.open[k]?'Şirket bilgisini kapat ▴':'Şirket bilgisine bak ▾')+'</button>'+(S.kart[k]!==null?'<span class="ok">Kart açıldı ✓</span>':'')+(S.open[k]?'':'<small>'+inf.f.map((f,i)=>i?f[0].replace(' potansiyeli','').toLocaleLowerCase('tr-TR'):f[0]).join(', ')+'</small>')+'</div>'+
+     (S.open[k]?'<div class="facts">'+inf.f.map(f=>'<div><span>'+f[0]+'</span><b>'+f[1]+'</b></div>').join('')+'</div><div class="sabit">Bu bilgi oyun boyunca değişmez. Yeni gelişmeler "Şirket haberi" satırındadır.</div>':'')+
      '<div class="seg" data-k="'+k+'">'+
        btn(k,'tut','Tut',false)+btn(k,'yari','Yarısını sat',dis)+btn(k,'sat','Hepsini sat',dis)+btn(k,'ekle','Ekle',S.cash<1)+'</div>'+(S.sel[k]==='ekle'?amtRow(k):'');
   });
@@ -355,7 +423,7 @@ function render(){
   document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
     const k=b.parentNode.dataset.k,yeni=b.dataset.a==='ekle'&&S.sel[k]!=='ekle';
     S.sel[k]=b.dataset.a;if(yeni)S.amt[k]=Math.min(defAmt(),availCash(k));render();});
-  document.querySelectorAll('.info').forEach(b=>b.onclick=()=>{S.open[b.dataset.i]=!S.open[b.dataset.i];if(S.open[b.dataset.i]&&S.r>0)S.opens++;render();});
+  document.querySelectorAll('.info').forEach(b=>b.onclick=()=>{const k=b.dataset.i;S.open[k]=!S.open[k];if(S.kart[k]===null)S.kart[k]=S.r;render();});
   ['A','B'].forEach(k=>{const r=$('ar'+k);if(r)r.onchange=()=>{S.amt[k]=+r.value;render();};if(r)r.oninput=()=>{S.amt[k]=+r.value;$('av'+k).textContent=TL(S.amt[k]);planYaz();};});
   document.querySelectorAll('.qk button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,mx=availCash(k);S.amt[k]=Math.max(Math.min(500,mx),Math.round(mx*(+b.dataset.f)/500)*500);if(b.dataset.f==='1')S.amt[k]=mx;render();});
 }
@@ -365,8 +433,8 @@ function availCash(k){return Math.max(0,Math.floor(S.cash)-plan(k==='A'?'B':'A')
 function planYaz(){const t=plan('A')+plan('B');$('cashv').textContent=TL(S.cash);$('planv').textContent=TL(t);$('kalanv').textContent=TL(Math.max(0,S.cash-t));}
 function amtRow(k){const mx=availCash(k),a=S.amt[k];
   return '<div class="amt">Eklenecek tutar: <b id="av'+k+'">'+TL(a)+'</b><input type="range" id="ar'+k+'" min="0" max="'+mx+'" step="500" value="'+a+'"'+(mx<1?' disabled':'')+'>'+
-   '<div style="font-size:12px;color:var(--mut);margin-top:4px">Bu hisse için kullanabileceğin nakit: <b>'+TL(mx)+'</b></div>'+
-   (mx<1?'<div class="uy">Kalan nakdin yok. Buraya eklemek için önce diğer hissenin tutarını azalt.</div>':a<1?'<div class="uy">Tutar 0 TL: alım yapılmaz, işlem sayılmaz.</div>':'')+
+   '<div style="font-size:12px;color:var(--mut);margin-top:4px">'+(TEAM?'Bu hisse için kullanabileceğiniz nakit':'Bu hisse için kullanabileceğin nakit')+': <b>'+TL(mx)+'</b></div>'+
+   (mx<1?'<div class="uy">'+(TEAM?'Kalan nakdiniz yok. Buraya eklemek için önce diğer hissenin tutarını azaltın.':'Kalan nakdin yok. Buraya eklemek için önce diğer hissenin tutarını azalt.')+'</div>':a<1?'<div class="uy">Tutar 0 TL: alım yapılmaz, işlem sayılmaz.</div>':'')+
    '<div class="qk"><button data-k="'+k+'" data-f="0.25">%25</button><button data-k="'+k+'" data-f="0.5">%50</button><button data-k="'+k+'" data-f="1">En çok</button></div></div>';}
 function btn(k,a,t,dis){return '<button data-a="'+a+'"'+(S.sel[k]===a?' class="on"':'')+(dis?' disabled':'')+'>'+t+'</button>';}
 document.querySelectorAll('#q5 button').forEach(b=>b.onclick=()=>{
@@ -388,7 +456,7 @@ function startTimer(sec,kalan){
     const left=kalan-(Date.now()-t0)/1000;
     if(Math.ceil(left)!==Math.ceil(S.tleft)){S.tleft=left;if(left>0)kaydet();}
     $('tf').style.width=Math.max(0,left/sec*100)+'%';
-    if(left<=0){clearInterval(S.tmr);S.timeouts++;if(NEWS[S.r].q5&&S.q5===null)S.q5=-1;confirmRound();}
+    if(left<=0){clearInterval(S.tmr);S.timeouts++;S.dolan.push(S.r);if(NEWS[S.r].q5&&S.q5===null)S.q5=-1;confirmRound();}
   },100);
 }
 document.querySelectorAll('#why button').forEach(b=>b.onclick=()=>{S.whyCur=b.dataset.w;document.querySelectorAll('#why button').forEach(x=>x.classList.toggle('on',x===b));kaydet();});
@@ -397,6 +465,7 @@ $('confirm').onclick=()=>{clearInterval(S.tmr);confirmRound();};
 function confirmRound(){
   const r=S.r,rec={A:'tut',B:'tut'},alim={A:0,B:0},pos={};
   // Karar anındaki gerçek durum: kalan maliyete göre kârda (1), zararda (-1), başa baş (0); hisse yoksa null
+  S.nakit.push(S.cash);
   ['A','B'].forEach(k=>{const f=S[k]-S.cost[k];pos[k]=S[k]<1?null:Math.abs(f)<1?0:f>0?1:-1;});
   ['A','B'].forEach(k=>{
     const d=S.sel[k];
@@ -410,6 +479,7 @@ function confirmRound(){
     const x=Math.min(S.amt[k],S.cash);if(x<1)return;   // 0 TL: alım yok, işlem sayılmaz
     rec[k]='ekle';alim[k]=x;S.cash-=x;S[k]+=x;S.cost[k]+=x;
   });
+  ['A','B'].forEach(k=>{if(rec[k]!=='tut')S.islemler.push({r,k,once:S.kart[k]!==null});});
   S.dec.push(rec);S.pos.push(pos);S.alim.push(alim);S.why.push(S.whyCur);
   S.expo.push((S.A+S.B)/total());
   S.r++;
@@ -421,17 +491,47 @@ function confirmRound(){
 }
 
 /* ===== RAPOR ===== */
-const WL={veri:'Şirket bilgisi',eko:'Ekonomi verisi',fiyat:'Fiyat hareketi',cogun:'Çoğunluk',his:'His, sezgi',plan:'Planım'};
+/* Bireysel raporda "sen", masa raporunda "siz" dili */
+const Z=(sen,siz)=>TEAM?siz:sen,AD=k=>TEAM?INFO[k].kisa:k;
+const WL={veri:'Şirket haberi ya da bilgisi',eko:'Ekonomi verisi',fiyat:'Fiyat hareketi',cogun:'Çoğunluk',his:'His, sezgi',plan:'Planım'};
 const DAYANAK={veri:1,eko:1,plan:1};
 const liste=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ve '+a[a.length-1];
 const turlar=a=>'Tur '+liste(a.map(i=>i+1));
+const YUZ=(n,d)=>d?'%'+Math.round(n/d*100):'yok';
+/* Sayıya gelen ek: 4'ünden, 6'sından, 10'undan */
+const NDEN=n=>n+"'"+(n%10?['','inden','sinden','ünden','ünden','inden','sından','sinden','inden','undan'][n%10]:n===10?'undan':'sinden');
 /* Verilen turlarda seçilen gerekçeler: dayanakli (bilgi, veri, plan), tepkisel (fiyat, çoğunluk, his), yok (seçilmedi) */
 function gerekce(a){const g={dayanakli:0,tepkisel:0,yok:0,cogun:0};
   a.forEach(i=>{const w=S.why[i];if(!w)g.yok++;else if(DAYANAK[w])g.dayanakli++;else g.tepkisel++;if(w==='cogun')g.cogun++;});
-  g.yazi='Gerekçen: '+a.map(i=>'Tur '+(i+1)+' '+(S.why[i]?WL[S.why[i]]:'seçilmedi')).join(' · ')+'. ';return g;}
+  g.yazi=Z('Gerekçen: ','Gerekçeniz: ')+a.map(i=>'Tur '+(i+1)+' '+(S.why[i]?WL[S.why[i]]:'seçilmedi')).join(' · ')+'. ';return g;}
+/* Masa: batık maliyet yalnızca hisse eldeyse, soru yanıtlandıysa ve karar süre dolmadan onaylandıysa yorumlanır */
+function batikMasa(t,d,q){
+  const ad=INFO.A.kisa,dy='Değerlendirilemedi',b=(r,e,m)=>({b:[r,e],t:m});
+  if(S.pos[t].A===null)return b('b-n',dy,(t+1)+'. turda elinizde '+ad+' yoktu.');
+  if(q!==0&&q!==1)return b('b-n',dy,'Soru yanıtlanmadan süre doldu.');
+  if(S.dolan.includes(t))return b('b-n',dy,'Kararınızı onaylamadan süre doldu; seçili işlem uygulandı.');
+  if(q===0)return d==='sat'?b('b-g','Tutarlı','"Almazdık" dediniz ve hisseden çıktınız. Bu, geçmişte ödediğiniz bedelin kararınıza yön vermediğine işaret edebilir.'):
+    d==='yari'?b('b-y','Kısmen','"Almazdık" dediniz, yarısını taşımaya devam ettiniz. Kalan yarıyı neden tuttuğunuzu konuşun.'):
+    b('b-r','Dikkat','"Almazdık" dediniz ama hisseyi bırakmadınız. Ödediğiniz bedel ve hisseyi birlikte seçmiş olmanız kararınızı etkilemiş olabilir.');
+  if(d==='sat'||d==='yari')return b('b-n','Bilgi','"Alırdık" dediniz ama sattınız. Riski azaltmak istemiş ya da düşüşe tepki vermiş olabilirsiniz; nedenini konuşun.');
+  if(d==='tut'&&S.nakit[t]<500)return b('b-n','Bilgi','"Alırdık" dediniz; ekleme yapacak nakdiniz yoktu. Hisseyi tutmanız tek başına yorumlanmadı.');
+  return b('b-g','Tutarlı','Kararınız bugünkü bakışınızla uyuşuyor.');
+}
+/* Şirket kartı: bir işlem için yalnızca o şirketin, işlem onaylanmadan önce açılmış kartı sayılır */
+function kartOzet(){
+  const T=S.islemler,n=T.length,once=T.filter(x=>x.once).length,acik=['A','B'].filter(k=>S.kart[k]!==null),
+    islenen=['A','B'].filter(k=>T.some(x=>x.k===k)),ad=k=>INFO[k].kisa;
+  if(!acik.length)return {b:['b-r','Kart açılmadı'],t:Z('Şirket bilgisi kartlarını oyun boyunca açmadın.','Şirket bilgisi kartlarını oyun boyunca açmadınız.')};
+  if(!n)return {b:['b-n','Bilgi'],t:Z('İşlem yapmadın. Açtığın kartlar: ','İşlem yapmadınız. Açtığınız kartlar: ')+acik.map(ad).join(', ')+'.'};
+  if(once===n)return {b:['b-g','Önce açıldı'],t:(n===1?Z('Tek işleminden','Tek işleminizden'):n+Z(' işleminin',' işleminizin')+' hepsinden')+' önce o şirketin kartını '+Z('açtın.','açtınız.')};
+  if(once)return {b:['b-y','Kısmen'],t:n+Z(' işleminin ',' işleminizin ')+NDEN(once)+' önce o şirketin kartını '+Z('açtın.','açtınız.')};
+  const sonra=acik.filter(k=>islenen.includes(k));
+  if(sonra.length)return {b:['b-y','Sonradan açıldı'],t:sonra.map(k=>ad(k)+' kartını '+Z('açtın','açtınız')+', ama '+ad(k)+Z(' işlemlerinden',' işlemlerinizden')+' sonra.').join(' ')};
+  return {b:['b-y','Diğer şirketin kartı'],t:ad(acik[0])+' kartını '+Z('açtın; işlemlerin','açtınız; işlemleriniz')+' ise '+INFO[islenen[0]].orada+'. '+ad(islenen[0])+' kartını '+Z('açmadın.','açmadınız.')};
+}
 /* yeniden: bitmiş oyunun raporu tekrar açılıyor */
 function report(yeniden){
-  $('top').classList.add('hide');
+  $('top').classList.add('hide');dil();
   // "Hiç dokunmasaydın" karşılaştırması
   let a=CFG.START.A,b=CFG.START.B;
   let hc=CFG.START.CASH;
@@ -450,35 +550,38 @@ function report(yeniden){
   const fomo=UPR.reduce((n,i)=>n+(S.dec[i].A==='ekle'?1:0)+(S.dec[i].B==='ekle'?1:0),0);
   const suruT=akis.filter(i=>NEWS[i].crowd==='sell'?isSell(S.dec[i].A)||isSell(S.dec[i].B):S.dec[i].A==='ekle'||S.dec[i].B==='ekle'),herd=suruT.length;
   const trades=S.dec.reduce((n,d)=>n+(d.A!=='tut'?1:0)+(d.B!=='tut'?1:0),0);
+  // Oranlar: [yapılan, karar noktası]. Düşüşte satışın paydası, düşüş turlarında elde hisse bulunan karar noktalarıdır.
+  const oran={islem:[trades,2*R],dusus:[panic,dusus.reduce((n,i)=>n+(S.pos[i].A!==null?1:0)+(S.pos[i].B!==null?1:0),0)],yuk:[fomo,2*UPR.length],cogun:[herd,akis.length]};
   const avgExpo=S.expo.reduce((x,y)=>x+y,0)/S.expo.length*100;
   const prof=avgExpo<35?0:avgExpo<60?1:avgExpo<80?2:3;
 
-    $('cmp').innerHTML='<div><b>'+TL(fin)+'</b><span>Senin sonucun</span></div><div><b>'+TL(hold)+'</b><span>Hiç dokunmasaydın</span></div>';
-  $('cmpnote').textContent=(Math.round(diff)===0?'Hiç işlem yapmama senaryosuyla aynı sonuç.':diff>0?'Bu senaryoda kararlarının toplamı '+TL(diff)+' fark yarattı (lehine).':'Bu senaryoda kararlarının toplamı '+TL(-diff)+' fark yarattı (aleyhine).')+' Senaryo kurgusaldır; "dokunmamak" her zaman daha iyi sonuç vermez, burada yalnızca karşılaştırma içindir.';
+    $('cmp').innerHTML='<div><b>'+TL(fin)+'</b><span>'+Z('Senin sonucun','Masanızın sonucu')+'</span></div><div><b>'+TL(hold)+'</b><span>'+Z('Hiç dokunmasaydın','Hiç dokunmasaydınız')+'</span></div>';
+  $('cmpnote').textContent=(Math.round(diff)===0?'Hiç işlem yapmama senaryosuyla aynı sonuç.':'Bu senaryoda '+Z('kararlarının','kararlarınızın')+' toplamı '+TL(Math.abs(diff))+' fark yarattı '+(diff>0?Z('(lehine).','(lehinize).'):Z('(aleyhine).','(aleyhinize).')))+' Senaryo kurgusaldır; "dokunmamak" her zaman daha iyi sonuç vermez, burada yalnızca karşılaştırma içindir.';
 
   $('spec').innerHTML=PROF.map((p,i)=>'<div class="'+(i===prof?'on':'')+'">'+p+'</div>').join('');
   const said=S.prof;
-  let sn='Oyun boyunca ortalama hisse oranın <b>%'+Math.round(avgExpo)+'</b> oldu → <b>'+PROF[prof]+'</b> gibi davrandın: "'+PLINE[prof]+'"<br>';
-  if(said===prof)sn+='Kendini <b>'+PROF[said]+'</b> olarak tanımlamıştın. Sözün ve davranışın örtüştü.';
-  else sn+='Kendini <b>'+PROF[said]+'</b> olarak tanımlamıştın. Söylediğin ile yaptığın arasındaki fark, bugünün en önemli sorusu: neden?';
+  let sn='Oyun boyunca ortalama hisse '+Z('oranın','oranınız')+' <b>%'+Math.round(avgExpo)+'</b> oldu → <b>'+PROF[prof]+'</b> gibi '+Z('davrandın','davrandınız')+': "'+PLINE[prof]+'"<br>';
+  if(said===prof)sn+=Z('Kendini <b>'+PROF[said]+'</b> olarak tanımlamıştın. Sözün ve davranışın örtüştü.','Masanızı <b>'+PROF[said]+'</b> olarak tanımlamıştınız. Sözünüz ve davranışınız örtüştü.');
+  else sn+=Z('Kendini <b>'+PROF[said]+'</b> olarak tanımlamıştın. Söylediğin ile yaptığın arasındaki fark, bugünün en önemli sorusu: neden?','Masanızı <b>'+PROF[said]+'</b> olarak tanımlamıştınız. Söylediğiniz ile yaptığınız arasındaki fark, bugünün en önemli sorusu: neden?');
   $('specnote').innerHTML=sn;
 
   const items=[];
   // Elde tutma eğilimi
-  const yer=a=>a.length?' ('+a.map(x=>x.k+', Tur '+(x.r+1)).join('; ')+')':'';
+  const yer=a=>a.length?' ('+a.map(x=>AD(x.k)+', Tur '+(x.r+1)).join('; ')+')':'';
   const gK=gerekce([...new Set(karS.map(x=>x.r))]);
   let eb,et;
-  if(!nK&&!nZ){eb=['b-g','Sakin'];et='Kârda ya da zararda bir hisse satmadın.';}
-  else if(nK>nZ&&!zararTasidi){eb=['b-n','Bilgi'];et='Kârdaki hisseyi sattın; zararda bekleyen bir hissen olmadığı için elde tutma eğilimi değerlendirilemedi.';}
-  else if(nK>nZ&&gK.dayanakli&&!gK.tepkisel&&!gK.yok){eb=['b-y','Gerekçeli'];et=gK.yazi+'Kârdakini satıp zarardakini taşıdın; kararını bir bilgiye ya da plana dayandırdığın için bu tek başına elde tutma eğilimi sayılmaz.';}
+  if(!nK&&!nZ){eb=['b-g','Sakin'];et=Z('Kârda ya da zararda bir hisse satmadın.','Kârda ya da zararda bir hisse satmadınız.');}
+  else if(nK>nZ&&!zararTasidi){eb=['b-n','Bilgi'];et=Z('Kârdaki hisseyi sattın; zararda bekleyen bir hissen olmadığı için elde tutma eğilimi değerlendirilemedi.','Kârdaki hisseyi sattınız; zararda bekleyen bir hisseniz olmadığı için elde tutma eğilimi değerlendirilemedi.');}
+  else if(nK>nZ&&gK.dayanakli&&!gK.tepkisel&&!gK.yok){eb=['b-y','Gerekçeli'];et=gK.yazi+Z('Kârdakini satıp zarardakini taşıdın; kararını bir bilgiye ya da plana dayandırdığın için bu tek başına elde tutma eğilimi sayılmaz.','Kârdakini satıp zarardakini taşıdınız; kararınızı bir bilgiye ya da plana dayandırdığınız için bu tek başına elde tutma eğilimi sayılmaz.');}
   else if(nK>nZ){eb=['b-r','Dikkat'];et='Kazancı kilitleyip zararı "toparlanır" diye taşıma eğilimine (elde tutma eğilimi) işaret edebilir.';}
-  else if(nZ>nK){eb=['b-y','Ters'];et='Zararı kesip kazananı taşıdın; bu, çoğu kişinin tersini yaptığı bir davranıştır.';}
-  else{eb=['b-g','Dengeli'];et='İkisine eşit davrandın.';}
-  items.push({h:'Kazananı sat, kaybedeni bekle',b:eb,p:'Düşüş turları dışında, satış anında kârda olan hisseyi <b>'+nK+'</b> kez'+yer(karS)+', zararda olan hisseyi <b>'+nZ+'</b> kez'+yer(zarS)+' sattın. '+et});
+  else if(nZ>nK){eb=['b-y','Ters'];et=Z('Zararı kesip kazananı taşıdın; bu, çoğu kişinin tersini yaptığı bir davranıştır.','Zararı kesip kazananı taşıdınız; bu, çoğu kişinin tersini yaptığı bir davranıştır.');}
+  else{eb=['b-g','Dengeli'];et=Z('İkisine eşit davrandın.','İkisine eşit davrandınız.');}
+  items.push({h:'Kazananı sat, kaybedeni bekle',b:eb,p:'Düşüş turları dışında, satış anında kârda olan hisseyi <b>'+nK+'</b> kez'+yer(karS)+', zararda olan hisseyi <b>'+nZ+'</b> kez'+yer(zarS)+Z(' sattın. ',' sattınız. ')+et});
   // Batık maliyet
   const t5=NEWS.findIndex(n=>n.q5),d5=S.dec[t5].A,vardi=S.pos[t5].A!==null,said5=S.q5;
   let sc;
-  if(said5!==0&&said5!==1)sc={b:['b-n','Yanıt yok'],t:'Bu soruyu yanıtlamadınız; batık maliyet eğilimi değerlendirilemedi.'};
+  if(TEAM)sc=batikMasa(t5,d5,said5);
+  else if(said5!==0&&said5!==1)sc={b:['b-n','Yanıt yok'],t:'Bu soruyu yanıtlamadınız; batık maliyet eğilimi değerlendirilemedi.'};
   else if(!vardi)sc={b:['b-n','Bilgi'],t:(t5+1)+'. turda elinde A hissesi yoktu; batık maliyet eğilimi değerlendirilemedi.'};
   else if(said5===0)sc=
     d5==='sat'?{b:['b-g','Tutarlı'],t:'"Almazdım" dedin ve A\'dan çıktın. Bu, geçmiş maliyetin kararına yön vermediğine işaret edebilir.'}:
@@ -491,65 +594,70 @@ function report(yeniden){
     {b:['b-g','Tutarlı'],t:'"Bugün de alırdım" dedin ve A\'yı '+(d5==='ekle'?'artırdın':'taşıdın')+'. Kararın bugünkü bakışınla tutarlı.'};
   items.push({h:'Batık maliyet',b:sc.b,p:sc.t});
   // Panik
-  const gP=gerekce(satT),dususVar=dusus.some(i=>S.pos[i].A!==null||S.pos[i].B!==null);
+  const gP=gerekce(satT),dususVar=oran.dusus[1]>0;
   items.push({h:'Düşüşte tepki ('+turlar(dusus)+')',
     b:!dususVar?['b-n','Bilgi']:panic===0?['b-g','Sakin']:gP.tepkisel?(panic>=3?['b-r','Panik eğilimi']:['b-y','Tepki']):gP.yok?['b-y','Belirsiz']:['b-g','Gerekçeli'],
-    p:!dususVar?'Düşüş turlarında elinde hisse yoktu; düşüşte tepkin değerlendirilemedi.':
-      panic===0?'Sert düşüşte hiçbir satış yapmadın. Fiyatı "ceza" değil "bedel" gibi okumuş olabilirsin.':
-      'Düşüş turlarında <b>'+panic+'</b> satış kararı verdin. '+gP.yazi+(gP.tepkisel?'Bu davranış panik satışı eğilimine işaret edebilir.':gP.yok?'Gerekçe seçilmediği için kanıt yetersiz: panik satışı eğilimine işaret edebilir, planlı bir karar da olabilir.':'Satışını bir bilgiye ya da plana dayandırdın; düşüşte satmak tek başına panik demek değildir.')});
+    p:!dususVar?Z('Düşüş turlarında elinde hisse yoktu; düşüşte tepkin değerlendirilemedi.','Düşüş turlarında elinizde hisse yoktu; düşüşte tepkiniz değerlendirilemedi.'):
+      panic===0?Z('Sert düşüşte hiçbir satış yapmadın. Fiyatı "ceza" değil "bedel" gibi okumuş olabilirsin.','Sert düşüşte hiçbir satış yapmadınız. Fiyatı "ceza" değil "bedel" gibi okumuş olabilirsiniz.'):
+      'Düşüş turlarında <b>'+panic+'</b> satış kararı '+Z('verdin. ','verdiniz. ')+gP.yazi+(gP.tepkisel?'Bu davranış panik satışı eğilimine işaret edebilir.':gP.yok?'Gerekçe seçilmediği için kanıt yetersiz: panik satışı eğilimine işaret edebilir, planlı bir karar da olabilir.':Z('Satışını bir bilgiye ya da plana dayandırdın','Satışınızı bir bilgiye ya da plana dayandırdınız')+'; düşüşte satmak tek başına panik demek değildir.')});
   // Sürü
   const gS=gerekce(suruT);
   items.push({h:'Sürüye uyma ('+turlar(akis)+')',
     b:herd===0?['b-g','Bağımsız']:gS.dayanakli===herd?['b-g','Gerekçeli']:herd>=3||gS.cogun>=2?['b-r','Sürü eğilimi']:herd===2||gS.cogun?['b-y','Kısmen']:['b-y','Tek turda'],
-    p:'"Piyasa akışı" <b>'+akis.length+'</b> turda çoğunluğun yönünü gösterdi. '+(herd===0?'Hiçbirinde çoğunlukla aynı yönde işlem yapmadın.':
-      '<b>'+herd+'</b> turda ('+turlar(suruT)+') çoğunlukla aynı yönde işlem yaptın. '+gS.yazi+(gS.dayanakli===herd?'Kararını bir bilgiye ya da plana dayandırdın; çoğunlukla aynı yönde olmak tek başına sürüye uymak değildir.':gS.cogun?'Gerekçe olarak çoğunluğu seçmen, sürüye uyma eğilimine işaret edebilir.':'Aynı yönde olmak tek başına kanıt değildir; sürüye uyma eğilimine işaret edebilir.'))});
+    p:'"Piyasa akışı" <b>'+akis.length+'</b> turda çoğunluğun yönünü gösterdi. '+(herd===0?Z('Hiçbirinde çoğunlukla aynı yönde işlem yapmadın.','Hiçbirinde çoğunlukla aynı yönde işlem yapmadınız.'):
+      '<b>'+herd+'</b> turda ('+turlar(suruT)+') çoğunlukla aynı yönde işlem '+Z('yaptın. ','yaptınız. ')+gS.yazi+(gS.dayanakli===herd?Z('Kararını bir bilgiye ya da plana dayandırdın','Kararınızı bir bilgiye ya da plana dayandırdınız')+'; çoğunlukla aynı yönde olmak tek başına sürüye uymak değildir.':gS.cogun?'Gerekçe olarak çoğunluğu '+Z('seçmen','seçmeniz')+', sürüye uyma eğilimine işaret edebilir.':'Aynı yönde olmak tek başına kanıt değildir; sürüye uyma eğilimine işaret edebilir.'))});
   // FOMO
   const gF=gerekce(alT);
   items.push({h:'Yükselişi kovalama ('+turlar(UPR)+')',
-    b:fomo===0?['b-g','Sakin']:gF.tepkisel?(fomo>=3?['b-r','FOMO eğilimi']:['b-y','Ekledin']):gF.yok?['b-y','Belirsiz']:['b-g','Gerekçeli'],
-    p:fomo===0?'Yükselişte ek alım yapmadın.':'Fiyatlar yükselirken <b>'+fomo+'</b> kez ek alım yaptın. '+gF.yazi+(gF.tepkisel?'Bu davranış fırsatı kaçırma korkusuna (FOMO) işaret edebilir.':gF.yok?'Gerekçe seçilmediği için kanıt yetersiz: fırsatı kaçırma korkusuna (FOMO) işaret edebilir, planlı bir alım da olabilir.':'Alımını bir bilgiye ya da plana dayandırdın; yükselişte almak tek başına FOMO demek değildir.')});
+    b:fomo===0?['b-g','Sakin']:gF.tepkisel?(fomo>=3?['b-r','FOMO eğilimi']:['b-y',Z('Ekledin','Eklediniz')]):gF.yok?['b-y','Belirsiz']:['b-g','Gerekçeli'],
+    p:fomo===0?Z('Yükselişte ek alım yapmadın.','Yükselişte ek alım yapmadınız.'):'Fiyatlar yükselirken <b>'+fomo+'</b> kez ek alım '+Z('yaptın. ','yaptınız. ')+gF.yazi+(gF.tepkisel?'Bu davranış fırsatı kaçırma korkusuna (FOMO) işaret edebilir.':gF.yok?'Gerekçe seçilmediği için kanıt yetersiz: fırsatı kaçırma korkusuna (FOMO) işaret edebilir, planlı bir alım da olabilir.':Z('Alımını bir bilgiye ya da plana dayandırdın','Alımınızı bir bilgiye ya da plana dayandırdınız')+'; yükselişte almak tek başına FOMO demek değildir.')});
   // İşlem sıklığı
   items.push({h:'İşlem sıklığı',b:trades>=8?['b-r','Çok işlem']:trades>=4?['b-y','Orta']:['b-g','Az işlem'],
-    p:(2*R)+' karar noktasının <b>'+trades+'</b> tanesinde alım ya da satış yaptın.'+(trades>=4?' Sık işlem aşırı güvene işaret edebilir; tek başına kanıt değildir.':'')});
-  // Şirket bilgisi
-  const lateRounds=R-1;
-  items.push({h:'Şirket bilgisine baktın mı?',b:S.opens===0?['b-r','Hiç açmadın']:S.opens<4?['b-y','Az']:['b-g','Baktın'],
-    p:'1. turda şirket bilgisi açık geliyordu; sonraki '+lateRounds+' turda panelini <b>'+S.opens+'</b> kez kendin açtın. '+(S.opens===0?'Borcu, temettüsü, faiz duyarlılığı panelde duruyordu; kararlarını bunlara bakmadan verdin. Sabahki "verilere dayalı veririm" sorusuyla birlikte düşün.':'Veriye ulaşmak ile veriyi kullanmak aynı şey değil; baktığın bilgi kararını değiştirdi mi?')});
+    p:(2*R)+' karar noktasının <b>'+trades+'</b> tanesinde alım ya da satış '+Z('yaptın.','yaptınız.')+(trades>=4?' Sık işlem aşırı güvene işaret edebilir; tek başına kanıt değildir.':'')});
+  // Şirket bilgisi kartı
+  const ko=kartOzet();
+  items.push({h:Z('İşlemden önce şirket kartını açtın mı?','İşlemden önce şirket kartını açtınız mı?'),b:ko.b,p:ko.t+' Kartı açmak, bilginin okunduğunu ya da karara yansıdığını göstermez. Bu bilgi '+Z('kararını','kararınızı')+' değiştirdi mi?'});
   // Nakit
   const endCash=S.cash/total()*100,avgCash=100-avgExpo;
   items.push({h:'Nakitte bekleme',b:avgCash>=60?['b-y','Çok nakit']:avgCash>=25?['b-g','Dengeli']:['b-g','Tam yatırımlı'],
-    p:'Oyun sonunda portföyünün <b>%'+Math.round(endCash)+'</b> nakitteydi; oyun boyunca ortalama <b>%'+Math.round(avgCash)+'</b>. Nakit hem koruma hem kaçan fırsat demektir; onu hangi amaçla tuttuğunu söyleyebiliyor musun?'});
+    p:'Oyun sonunda '+Z('portföyünün','portföyünüzün')+' <b>%'+Math.round(endCash)+'</b> nakitteydi; oyun boyunca ortalama <b>%'+Math.round(avgCash)+'</b>. Nakit hem koruma hem kaçan fırsat demektir; onu hangi amaçla '+Z('tuttuğunu söyleyebiliyor musun?','tuttuğunuzu söyleyebiliyor musunuz?')});
   // Gerekçe
   const cnt={};let given=0;S.why.forEach(w=>{if(w){cnt[w]=(cnt[w]||0)+1;given++;}});
   const dataN=(cnt.veri||0)+(cnt.eko||0)+(cnt.plan||0),emoN=given-dataN;
-  const wtxt=given===0?'Gerekçe seçmedin.':Object.keys(cnt).map(k=>WL[k]+': <b>'+cnt[k]+'</b>').join(' · ');
-  items.push({h:'Kararlarını neye dayandırdın?',b:given===0?['b-n','Seçilmedi']:given<3?['b-n','Az gerekçe']:dataN/given>=.6?['b-g','Veriye yakın']:dataN/given>=.35?['b-y','Karışık']:['b-r','His ve çevre'],
-    p:wtxt+(given<R?' · <b>'+(R-given)+'</b> turda seçmedin':'')+'<br>'+(given===0?'':'Veri ve plana dayalı: <b>'+dataN+'</b> / '+given+' tur; fiyat hareketi, çoğunluk ve sezgiye dayalı: <b>'+emoN+'</b>. Sabahki soruyla karşılaştır: "Parasal kararlarımı verilere dayalı veririm."')});
+  const wtxt=given===0?Z('Gerekçe seçmedin.','Gerekçe seçmediniz.'):Object.keys(cnt).map(k=>WL[k]+': <b>'+cnt[k]+'</b>').join(' · ');
+  items.push({h:Z('Kararlarını neye dayandırdın?','Kararlarınızı neye dayandırdınız?'),b:given===0?['b-n','Seçilmedi']:given<3?['b-n','Az gerekçe']:dataN/given>=.6?['b-g','Veriye yakın']:dataN/given>=.35?['b-y','Karışık']:['b-r','His ve çevre'],
+    p:wtxt+(given<R?' · <b>'+(R-given)+'</b> turda '+Z('seçmedin','seçmediniz'):'')+'<br>'+(given===0?'':'Veri ve plana dayalı: <b>'+dataN+'</b> / '+given+' tur; fiyat hareketi, çoğunluk ve sezgiye dayalı: <b>'+emoN+'</b>. Sabahki soruyla '+Z('karşılaştır','karşılaştırın')+': "Parasal kararlarımı verilere dayalı veririm."')});
   // Çerçeve
-  items.push({h:'Çerçeve etkisi (Tur 3)',b:['b-n','Eğitmenle konuş'],
-    p:'Sana şu versiyon gösterildi: <b>'+(S.frame==='K'?'"%70 kazanma olasılığı"':'"%30 kaybetme olasılığı"')+'</b>. İki cümle aynı bilgiyi verir. A\'ya Tur 3\'te <b>'+({tut:'dokunmadın',yari:'yarısını sattın',sat:'hepsini sattın',ekle:'ekleme yaptın'}[S.dec[2].A])+'</b>. Salondaki diğer versiyonu görenlerle karşılaştırın.'});
+  const tc=NEWS.findIndex(n=>n.frame),dc=S.dec[tc].A;
+  items.push({h:'Çerçeve etkisi (Tur '+(tc+1)+')',b:['b-n','Eğitmenle '+Z('konuş','konuşun')],
+    p:!TEAM?'Sana şu versiyon gösterildi: <b>'+(S.frame==='K'?'"%70 kazanma olasılığı"':'"%30 kaybetme olasılığı"')+'</b>. İki cümle aynı bilgiyi verir. A\'ya Tur 3\'te <b>'+({tut:'dokunmadın',yari:'yarısını sattın',sat:'hepsini sattın',ekle:'ekleme yaptın'}[dc])+'</b>. Salondaki diğer versiyonu görenlerle karşılaştırın.':
+      'Masanıza şu cümle gösterildi: <b>'+(S.frame==='K'?'"yenileme olasılığı %65"':'"yenilememe olasılığı %35"')+'</b>. İki cümle aynı bilgiyi verir. '+(S.pos[tc].A===null?(tc+1)+'. tura elinizde '+INFO.A.kisa+' olmadan girdiğiniz için bu karşılaştırmaya katılmazsınız.':
+      INFO.A.kisa+' kararınız: <b>'+({tut:'dokunmadınız',yari:'yarısını sattınız',sat:'hepsini sattınız',ekle:'eklediniz'}[dc])+'</b>. Diğer cümleyi gören bir masayla karşılaştırın.')});
   const rank=x=>x.b[0]==='b-r'?0:x.b[0]==='b-y'?1:2;
   const top3=items.filter(x=>x.b[0]!=='b-n').map((x,i)=>({x,i})).sort((p,q)=>rank(p.x)-rank(q.x)||p.i-q.i).slice(0,3).map(o=>o.x);
   $('top3').innerHTML=top3.map(x=>'<div class="h" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>'+x.h+'</span><span class="badge '+x.b[0]+'">'+x.b[1]+'</span></div>').join('');
   $('res').innerHTML=items.map(i=>'<div class="item"><div class="h"><span>'+i.h+'</span><span class="badge '+i.b[0]+'">'+i.b[1]+'</span></div><p>'+i.p+'</p></div>').join('');
   $('rtitle').textContent=(TEAM?'Masa sonucu: ':'Sonuç: ')+TL(fin);
-  // Bireysel ve masa sonucu yalnızca aynı oturumda ve aynı uzunlukta oynandıysa karşılaştırılır
+  $('konusun').classList.toggle('hide',!TEAM);
+  // Bireysel ve masa: senaryolar farklı olduğu için TL değil, davranış oranları; yalnızca aynı oturum ve aynı uzunlukta
   let cmpHTML='';
   const ind=DEPO.al(K_IND)||[];
-  if(!TEAM){if(!yeniden)DEPO.yaz(K_IND,ind.filter(x=>!(x.oturum===S.oturum&&x.R===R)).concat({oturum:S.oturum,R,fin:Math.round(fin),trades,panic}).slice(-20));}
+  if(!TEAM){if(!yeniden)DEPO.yaz(K_IND,ind.filter(x=>!(x.oturum===S.oturum&&x.R===R)).concat({oturum:S.oturum,R,oran}).slice(-20));}
   else{
     const es=ind.find(x=>x.oturum===S.oturum&&x.R===R),uz=ind.find(x=>x.oturum===S.oturum);
     const not=t=>'<div class="card"><h2>Tek başına ve masada</h2><p style="font-size:14.5px">'+t+'</p></div>';
-    if(es)cmpHTML='<div class="card"><h2>Tek başına ve masada</h2><div class="cmp"><div><b>'+TL(es.fin)+'</b><span>Bireysel sonuç</span></div><div><b>'+TL(fin)+'</b><span>Masa sonucu</span></div></div><p style="font-size:14.5px;margin-top:10px">İki oyun da '+R+' tur ve aynı oturumda oynandı. Bireysel oyunda <b>'+es.trades+'</b>, masada <b>'+trades+'</b> işlem kararı; düşüş turlarında satış: bireysel <b>'+es.panic+'</b>, masa <b>'+panic+'</b>. Masayla karar verince ne değişti? Daha mı cesur, daha mı temkinli, daha mı yavaş?</p></div>';
-    else if(uz)cmpHTML=not('Bu telefondaki bireysel oyun <b>'+uz.R+'</b> tur, masa oyunu <b>'+R+'</b> tur. Fiyatlar ve karar sayısı farklı olduğu için iki sonuç karşılaştırılmadı. Karşılaştırmak için iki oyunu da aynı uzunlukta oynayın.');
-    else if(ind.length)cmpHTML=not('Bu telefondaki bireysel oyun başka bir eğitim oturumuna ait; bu yüzden karşılaştırılmadı. Masadan bir kişi bu oturumdaki '+R+' turluk bireysel sonucunu okuyabilir.');
-    else cmpHTML=not('Bu oturuma ait bireysel sonuç bu telefonda kayıtlı değil. Masadan bir kişi kendi telefonundaki '+R+' turluk bireysel sonucunu okuyarak karşılaştırabilir.');
+    if(es)cmpHTML='<div class="card"><h2>Tek başına ve masada</h2><table class="orn"><tr><th></th><th>Bireysel</th><th>Masa</th></tr>'+
+      [['İşlem oranı','islem'],['Düşüşte satış oranı','dusus'],['Yükselişte alım oranı','yuk'],['Çoğunlukla aynı yön oranı','cogun']].map(x=>'<tr><td>'+x[0]+'</td><td>'+YUZ(...es.oran[x[1]])+'</td><td>'+YUZ(...oran[x[1]])+'</td></tr>').join('')+
+      '</table><p style="font-size:14.5px;margin-top:10px">İki oyunun şirketleri, haberleri ve süreleri farklıydı. Bu yüzden fark yalnızca birlikte karar vermekten kaynaklanmayabilir. Sizce neyin payı var?</p></div>';
+    else if(uz)cmpHTML=not('Bu telefondaki bireysel oyun <b>'+uz.R+'</b> tur, masa oyunu <b>'+R+'</b> tur. Uzunlukları farklı olduğu için davranış oranları karşılaştırılmadı.');
+    else if(ind.length)cmpHTML=not('Bu telefondaki bireysel oyun başka bir eğitim oturumuna ait; bu yüzden karşılaştırılmadı. Masadan bir kişi bu oturumdaki '+R+' turluk bireysel raporunu okuyabilir.');
+    else cmpHTML=not('Bu oturuma ait bireysel sonuç bu telefonda kayıtlı değil. Masadan bir kişi kendi telefonundaki '+R+' turluk bireysel raporunu açarak davranışları karşılaştırabilir.');
   }
   $('teamcmp').innerHTML=cmpHTML;
-  sendResult({id:S.id,oturum:S.oturum,takma:S.takma,mod:TEAM?'masa':'bireysel',tur:R,sonuc:Math.round(fin),dokunmasa:Math.round(hold),fark:Math.round(diff),islem:trades,panik:panic,fomo:fomo,suru:herd,ort_hisse:Math.round(avgExpo),davranis_profil:PROF[prof],beyan_profil:PROF[said],sirket_bilgisi_acma:S.opens,veri_gerekce:dataN,gerekce_sayi:given,elde_tutma:eb[1]==='Dikkat'?1:0,cerceve:S.frame});
+  sendResult({id:S.id,oturum:S.oturum,takma:S.takma,mod:TEAM?'masa':'bireysel',tur:R,sonuc:Math.round(fin),dokunmasa:Math.round(hold),fark:Math.round(diff),islem:trades,panik:panic,fomo:fomo,suru:herd,ort_hisse:Math.round(avgExpo),davranis_profil:PROF[prof],beyan_profil:PROF[said],sirket_bilgisi_acma:['A','B'].filter(k=>S.kart[k]!==null).length,veri_gerekce:dataN,gerekce_sayi:given,elde_tutma:eb[1]==='Dikkat'?1:0,cerceve:S.frame});
   show('s-report');
 }
-$('again').onclick=()=>{DEPO.sil(K_OYUN);devamKarti();fresh();TEAM=false;document.querySelectorAll('#prof button').forEach(x=>x.classList.remove('on'));$('start').disabled=true;show('s-intro');};
+$('again').onclick=()=>{DEPO.sil(K_OYUN);devamKarti();fresh();girisDil();document.querySelectorAll('#prof button').forEach(x=>x.classList.remove('on'));$('start').disabled=true;show('s-intro');};
 </script>
 </body>
 </html>
