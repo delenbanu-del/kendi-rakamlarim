@@ -606,8 +606,9 @@ function report(yeniden){
   // Satışlar, satış anındaki gerçek kâr/zarar durumuna göre sayılır (hangi hisse olduğuna göre değil)
   const sakin=S.satis.filter(x=>calm.includes(x.r)),karS=sakin.filter(x=>x.durum>0),zarS=sakin.filter(x=>x.durum<0);
   const nK=karS.length,nZ=zarS.length;
-  const zararTasidi=calm.some(i=>['A','B'].some(k=>S.pos[i][k]===-1&&!isSell(S.dec[i][k])));
-  const kazananTasidi=calm.some(i=>['A','B'].some(k=>S.pos[i][k]===1&&!isSell(S.dec[i][k])));
+  // "Taşıdı" yargısı aynı karar anında kontrol edilir: bir hisse satılırken diğeri o turda elde tutuluyor olmalı (farklı turların karışması yanlış sonuç verir)
+  const karsit=(sat,tut)=>calm.some(i=>['A','B'].some(k=>{const o=k==='A'?'B':'A';return S.pos[i][k]===sat&&isSell(S.dec[i][k])&&S.pos[i][o]===tut&&!isSell(S.dec[i][o]);}));
+  const zararTasidi=karsit(1,-1),kazananTasidi=karsit(-1,1);   // kârdakini satarken zararda olanı taşıdı / zarardakini satarken kârda olanı taşıdı
   const satT=dusus.filter(i=>isSell(S.dec[i].A)||isSell(S.dec[i].B)),alT=UPR.filter(i=>S.dec[i].A==='ekle'||S.dec[i].B==='ekle');
   const panic=dusus.reduce((n,i)=>n+(isSell(S.dec[i].A)?1:0)+(isSell(S.dec[i].B)?1:0),0);
   const fomo=UPR.reduce((n,i)=>n+(S.dec[i].A==='ekle'?1:0)+(S.dec[i].B==='ekle'?1:0),0);

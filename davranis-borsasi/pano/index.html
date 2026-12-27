@@ -52,11 +52,11 @@ const P=['Muhafazakâr','Dengeli','Atak','Agresif'],TL=n=>(Math.round(n)||0).toL
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 function bars(el,counts,total){document.getElementById(el).innerHTML=P.map((p,i)=>`<div class="r"><div class="l">${p}</div><div class="bar"><i style="width:${total?counts[i]/total*100:0}%"></i></div><div class="n">${counts[i]}</div></div>`).join('');}
 /* Oyun, sürümünü ve kimliğini "cerceve" alanında yollar: K|3|kimlik. Aynı kimlik iki kez yazılmışsa bir kez okunur.
-   Önceki sürümün kayıtları ve aynı masanın sonraki oyunları listede kalır, ortalamalara girmez. Bir masanın ilk başladığı oyun sayılır. */
+   Önceki sürümün kayıtları ve aynı masanın sonraki oyunları listede kalır, ortalamalara girmez. Bir masanın ilk başladığı oyun sayılır; oyun uzunluğu (8 ya da 10 tur) fark etmez, aynı oturumda her masa yalnızca bir kez sayılır. */
 const SURUM=3,parcala=r=>{const p=String(r.cerceve==null?'':r.cerceve).split('|');return {s:+p[1]||0,id:p[2]||''};};
 function ayikla(l){
   const gor=new Set(),o=[];l.forEach(r=>{const {s,id}=parcala(r);if(id){if(gor.has(id))return;gor.add(id);}o.push({...r,_s:s,_id:id,_not:s===SURUM?'':'önceki sürüm'});});
-  const ilk={},an=r=>r.mod==='masa'&&!r._not&&/^Masa \d+$/.test(r.takma)?[ad(r),r.takma,r.tur].join('|'):'';
+  const ilk={},an=r=>r.mod==='masa'&&!r._not&&/^Masa \d+$/.test(r.takma)?[ad(r),r.takma].join('|'):'';
   o.forEach(r=>{const k=an(r);if(k&&(!ilk[k]||bas(r)<bas(ilk[k])))ilk[k]=r;});
   o.forEach(r=>{const k=an(r);if(k&&ilk[k]!==r)r._not='tekrar oyun';});return o;}
 const bas=r=>parseInt(r._id.slice(0,8),36)||0;   // kimliğin ilk 8 karakteri oyunun başladığı andır
