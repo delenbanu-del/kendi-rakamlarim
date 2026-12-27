@@ -75,6 +75,7 @@ h2{font-size:18px;font-weight:700;margin-bottom:8px}
 .uy{font-size:12.5px;color:#8A5A12;margin-top:6px}
 .fld{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:6px;background:#fff;color:var(--ink)}
 .foot{font-size:12px;color:var(--mut);text-align:center;margin-top:16px}
+.gon{font-size:13.5px;margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--pale);color:var(--mut)}.gon.tamam{background:#E1F2E9;color:#2E6E4D;font-weight:700}.gon.bekle{background:#FBEFD8;color:#8A5A12}.gon button{display:block;font:inherit;font-weight:700;margin-top:8px;padding:8px 12px;border-radius:10px;border:1.5px solid currentColor;background:#fff;color:inherit;cursor:pointer}
 .hide{display:none}
 svg{width:100%;height:auto;display:block}
 </style>
@@ -93,6 +94,7 @@ svg{width:100%;height:auto;display:block}
 
 <!-- GİRİŞ -->
 <section id="s-intro">
+  <div class="gon bekle hide" id="bekleyen" role="status" style="margin-top:14px"><span></span></div>
   <div class="card hide" id="resume" style="margin-top:14px;border-color:var(--gold)">
     <h2 id="rsT">Yarım kalan bir oyunun var</h2>
     <p class="lead" id="rsP" style="margin-bottom:12px"></p>
@@ -129,12 +131,14 @@ svg{width:100%;height:auto;display:block}
       <div id="masaBox" class="hide">
         <p style="font-size:14.5px;margin-bottom:4px"><b>Masa numaranız</b></p>
         <select id="masaNo" class="fld"><option value="">Masanızı seçin</option></select>
+        <p class="uy hide" id="masaU" style="margin:0 0 10px">Başlamak için masa numaranızı seçin.</p>
+        <p class="uy hide" id="masaT" style="margin:0 0 10px" role="status"></p>
       </div>
       <div id="nickBox">
         <p style="font-size:14.5px;margin-bottom:4px"><b>Adın veya takma adın</b> <span style="color:var(--mut);font-weight:400">(isteğe bağlı)</span></p>
         <input id="nick" class="fld" maxlength="20" placeholder="örn. Ayşe">
       </div>
-      <p style="font-size:12.5px;color:var(--mut);margin-bottom:14px" id="gizN">Oyun bitince sonucun, kazancın ya da kaybın, buraya yazdığın adla grup ekranında herkese görünür. Adının görünmesini istemiyorsan boş bırak; listede "Adsız" yazar.</p>
+      <p style="font-size:12.5px;color:var(--mut);margin-bottom:14px" id="gizN">Oyun bitince sonucun, buraya yazdığın adla grup ekranında herkese görünür. Adının görünmesini istemiyorsan boş bırak; listede "Adsız" yazar.</p>
     </div>
     <button class="btn gold" id="start" disabled>Başla</button>
     <p class="foot">Kurgusal bir simülasyondur. Şirketler ve haberler gerçek değildir; yatırım tavsiyesi değildir.</p>
@@ -155,7 +159,7 @@ svg{width:100%;height:auto;display:block}
   <div class="card" id="posB"></div>
   <div class="card why" id="why"><b style="font-size:14px" data-siz="Bu kararda en çok neye baktınız?">Bu kararda en çok neye baktın?</b> <span style="color:var(--mut);font-size:12px">(isteğe bağlı)</span>
     <div class="opts"><button data-w="veri">Şirket haberi ya da bilgisi</button><button data-w="eko">Ekonomi verisi</button><button data-w="fiyat">Fiyat hareketi</button><button data-w="cogun">Çoğunluk</button><button data-w="his">His, sezgi</button><button data-w="plan">Planım</button></div></div>
-  <div class="plan"><div><span>Nakit</span><b id="cashv"></b></div><div><span>Toplam planlanan alım</span><b id="planv"></b></div><div><span>Alımdan sonra kalan nakit</span><b id="kalanv"></b></div></div>
+  <div class="plan"><div><span>Nakit</span><b id="cashv"></b></div><div id="gelirS" class="hide"><span>Bu turdaki satıştan gelecek</span><b id="gelirv"></b></div><div><span>Toplam planlanan alım</span><b id="planv"></b></div><div><span>İşlemlerden sonra kalan nakit</span><b id="kalanv"></b></div></div>
   <button class="btn" id="confirm">Kararları onayla</button>
 </section>
 
@@ -166,6 +170,7 @@ svg{width:100%;height:auto;display:block}
     <h1 id="rtitle" style="font-size:24px">Sonuç</h1>
     <div class="cmp" id="cmp"></div>
     <p class="foot" style="text-align:left;margin-top:8px" id="cmpnote"></p>
+    <div class="gon hide" id="gonderim" role="status"><span></span><button type="button">Şimdi yeniden dene</button></div>
   </div>
   <div class="card">
     <h2 data-siz="Oyundaki davranışınıza göre profiliniz">Oyundaki davranışına göre profilin</h2>
@@ -244,21 +249,63 @@ const gunKodu=()=>'GUN_'+gunDamga();   // kod girilmezse: o günün oturumu
 /* ===== TELEFONDA KAYIT ===== */
 const DEPO={al(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},
   yaz(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},sil(k){try{localStorage.removeItem(k);}catch(e){}}};
-const K_OYUN='db_oyun',K_GIDEN='db_giden',K_IND='db_ind3',K_OTURUM='db_oturum';
-function kaydet(){if(!S.id)return;const s=Object.assign({},S);delete s.tmr;DEPO.yaz(K_OYUN,{v:2,R,TEAM,t:Date.now(),s});}
-/* Her oyun bir kez gönderilir: oyun kimliği, gönderimden önce telefona yazılır. İnternet yoksa bağlantı gelince denenir. */
+const K_OYUN='db_oyun',K_IND='db_ind4',K_OTURUM='db_oturum',K_BEKLE='db_bekle',K_ULASTI='db_ulasti';
+/* Oyun sürümü: senaryo ya da kural değişince artırılır. Yarım kalan eski oyun açılmaz; pano farklı sürümleri ortalamaya katmaz. */
+const SURUM=3;
+function kaydet(){if(!S.id)return;const s=Object.assign({},S);delete s.tmr;DEPO.yaz(K_OYUN,{v:SURUM,R,TEAM,t:Date.now(),s});}
+/* ===== SONUÇ GÖNDERİMİ =====
+   Sonuç önce telefona yazılır ve E-Tablo'da görülene kadar orada bekler. Her denemeden sonra tablo okunur; oyun kimliği tabloda yoksa
+   yeniden denenir, varsa bir daha gönderilmez. Kimlik ve sürüm "cerceve" alanında gider: K|3|kimlik (tablonun sütunları değişmez). */
+const etiket=(c,id)=>c+'|'+SURUM+'|'+id,bellekB={},bellekU=new Set();
+const ulasti=id=>bellekU.has(id)||(DEPO.al(K_ULASTI)||[]).includes(id);
+function kuyruk(){const o=Object.assign({},DEPO.al(K_BEKLE),bellekB);Object.keys(o).forEach(id=>{if(ulasti(id))delete o[id];});return o;}
+function kuyrukYaz(id,x){const o=DEPO.al(K_BEKLE)||{};if(x){o[id]=x;bellekB[id]=x;}else{delete o[id];delete bellekB[id];}DEPO.yaz(K_BEKLE,o);}
+const zamanli=(u,o,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,Object.assign({signal:c.signal},o)).finally(()=>clearTimeout(t));};
+async function tabloOku(oturum){   // satırlar; okunamazsa null
+  try{const r=await zamanli(SHEET_URL+'?ozet=1&oturum='+encodeURIComponent(oturum)+'&t='+Date.now(),{cache:'no-store'},20000),j=await r.json();return Array.isArray(j.satirlar)?j.satirlar:null;}catch(e){return null;}}
+async function tablodaMi(id,x){const l=await tabloOku(x.veri.oturum);return l&&l.some(r=>String(r.cerceve)===x.veri.cerceve);}
+const bosa={};let mesgul=false,sonraki=null,deneme=0;
+async function biriniGonder(id){
+  const x=kuyruk()[id];if(!x)return;
+  const tamam=()=>{const l=DEPO.al(K_ULASTI)||[];bellekU.add(id);if(!l.includes(id))DEPO.yaz(K_ULASTI,l.concat(id).slice(-50));kuyrukYaz(id,null);durumYaz();};
+  if(x.n){const v=await tablodaMi(id,x);if(v)return tamam();if(v===null)return;}   // önceki deneme ulaşmış olabilir; tablo okunamıyorsa bekle
+  if(bosa[id]>=4)return;                                                           // tablo okunuyor ama kayıt düşmüyor: üst üste gönderme
+  x.n=(x.n||0)+1;kuyrukYaz(id,x);
+  let gitti=true;try{await zamanli(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(x.veri)},25000);}catch(e){gitti=false;}
+  const v=await tablodaMi(id,x);if(v)return tamam();if(gitti&&v===false)bosa[id]=(bosa[id]||0)+1;
+}
+async function gonder(){
+  clearTimeout(sonraki);if(mesgul||!SHEET_URL||!Object.keys(kuyruk()).length)return durumYaz();
+  mesgul=true;durumYaz();const bakildi=new Set();
+  const is=async()=>{if(navigator.onLine===false)return;let id;while((id=Object.keys(kuyruk()).find(k=>!bakildi.has(k)))){bakildi.add(id);await biriniGonder(id);}};
+  // İki sekme aynı anda göndermez; öteki sekme bir dakikada bırakmazsa beklenmez (pano aynı kimliği bir kez sayar)
+  try{if(navigator.locks){const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);await navigator.locks.request('db_gonder',{signal:c.signal},()=>{clearTimeout(t);return is();});}else await is();}catch(e){if(e&&e.name==='AbortError')await is().catch(()=>{});}
+  mesgul=false;
+  if(navigator.onLine!==false&&Object.keys(kuyruk()).some(k=>!bakildi.has(k)))return gonder();   // bu sırada biten oyun beklemesin
+  if(Object.keys(kuyruk()).length)sonraki=setTimeout(gonder,Math.min(60,3*2**deneme++)*1000);else deneme=0;
+  durumYaz();
+}
+function hemenDene(){deneme=0;Object.keys(bosa).forEach(k=>delete bosa[k]);gonder();}
 function sendResult(d){
   if(!SHEET_URL)return;
-  if(navigator.onLine===false){window.addEventListener('online',()=>sendResult(d),{once:true});return;}
-  const g=DEPO.al(K_GIDEN)||[];
-  if(S.sent===d.id||g.includes(d.id))return;
-  if(S.id===d.id){S.sent=d.id;kaydet();}
-  DEPO.yaz(K_GIDEN,g.concat(d.id).slice(-50));
-  const {id,...veri}=d;
-  try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(veri)}).catch(()=>{});}catch(e){}
+  const {id,...veri}=d;veri.cerceve=etiket(d.cerceve,id);
+  if(!ulasti(id)&&!kuyruk()[id])kuyrukYaz(id,{n:0,veri});
+  deneme=0;gonder();
 }
+function durumYaz(){
+  const n=Object.keys(kuyruk()).length,el=$('gonderim'),gi=$('bekleyen');
+  if(S&&S.done&&S.id){const b=!!kuyruk()[S.id],u=ulasti(S.id);
+    el.className='gon '+(u?'tamam':b&&!mesgul?'bekle':'');
+    el.firstElementChild.textContent=u?'Sonuç grup ekranına ulaştı ✓':b&&mesgul?'Sonuç grup ekranına gönderiliyor…':b?'Sonuç henüz grup ekranına ulaşmadı. '+Z('Telefonunda','Telefonda')+' saklanıyor; bağlantı gelince kendiliğinden yeniden denenir.':'';
+    el.classList.toggle('hide',!SHEET_URL||!(u||b));el.lastElementChild.classList.toggle('hide',!b||mesgul);}
+  gi.classList.toggle('hide',!n);
+  if(n)gi.firstElementChild.textContent=mesgul?'Bu telefondaki önceki sonuç gönderiliyor…':'Bu telefonda grup ekranına ulaşmamış '+n+' sonuç var. Bağlantı gelince kendiliğinden gönderilir.';
+}
+window.addEventListener('online',hemenDene);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)hemenDene();});
 const PLINE=['Garanti olsun, dokunmayayım.','Ne çok riskli ne çok durağan — ortası.','Fırsatı görürsem değerlendiririm.','Daha fazla, daha hızlı.'];
-const TL=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
+const TL=n=>(Math.round(n)||0).toLocaleString('tr-TR')+' TL';
+const ISR=n=>(Math.round(n)>0?'+':'')+TL(n);
 const PCT=n=>(n>=0?'+':'')+n.toFixed(1).replace('.',',')+'%';
 const $=id=>document.getElementById(id);
 
@@ -321,33 +368,44 @@ function setLen(n,masa){TEAM=!!masa;const s=SEN[TEAM?'masa':'bireysel'];R=n;MOVE
 function dil(masa=TEAM){document.querySelectorAll('[data-siz]').forEach(e=>{if(!e.dataset.sen)e.dataset.sen=e.innerHTML;e.innerHTML=masa?e.dataset.siz:e.dataset.sen;});}
 setLen(8);
 let S;
-function fresh(){S={id:null,oturum:'',takma:'',done:false,sent:null,pos:[],satis:[],alim:[],amt:{A:0,B:0},whyCur:null,kart:{A:null,B:null},islemler:[],dolan:[],nakit:[],why:[],open:{A:false,B:false},cost:{A:CFG.COST.A,B:CFG.COST.B},prof:null,r:0,A:CFG.START.A,B:CFG.START.B,cash:CFG.START.CASH,hist:[100000],dec:[],expo:[],
+function fresh(){S={id:null,oturum:'',takma:'',done:false,pos:[],satis:[],alim:[],amt:{A:0,B:0},whyCur:null,kart:{A:null,B:null},islemler:[],dolan:[],nakit:[],why:[],open:{A:false,B:false},cost:{A:CFG.COST.A,B:CFG.COST.B},prof:null,r:0,A:CFG.START.A,B:CFG.START.B,cash:CFG.START.CASH,hist:[100000],dec:[],expo:[],
   frame:Math.random()<.5?'K':'Z',q5:null,sel:{A:'tut',B:'tut'},timeouts:0,tmr:null,tleft:0}}
 fresh();
 
 /* ===== GİRİŞ ===== */
 document.querySelectorAll('#prof button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#prof button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  S.prof=+b.dataset.p;$('start').disabled=false;});
+  S.prof=+b.dataset.p;basHazir();});
+const masaMi=()=>document.querySelector('#modeSel .on').dataset.m==='masa';
+/* Masa modunda numara zorunludur */
+function basHazir(){const no=!masaMi()||!!$('masaNo').value;$('start').disabled=S.prof===null||!no;$('masaU').classList.toggle('hide',no||S.prof===null);}
+/* Aynı masa bu oturumda bir oyun bitirdiyse başlamadan önce haber verir; engellemez */
+let bakSira=0;
+async function masaBak(){
+  const no=++bakSira,m=masaMi()?$('masaNo').value:'';$('masaT').classList.add('hide');basHazir();if(!m||!SHEET_URL)return;
+  const l=await tabloOku(kodDuzelt($('ses').value)||gunKodu());if(no!==bakSira||!l)return;
+  if(l.some(r=>r.mod==='masa'&&r.takma==='Masa '+m&&String(r.cerceve).split('|')[1]===String(SURUM))){$('masaT').textContent='Masa '+m+' bu oturumda bir oyun bitirmiş. Masa numaranızı kontrol edin. Yeniden oynarsanız grup ortalamasında ilk oyun sayılır.';$('masaT').classList.remove('hide');}
+}
 function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb&&cb(b);});}
-for(let i=1;i<=30;i++){const o=document.createElement('option');o.value=i;o.textContent='Masa '+i;$('masaNo').appendChild(o);}
+const MASA_SAYISI=10;
+for(let i=1;i<=MASA_SAYISI;i++){const o=document.createElement('option');o.value=i;o.textContent='Masa '+i;$('masaNo').appendChild(o);}
 const GIZ=$('gizN').textContent;
 function girisDil(m=document.querySelector('#modeSel .on').dataset.m==='masa'){
   const n=document.querySelector('#lenSel .on').dataset.n;dil(m);
   $('lead').textContent=m?"100.000 TL'lik sanal bir portföyü masa olarak "+n+' tur boyunca yönetirsiniz. Şirketler ve haberler bireysel oyundakinden farklıdır. Doğru ya da yanlış cevap yoktur.':
     "100.000 TL'lik sanal bir portföyü "+n+' tur boyunca yönetirsin. Her turda bir haber gelir, karar verirsin. Sonunda kendi davranış raporunu görürsün.';}
 girisDil();
-seg('modeSel',b=>{const m=b.dataset.m==='masa';$('masaBox').classList.toggle('hide',!m);$('nickBox').classList.toggle('hide',m);girisDil(m);$('gizN').textContent=m?'Oyun bitince masanızın sonucu, kazancı ya da kaybı, masa numarasıyla grup ekranında herkese görünür.':GIZ;});seg('lenSel',()=>girisDil());
+seg('modeSel',b=>{const m=b.dataset.m==='masa';$('masaBox').classList.toggle('hide',!m);$('nickBox').classList.toggle('hide',m);girisDil(m);$('gizN').textContent=m?'Oyun bitince masanızın sonucu, masa numarasıyla grup ekranında herkese görünür.':GIZ;masaBak();});seg('lenSel',()=>girisDil());
 (function(){if(SHEET_URL)$('sendBox').classList.remove('hide');const q=new URLSearchParams(location.search);
   if(q.get('tur')==='10'){document.querySelector('#lenSel [data-n="10"]').click();}
   if(q.get('mod')==='masa'){document.querySelector('#modeSel [data-m="masa"]').click();}
-  const mn=parseInt(q.get('masa'),10);if(mn>=1&&mn<=30)$('masaNo').value=mn;
+  const mn=parseInt(q.get('masa'),10);if(mn>=1&&mn<=MASA_SAYISI)$('masaNo').value=mn;
   const eski=DEPO.al(K_OTURUM);$('ses').value=kodDuzelt(q.get('oturum'))||(eski&&eski.gun===gunDamga()?eski.kod:'');
-  devamKarti();})();
-$('ses').onblur=()=>{$('ses').value=kodDuzelt($('ses').value);};
+  devamKarti();$('gonderim').lastElementChild.onclick=hemenDene;masaBak();gonder();})();
+$('ses').onblur=()=>{$('ses').value=kodDuzelt($('ses').value);masaBak();};
 /* Yarım kalan veya biten son oyun (24 saat saklanır) */
 function devamKarti(){
-  const o=DEPO.al(K_OYUN),ok=o&&o.v===2&&o.s&&Date.now()-o.t<864e5&&(o.s.done||o.s.r<o.R);
+  const o=DEPO.al(K_OYUN),ok=o&&o.v===SURUM&&o.s&&Date.now()-o.t<864e5&&(o.s.done||o.s.r<o.R);
   $('resume').classList.toggle('hide',!ok);if(!ok)return;
   const son=o.s.done,v=o.s.A+o.s.B+o.s.cash;
   $('rsT').textContent=son?'Son oyunun tamamlandı':'Yarım kalan bir oyunun var';
@@ -355,6 +413,7 @@ function devamKarti(){
   $('rsGo').textContent=son?'Raporu yeniden aç':'Kaldığın yerden devam et';
   $('rsNo').textContent=son?'Kapat, yeni oyuna başla':'Bunu sil, yeni oyuna başla';
 }
+$('masaNo').onchange=masaBak;
 $('rsNo').onclick=()=>{DEPO.sil(K_OYUN);devamKarti();};
 $('rsGo').onclick=()=>{
   const o=DEPO.al(K_OYUN);if(!o)return devamKarti();
@@ -364,18 +423,18 @@ $('rsGo').onclick=()=>{
 };
 window.addEventListener('pagehide',()=>{if(S.id&&!S.done)kaydet();});
 $('start').onclick=()=>{
+  const masa=masaMi();if(masa&&!$('masaNo').value)return basHazir();
   S.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
   const kod=kodDuzelt($('ses').value);S.oturum=kod||gunKodu();if(kod)DEPO.yaz(K_OTURUM,{kod,gun:gunDamga()});else DEPO.sil(K_OTURUM);
-  const masa=document.querySelector('#modeSel .on').dataset.m==='masa';
-  S.takma=masa?($('masaNo').value?'Masa '+$('masaNo').value:''):($('nick').value||'').trim();
+  S.takma=masa?'Masa '+$('masaNo').value:($('nick').value||'').trim();
   setLen(+document.querySelector('#lenSel .on').dataset.n,masa);
-  // Çerçeve: tek numaralı masalar birinci, çift numaralı masalar ikinci cümleyi görür; numarasız masa ve bireysel oyunda rastgele
-  if(masa&&$('masaNo').value)S.frame=+$('masaNo').value%2?'K':'Z';
+  // Çerçeve: tek numaralı masalar birinci, çift numaralı masalar ikinci cümleyi görür; bireysel oyunda rastgele
+  if(masa)S.frame=+$('masaNo').value%2?'K':'Z';
   show('s-round');$('top').classList.remove('hide');beginRound();};
 
 function show(id){['s-intro','s-round','s-report'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0);}
 const total=()=>S.A+S.B+S.cash;
-const defAmt=()=>Math.max(Math.min(500,Math.floor(S.cash)),Math.round(S.cash*CFG.ADD_RATIO/500)*500);
+const defAmt=()=>Math.max(Math.min(500,Math.floor(eldeki())),Math.round(eldeki()*CFG.ADD_RATIO/500)*500);
 
 /* ===== TUR ===== */
 function beginRound(){
@@ -417,20 +476,23 @@ function render(){
      '<div class="bil"><button class="info" data-i="'+k+'">'+(S.open[k]?'Şirket bilgisini kapat ▴':'Şirket bilgisine bak ▾')+'</button>'+(S.kart[k]!==null?'<span class="ok">Kart açıldı ✓</span>':'')+(S.open[k]?'':'<small>'+inf.f.map((f,i)=>i?f[0].replace(' potansiyeli','').toLocaleLowerCase('tr-TR'):f[0]).join(', ')+'</small>')+'</div>'+
      (S.open[k]?'<div class="facts">'+inf.f.map(f=>'<div><span>'+f[0]+'</span><b>'+f[1]+'</b></div>').join('')+'</div><div class="sabit">Bu bilgi oyun boyunca değişmez. Yeni gelişmeler "Şirket haberi" satırındadır.</div>':'')+
      '<div class="seg" data-k="'+k+'">'+
-       btn(k,'tut','Tut',false)+btn(k,'yari','Yarısını sat',dis)+btn(k,'sat','Hepsini sat',dis)+btn(k,'ekle','Ekle',S.cash<1)+'</div>'+(S.sel[k]==='ekle'?amtRow(k):'');
+       btn(k,'tut','Tut',false)+btn(k,'yari','Yarısını sat',dis)+btn(k,'sat','Hepsini sat',dis)+btn(k,'ekle','Ekle',S.sel[k]!=='ekle'&&S.cash+gelir(k==='A'?'B':'A')<1)+'</div>'+(S.sel[k]==='ekle'?amtRow(k):'');
   });
   planYaz();kaydet();
   document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
     const k=b.parentNode.dataset.k,yeni=b.dataset.a==='ekle'&&S.sel[k]!=='ekle';
-    S.sel[k]=b.dataset.a;if(yeni)S.amt[k]=Math.min(defAmt(),availCash(k));render();});
+    S.sel[k]=b.dataset.a;if(yeni)S.amt[k]=Math.min(defAmt(),availCash(k));
+    const o=k==='A'?'B':'A';if(S.sel[o]==='ekle')S.amt[o]=Math.min(S.amt[o],availCash(o));render();});   // satıştan vazgeçilirse diğer hissenin alımı eldeki nakde iner
   document.querySelectorAll('.info').forEach(b=>b.onclick=()=>{const k=b.dataset.i;S.open[k]=!S.open[k];if(S.kart[k]===null)S.kart[k]=S.r;render();});
   ['A','B'].forEach(k=>{const r=$('ar'+k);if(r)r.onchange=()=>{S.amt[k]=+r.value;render();};if(r)r.oninput=()=>{S.amt[k]=+r.value;$('av'+k).textContent=TL(S.amt[k]);planYaz();};});
   document.querySelectorAll('.qk button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,mx=availCash(k);S.amt[k]=Math.max(Math.min(500,mx),Math.round(mx*(+b.dataset.f)/500)*500);if(b.dataset.f==='1')S.amt[k]=mx;render();});
 }
-/* Planlanan alım: ekrandaki tutar aynen uygulanır; bir hissenin tutarı diğerini değiştirmez, yalnızca kalan nakitle sınırlar. */
+/* Planlanan alım: ekrandaki tutar aynen uygulanır; bir hissenin tutarı diğerini değiştirmez, yalnızca kalan nakitle sınırlar.
+   Satışlar alımlardan önce uygulanır; aynı turda satılması seçilen hissenin bedeli alımda kullanılabilir. */
+const gelir=k=>S.sel[k]==='sat'?S[k]:S.sel[k]==='yari'?S[k]*.5:0,eldeki=()=>S.cash+gelir('A')+gelir('B');
 const plan=k=>S.sel[k]==='ekle'?S.amt[k]:0;
-function availCash(k){return Math.max(0,Math.floor(S.cash)-plan(k==='A'?'B':'A'));}
-function planYaz(){const t=plan('A')+plan('B');$('cashv').textContent=TL(S.cash);$('planv').textContent=TL(t);$('kalanv').textContent=TL(Math.max(0,S.cash-t));}
+function availCash(k){return Math.max(0,Math.floor(eldeki())-plan(k==='A'?'B':'A'));}
+function planYaz(){const t=plan('A')+plan('B');$('cashv').textContent=TL(S.cash);$('planv').textContent=TL(t);$('gelirv').textContent=TL(eldeki()-S.cash);$('gelirS').classList.toggle('hide',eldeki()-S.cash<1);$('kalanv').textContent=TL(Math.max(0,eldeki()-t));}
 function amtRow(k){const mx=availCash(k),a=S.amt[k];
   return '<div class="amt">Eklenecek tutar: <b id="av'+k+'">'+TL(a)+'</b><input type="range" id="ar'+k+'" min="0" max="'+mx+'" step="500" value="'+a+'"'+(mx<1?' disabled':'')+'>'+
    '<div style="font-size:12px;color:var(--mut);margin-top:4px">'+(TEAM?'Bu hisse için kullanabileceğiniz nakit':'Bu hisse için kullanabileceğin nakit')+': <b>'+TL(mx)+'</b></div>'+
@@ -497,7 +559,7 @@ const WL={veri:'Şirket haberi ya da bilgisi',eko:'Ekonomi verisi',fiyat:'Fiyat 
 const DAYANAK={veri:1,eko:1,plan:1};
 const liste=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ve '+a[a.length-1];
 const turlar=a=>'Tur '+liste(a.map(i=>i+1));
-const YUZ=(n,d)=>d?'%'+Math.round(n/d*100):'yok';
+const YUZ=(n,d)=>d?'%'+Math.round(n/d*100):'Değerlendirilemedi';
 /* Sayıya gelen ek: 4'ünden, 6'sından, 10'undan */
 const NDEN=n=>n+"'"+(n%10?['','inden','sinden','ünden','ünden','inden','sından','sinden','inden','undan'][n%10]:n===10?'undan':'sinden');
 /* Verilen turlarda seçilen gerekçeler: dayanakli (bilgi, veri, plan), tepkisel (fiyat, çoğunluk, his), yok (seçilmedi) */
@@ -545,18 +607,24 @@ function report(yeniden){
   const sakin=S.satis.filter(x=>calm.includes(x.r)),karS=sakin.filter(x=>x.durum>0),zarS=sakin.filter(x=>x.durum<0);
   const nK=karS.length,nZ=zarS.length;
   const zararTasidi=calm.some(i=>['A','B'].some(k=>S.pos[i][k]===-1&&!isSell(S.dec[i][k])));
+  const kazananTasidi=calm.some(i=>['A','B'].some(k=>S.pos[i][k]===1&&!isSell(S.dec[i][k])));
   const satT=dusus.filter(i=>isSell(S.dec[i].A)||isSell(S.dec[i].B)),alT=UPR.filter(i=>S.dec[i].A==='ekle'||S.dec[i].B==='ekle');
   const panic=dusus.reduce((n,i)=>n+(isSell(S.dec[i].A)?1:0)+(isSell(S.dec[i].B)?1:0),0);
   const fomo=UPR.reduce((n,i)=>n+(S.dec[i].A==='ekle'?1:0)+(S.dec[i].B==='ekle'?1:0),0);
   const suruT=akis.filter(i=>NEWS[i].crowd==='sell'?isSell(S.dec[i].A)||isSell(S.dec[i].B):S.dec[i].A==='ekle'||S.dec[i].B==='ekle'),herd=suruT.length;
   const trades=S.dec.reduce((n,d)=>n+(d.A!=='tut'?1:0)+(d.B!=='tut'?1:0),0);
   // Oranlar: [yapılan, karar noktası]. Düşüşte satışın paydası, düşüş turlarında elde hisse bulunan karar noktalarıdır.
-  const oran={islem:[trades,2*R],dusus:[panic,dusus.reduce((n,i)=>n+(S.pos[i].A!==null?1:0)+(S.pos[i].B!==null?1:0),0)],yuk:[fomo,2*UPR.length],cogun:[herd,akis.length]};
+  const oran={islem:[trades,2*R],dusus:[panic,dusus.reduce((n,i)=>n+(S.pos[i].A!==null?1:0)+(S.pos[i].B!==null?1:0),0)],yuk:[fomo,0],cogun:[herd,0]};
+  // Karar imkânı: düşüşte satmak için hisse, yükselişte almak için nakit gerekir. İmkân olmayan tur yorumlanmaz ve orana girmez
+  const nakitVar=i=>S.nakit[i]>=500,hisseVar=i=>S.pos[i].A!==null||S.pos[i].B!==null,aldi=i=>S.dec[i].A==='ekle'||S.dec[i].B==='ekle';
+  const yok={dusus:dusus.filter(i=>!hisseVar(i)),yuk:UPR.filter(i=>!nakitVar(i)&&!aldi(i)),cogun:akis.filter(i=>NEWS[i].crowd==='sell'?!hisseVar(i):!nakitVar(i)&&!aldi(i))};
+  oran.yuk[1]=UPR.reduce((n,i)=>n+(nakitVar(i)?2:(S.dec[i].A==='ekle'?1:0)+(S.dec[i].B==='ekle'?1:0)),0);oran.cogun[1]=akis.length-yok.cogun.length;
+  const DY='Değerlendirilemedi',KD='Kısmen değerlendirildi';
   const avgExpo=S.expo.reduce((x,y)=>x+y,0)/S.expo.length*100;
   const prof=avgExpo<35?0:avgExpo<60?1:avgExpo<80?2:3;
 
     $('cmp').innerHTML='<div><b>'+TL(fin)+'</b><span>'+Z('Senin sonucun','Masanızın sonucu')+'</span></div><div><b>'+TL(hold)+'</b><span>'+Z('Hiç dokunmasaydın','Hiç dokunmasaydınız')+'</span></div>';
-  $('cmpnote').textContent=(Math.round(diff)===0?'Hiç işlem yapmama senaryosuyla aynı sonuç.':'Bu senaryoda '+Z('kararlarının','kararlarınızın')+' toplamı '+TL(Math.abs(diff))+' fark yarattı '+(diff>0?Z('(lehine).','(lehinize).'):Z('(aleyhine).','(aleyhinize).')))+' Senaryo kurgusaldır; "dokunmamak" her zaman daha iyi sonuç vermez, burada yalnızca karşılaştırma içindir.';
+  $('cmpnote').textContent='Başlangıçtaki 100.000 TL\'ye göre: '+ISR(fin-100000)+'. İşlem yapmama senaryosuna göre fark: '+ISR(diff)+'. Senaryo kurgusaldır; "dokunmamak" her zaman daha iyi sonuç vermez, burada yalnızca karşılaştırma içindir.';
 
   $('spec').innerHTML=PROF.map((p,i)=>'<div class="'+(i===prof?'on':'')+'">'+p+'</div>').join('');
   const said=S.prof;
@@ -574,15 +642,16 @@ function report(yeniden){
   else if(nK>nZ&&!zararTasidi){eb=['b-n','Bilgi'];et=Z('Kârdaki hisseyi sattın; zararda bekleyen bir hissen olmadığı için elde tutma eğilimi değerlendirilemedi.','Kârdaki hisseyi sattınız; zararda bekleyen bir hisseniz olmadığı için elde tutma eğilimi değerlendirilemedi.');}
   else if(nK>nZ&&gK.dayanakli&&!gK.tepkisel&&!gK.yok){eb=['b-y','Gerekçeli'];et=gK.yazi+Z('Kârdakini satıp zarardakini taşıdın; kararını bir bilgiye ya da plana dayandırdığın için bu tek başına elde tutma eğilimi sayılmaz.','Kârdakini satıp zarardakini taşıdınız; kararınızı bir bilgiye ya da plana dayandırdığınız için bu tek başına elde tutma eğilimi sayılmaz.');}
   else if(nK>nZ){eb=['b-r','Dikkat'];et='Kazancı kilitleyip zararı "toparlanır" diye taşıma eğilimine (elde tutma eğilimi) işaret edebilir.';}
+  else if(nZ>nK&&!kazananTasidi){eb=['b-n','Bilgi'];et=Z('Zarardaki satışların daha fazla; ancak düşüş turları dışında kârda bir hisseyi elinde tutmadığın için kazananı taşıdığın söylenemez.','Zarardaki satışlarınız daha fazla; ancak düşüş turları dışında kârda bir hisseyi elinizde tutmadığınız için kazananı taşıdığınız söylenemez.');}
   else if(nZ>nK){eb=['b-y','Ters'];et=Z('Zararı kesip kazananı taşıdın; bu, çoğu kişinin tersini yaptığı bir davranıştır.','Zararı kesip kazananı taşıdınız; bu, çoğu kişinin tersini yaptığı bir davranıştır.');}
-  else{eb=['b-g','Dengeli'];et=Z('İkisine eşit davrandın.','İkisine eşit davrandınız.');}
+  else{eb=['b-g','Dengeli'];et=Z('İkisini eşit sayıda sattın.','İkisini eşit sayıda sattınız.');}
   items.push({h:'Kazananı sat, kaybedeni bekle',b:eb,p:'Düşüş turları dışında, satış anında kârda olan hisseyi <b>'+nK+'</b> kez'+yer(karS)+', zararda olan hisseyi <b>'+nZ+'</b> kez'+yer(zarS)+Z(' sattın. ',' sattınız. ')+et});
   // Batık maliyet
   const t5=NEWS.findIndex(n=>n.q5),d5=S.dec[t5].A,vardi=S.pos[t5].A!==null,said5=S.q5;
   let sc;
   if(TEAM)sc=batikMasa(t5,d5,said5);
   else if(said5!==0&&said5!==1)sc={b:['b-n','Yanıt yok'],t:'Bu soruyu yanıtlamadınız; batık maliyet eğilimi değerlendirilemedi.'};
-  else if(!vardi)sc={b:['b-n','Bilgi'],t:(t5+1)+'. turda elinde A hissesi yoktu; batık maliyet eğilimi değerlendirilemedi.'};
+  else if(!vardi)sc={b:['b-n',DY],t:(t5+1)+'. turda elinde A hissesi yoktu; batık maliyet eğilimi değerlendirilemedi.'};
   else if(said5===0)sc=
     d5==='sat'?{b:['b-g','Tutarlı'],t:'"Almazdım" dedin ve A\'dan çıktın. Bu, geçmiş maliyetin kararına yön vermediğine işaret edebilir.'}:
     d5==='yari'?{b:['b-y','Kısmen'],t:'"Bugün almazdım" dedin; A\'nın yarısını sattın, yarısını taşımaya devam ettin. Kalan yarıyı neden tuttuğunu kendine sor.'}:
@@ -594,23 +663,28 @@ function report(yeniden){
     {b:['b-g','Tutarlı'],t:'"Bugün de alırdım" dedin ve A\'yı '+(d5==='ekle'?'artırdın':'taşıdın')+'. Kararın bugünkü bakışınla tutarlı.'};
   items.push({h:'Batık maliyet',b:sc.b,p:sc.t});
   // Panik
-  const gP=gerekce(satT),dususVar=oran.dusus[1]>0;
+  const gP=gerekce(satT),dususVar=oran.dusus[1]>0,dususK=yok.dusus.length>0;
   items.push({h:'Düşüşte tepki ('+turlar(dusus)+')',
-    b:!dususVar?['b-n','Bilgi']:panic===0?['b-g','Sakin']:gP.tepkisel?(panic>=3?['b-r','Panik eğilimi']:['b-y','Tepki']):gP.yok?['b-y','Belirsiz']:['b-g','Gerekçeli'],
+    b:!dususVar?['b-n',DY]:panic===0?(dususK?['b-n',KD]:['b-g','Sakin']):gP.tepkisel?(panic>=3?['b-r','Panik eğilimi']:['b-y','Tepki']):gP.yok?['b-y','Belirsiz']:['b-g','Gerekçeli'],
     p:!dususVar?Z('Düşüş turlarında elinde hisse yoktu; düşüşte tepkin değerlendirilemedi.','Düşüş turlarında elinizde hisse yoktu; düşüşte tepkiniz değerlendirilemedi.'):
+      panic===0&&dususK?turlar(yok.dusus)+Z(' kararında elinde hisse yoktu; bu tur değerlendirilemedi. Diğer düşüş turunda satış yapmadın.',' kararında elinizde hisse yoktu; bu tur değerlendirilemedi. Diğer düşüş turunda satış yapmadınız.'):
       panic===0?Z('Sert düşüşte hiçbir satış yapmadın. Fiyatı "ceza" değil "bedel" gibi okumuş olabilirsin.','Sert düşüşte hiçbir satış yapmadınız. Fiyatı "ceza" değil "bedel" gibi okumuş olabilirsiniz.'):
       'Düşüş turlarında <b>'+panic+'</b> satış kararı '+Z('verdin. ','verdiniz. ')+gP.yazi+(gP.tepkisel?'Bu davranış panik satışı eğilimine işaret edebilir.':gP.yok?'Gerekçe seçilmediği için kanıt yetersiz: panik satışı eğilimine işaret edebilir, planlı bir karar da olabilir.':Z('Satışını bir bilgiye ya da plana dayandırdın','Satışınızı bir bilgiye ya da plana dayandırdınız')+'; düşüşte satmak tek başına panik demek değildir.')});
   // Sürü
   const gS=gerekce(suruT);
   items.push({h:'Sürüye uyma ('+turlar(akis)+')',
-    b:herd===0?['b-g','Bağımsız']:gS.dayanakli===herd?['b-g','Gerekçeli']:herd>=3||gS.cogun>=2?['b-r','Sürü eğilimi']:herd===2||gS.cogun?['b-y','Kısmen']:['b-y','Tek turda'],
-    p:'"Piyasa akışı" <b>'+akis.length+'</b> turda çoğunluğun yönünü gösterdi. '+(herd===0?Z('Hiçbirinde çoğunlukla aynı yönde işlem yapmadın.','Hiçbirinde çoğunlukla aynı yönde işlem yapmadınız.'):
+    b:herd===0?(yok.cogun.length===akis.length?['b-n',DY]:yok.cogun.length?['b-n',KD]:['b-g','Bağımsız']):gS.dayanakli===herd?['b-g','Gerekçeli']:herd>=3||gS.cogun>=2?['b-r','Sürü eğilimi']:herd===2||gS.cogun?['b-y','Kısmen']:['b-y','Tek turda'],
+    p:'"Piyasa akışı" <b>'+akis.length+'</b> turda çoğunluğun yönünü gösterdi. '+(herd===0?(yok.cogun.length===akis.length?Z('Bu turlarda çoğunlukla aynı yönde işlem yapacak hissen ya da nakdin yoktu.','Bu turlarda çoğunlukla aynı yönde işlem yapacak hisseniz ya da nakdiniz yoktu.'):
+      yok.cogun.length?turlar(yok.cogun)+Z(' kararında çoğunlukla aynı yönde işlem yapacak hissen ya da nakdin yoktu; orası değerlendirilemedi. ',' kararında çoğunlukla aynı yönde işlem yapacak hisseniz ya da nakdiniz yoktu; orası değerlendirilemedi. ')+turlar(akis.filter(i=>!yok.cogun.includes(i)))+Z(' için: çoğunlukla aynı yönde işlem yapmadın.',' için: çoğunlukla aynı yönde işlem yapmadınız.'):
+      Z('Hiçbirinde çoğunlukla aynı yönde işlem yapmadın.','Hiçbirinde çoğunlukla aynı yönde işlem yapmadınız.')):
       '<b>'+herd+'</b> turda ('+turlar(suruT)+') çoğunlukla aynı yönde işlem '+Z('yaptın. ','yaptınız. ')+gS.yazi+(gS.dayanakli===herd?Z('Kararını bir bilgiye ya da plana dayandırdın','Kararınızı bir bilgiye ya da plana dayandırdınız')+'; çoğunlukla aynı yönde olmak tek başına sürüye uymak değildir.':gS.cogun?'Gerekçe olarak çoğunluğu '+Z('seçmen','seçmeniz')+', sürüye uyma eğilimine işaret edebilir.':'Aynı yönde olmak tek başına kanıt değildir; sürüye uyma eğilimine işaret edebilir.'))});
   // FOMO
   const gF=gerekce(alT);
   items.push({h:'Yükselişi kovalama ('+turlar(UPR)+')',
-    b:fomo===0?['b-g','Sakin']:gF.tepkisel?(fomo>=3?['b-r','FOMO eğilimi']:['b-y',Z('Ekledin','Eklediniz')]):gF.yok?['b-y','Belirsiz']:['b-g','Gerekçeli'],
-    p:fomo===0?Z('Yükselişte ek alım yapmadın.','Yükselişte ek alım yapmadınız.'):'Fiyatlar yükselirken <b>'+fomo+'</b> kez ek alım '+Z('yaptın. ','yaptınız. ')+gF.yazi+(gF.tepkisel?'Bu davranış fırsatı kaçırma korkusuna (FOMO) işaret edebilir.':gF.yok?'Gerekçe seçilmediği için kanıt yetersiz: fırsatı kaçırma korkusuna (FOMO) işaret edebilir, planlı bir alım da olabilir.':Z('Alımını bir bilgiye ya da plana dayandırdın','Alımınızı bir bilgiye ya da plana dayandırdınız')+'; yükselişte almak tek başına FOMO demek değildir.')});
+    b:fomo===0?(yok.yuk.length===UPR.length?['b-n',DY]:yok.yuk.length?['b-n',KD]:['b-g','Sakin']):gF.tepkisel?(fomo>=3?['b-r','FOMO eğilimi']:['b-y',Z('Ekledin','Eklediniz')]):gF.yok?['b-y','Belirsiz']:['b-g','Gerekçeli'],
+    p:fomo===0?(yok.yuk.length===UPR.length?Z('Yükseliş turlarında alım yapacak nakdin yoktu.','Yükseliş turlarında alım yapacak nakdiniz yoktu.'):
+      yok.yuk.length?turlar(yok.yuk)+Z(' kararında alım yapacak nakdin yoktu; orası değerlendirilemedi. ',' kararında alım yapacak nakdiniz yoktu; orası değerlendirilemedi. ')+turlar(UPR.filter(i=>!yok.yuk.includes(i)))+Z(' için: ek alım yapmadın.',' için: ek alım yapmadınız.'):
+      Z('Yükselişte ek alım yapmadın.','Yükselişte ek alım yapmadınız.')):'Fiyatlar yükselirken <b>'+fomo+'</b> kez ek alım '+Z('yaptın. ','yaptınız. ')+gF.yazi+(gF.tepkisel?'Bu davranış fırsatı kaçırma korkusuna (FOMO) işaret edebilir.':gF.yok?'Gerekçe seçilmediği için kanıt yetersiz: fırsatı kaçırma korkusuna (FOMO) işaret edebilir, planlı bir alım da olabilir.':Z('Alımını bir bilgiye ya da plana dayandırdın','Alımınızı bir bilgiye ya da plana dayandırdınız')+'; yükselişte almak tek başına FOMO demek değildir.')});
   // İşlem sıklığı
   items.push({h:'İşlem sıklığı',b:trades>=8?['b-r','Çok işlem']:trades>=4?['b-y','Orta']:['b-g','Az işlem'],
     p:(2*R)+' karar noktasının <b>'+trades+'</b> tanesinde alım ya da satış '+Z('yaptın.','yaptınız.')+(trades>=4?' Sık işlem aşırı güvene işaret edebilir; tek başına kanıt değildir.':'')});
@@ -628,11 +702,15 @@ function report(yeniden){
   items.push({h:Z('Kararlarını neye dayandırdın?','Kararlarınızı neye dayandırdınız?'),b:given===0?['b-n','Seçilmedi']:given<3?['b-n','Az gerekçe']:dataN/given>=.6?['b-g','Veriye yakın']:dataN/given>=.35?['b-y','Karışık']:['b-r','His ve çevre'],
     p:wtxt+(given<R?' · <b>'+(R-given)+'</b> turda '+Z('seçmedin','seçmediniz'):'')+'<br>'+(given===0?'':'Veri ve plana dayalı: <b>'+dataN+'</b> / '+given+' tur; fiyat hareketi, çoğunluk ve sezgiye dayalı: <b>'+emoN+'</b>. Sabahki soruyla '+Z('karşılaştır','karşılaştırın')+': "Parasal kararlarımı verilere dayalı veririm."')});
   // Çerçeve
-  const tc=NEWS.findIndex(n=>n.frame),dc=S.dec[tc].A;
-  items.push({h:'Çerçeve etkisi (Tur '+(tc+1)+')',b:['b-n','Eğitmenle '+Z('konuş','konuşun')],
-    p:!TEAM?'Sana şu versiyon gösterildi: <b>'+(S.frame==='K'?'"%70 kazanma olasılığı"':'"%30 kaybetme olasılığı"')+'</b>. İki cümle aynı bilgiyi verir. A\'ya Tur 3\'te <b>'+({tut:'dokunmadın',yari:'yarısını sattın',sat:'hepsini sattın',ekle:'ekleme yaptın'}[dc])+'</b>. Salondaki diğer versiyonu görenlerle karşılaştırın.':
-      'Masanıza şu cümle gösterildi: <b>'+(S.frame==='K'?'"yenileme olasılığı %65"':'"yenilememe olasılığı %35"')+'</b>. İki cümle aynı bilgiyi verir. '+(S.pos[tc].A===null?(tc+1)+'. tura elinizde '+INFO.A.kisa+' olmadan girdiğiniz için bu karşılaştırmaya katılmazsınız.':
-      INFO.A.kisa+' kararınız: <b>'+({tut:'dokunmadınız',yari:'yarısını sattınız',sat:'hepsini sattınız',ekle:'eklediniz'}[dc])+'</b>. Diğer cümleyi gören bir masayla karşılaştırın.')});
+  const tc=NEWS.findIndex(n=>n.frame),dc=S.dec[tc].A,cAd=TEAM?INFO.A.kisa:'A',cVar=S.pos[tc].A!==null,cSure=S.dolan.includes(tc);
+  // Hisse elde olmasa da rapordan sonra almak ya da almamak bir karardır. Yalnızca hiç seçim yapılmadan süre dolduysa karar sayılmaz
+  const cKarar=dc==='ekle'?(cVar?Z('ekleme yaptın','eklediniz'):Z('elinde yokken alım yaptın','elinizde yokken alım yaptınız'))+' ('+TL(S.alim[tc].A)+')':
+    !cVar?Z('elinde yoktu, almadın','elinizde yoktu, almadınız'):{tut:Z('dokunmadın','dokunmadınız'),yari:Z('yarısını sattın','yarısını sattınız'),sat:Z('hepsini sattın','hepsini sattınız')}[dc];
+  const cOlcul=!(cSure&&dc==='tut');
+  items.push({h:'Çerçeve etkisi (Tur '+(tc+1)+')',b:['b-n',cOlcul?'Eğitmenle '+Z('konuş','konuşun'):DY],
+    p:Z('Sana şu cümle gösterildi: ','Masanıza şu cümle gösterildi: ')+'<b>'+(TEAM?(S.frame==='K'?'"yenileme olasılığı %65"':'"yenilememe olasılığı %35"'):(S.frame==='K'?'"%70 kazanma olasılığı"':'"%30 kaybetme olasılığı"'))+'</b>. İki cümle aynı bilgiyi verir. '+
+      (cOlcul?cAd+Z(' kararın: ',' kararınız: ')+'<b>'+cKarar+'</b>.'+(cSure?' Süre dolduğu için ekrandaki seçim uygulandı.':'')+Z(' Salonda diğer cümleyi görenlerle karşılaştırın.',' Diğer cümleyi gören bir masayla karşılaştırın.'):
+      'Seçim yapılmadan süre doldu; bu yüzden karşılaştırmaya katılmaz.')});
   const rank=x=>x.b[0]==='b-r'?0:x.b[0]==='b-y'?1:2;
   const top3=items.filter(x=>x.b[0]!=='b-n').map((x,i)=>({x,i})).sort((p,q)=>rank(p.x)-rank(q.x)||p.i-q.i).slice(0,3).map(o=>o.x);
   $('top3').innerHTML=top3.map(x=>'<div class="h" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>'+x.h+'</span><span class="badge '+x.b[0]+'">'+x.b[1]+'</span></div>').join('');
@@ -657,7 +735,7 @@ function report(yeniden){
   sendResult({id:S.id,oturum:S.oturum,takma:S.takma,mod:TEAM?'masa':'bireysel',tur:R,sonuc:Math.round(fin),dokunmasa:Math.round(hold),fark:Math.round(diff),islem:trades,panik:panic,fomo:fomo,suru:herd,ort_hisse:Math.round(avgExpo),davranis_profil:PROF[prof],beyan_profil:PROF[said],sirket_bilgisi_acma:['A','B'].filter(k=>S.kart[k]!==null).length,veri_gerekce:dataN,gerekce_sayi:given,elde_tutma:eb[1]==='Dikkat'?1:0,cerceve:S.frame});
   show('s-report');
 }
-$('again').onclick=()=>{DEPO.sil(K_OYUN);devamKarti();fresh();girisDil();document.querySelectorAll('#prof button').forEach(x=>x.classList.remove('on'));$('start').disabled=true;show('s-intro');};
+$('again').onclick=()=>{DEPO.sil(K_OYUN);devamKarti();fresh();girisDil();document.querySelectorAll('#prof button').forEach(x=>x.classList.remove('on'));masaBak();durumYaz();show('s-intro');};
 </script>
 </body>
 </html>

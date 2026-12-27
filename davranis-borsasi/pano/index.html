@@ -17,8 +17,8 @@ h1{font-size:28px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:18px}
 .kod{font-size:15px;color:var(--mut);margin-bottom:12px}.kod b{font-size:26px;color:var(--navy);letter-spacing:.04em}.uy{border-left:4px solid var(--gold);padding:8px 12px;background:var(--pale);border-radius:8px;font-size:14px;margin-bottom:12px}.hide{display:none}#beh.two{gap:18px 32px}.grup h3{font-size:15px;margin:0 0 8px;color:var(--navy2)}.grup .r .l{width:min(300px,52%)}
 .k small{display:block;font-size:19px;font-weight:700;line-height:1.35}
 .tk{overflow-x:auto}.tk table{width:100%;border-collapse:collapse;font-size:16px}.tk th,.tk td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.tk th{font-size:13px;color:var(--mut);font-weight:600}
-.tk th:first-child,.tk td:first-child{text-align:left;font-weight:700;white-space:normal;overflow-wrap:anywhere;min-width:110px}.tk th:nth-child(2),.tk td:nth-child(2),.tk th:nth-child(n+6),.tk td:nth-child(n+6){text-align:left}.tk td:nth-child(5){font-weight:700}.tk th:nth-child(6),.tk td:nth-child(6){padding-left:28px}.tk tfoot td{border-top:2px solid var(--line);border-bottom:none;font-weight:700}
-@media(max-width:600px){.tk table{font-size:12.5px}.tk th{font-size:11px}.tk th,.tk td{padding:8px 4px;white-space:normal}.tk th:first-child,.tk td:first-child{min-width:62px}.tk td:nth-child(n+3){white-space:nowrap}.tk th:nth-child(6),.tk td:nth-child(6){padding-left:10px}}
+.tk th:first-child,.tk td:first-child{text-align:left;font-weight:700;white-space:normal;overflow-wrap:anywhere;min-width:110px}.tk th:nth-child(2),.tk td:nth-child(2),.tk th:nth-child(n+6),.tk td:nth-child(n+6){text-align:left}.tk td:nth-child(5){font-weight:700}.tk th:nth-child(5){white-space:normal;min-width:96px}.tk tr.ayri td{color:var(--mut);font-weight:400}.tk tr.ayri td:first-child{font-weight:600}.tk th:nth-child(6),.tk td:nth-child(6){padding-left:28px}.tk tfoot td{border-top:2px solid var(--line);border-bottom:none;font-weight:700}
+@media(max-width:600px){.tk table{font-size:12.5px}.tk th:nth-child(5){min-width:74px}.tk th{font-size:11px}.tk th,.tk td{padding:8px 4px;white-space:normal}.tk th:first-child,.tk td:first-child{min-width:62px}.tk td:nth-child(n+3){white-space:nowrap}.tk th:nth-child(6),.tk td:nth-child(6){padding-left:10px}}
 .pos{color:var(--pos)}.neg{color:var(--neg)}.st{font-size:13px;color:var(--mut);margin-top:10px}
 </style></head><body><div class="w">
 <h1>Davranış Borsası · Grup Panosu</h1><div class="sub" id="sub">Veri bekleniyor…</div>
@@ -30,7 +30,7 @@ h1{font-size:28px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:18px}
 </div>
 <div class="kod" id="kod"></div><div class="uy hide" id="uy"></div>
 <div class="g" id="kpi"></div>
-<div class="c"><h2>Sonuçlar</h2><div class="tk"><table><thead><tr><th>İsim</th><th>Oyun</th><th>Sonuç</th><th>Hiç dokunmasaydı</th><th>Kazanç / kayıp</th><th>Davranışa göre profil</th><th>Kendini tanımladığı profil</th></tr></thead><tbody id="kisi"></tbody><tfoot id="kisiO"></tfoot></table></div></div>
+<div class="c"><h2>Sonuçlar</h2><div class="tk"><table><thead><tr><th>İsim</th><th>Oyun</th><th>Sonuç</th><th>Hiç dokunmasaydı</th><th>İşlem yapmama senaryosuna göre fark</th><th>Davranışa göre profil</th><th>Kendini tanımladığı profil</th></tr></thead><tbody id="kisi"></tbody><tfoot id="kisiO"></tfoot></table></div></div>
 <div class="two"><div class="c"><h2>Davranışa göre profil</h2><div id="pd"></div></div><div class="c"><h2>Kendini tanımladığı profil</h2><div id="pb"></div></div></div>
 <div class="c"><h2>Katılımcıların davranışları</h2><div id="beh"></div></div>
 <div class="st" id="st"></div></div>
@@ -48,11 +48,20 @@ const gunKodu=()=>{const d=new Date();return 'GUN_'+d.getFullYear()+String(d.get
 const kodAdi=k=>/^GUN_\d{8}$/.test(k)?'Kod girilmeyen · '+k.slice(10)+'.'+k.slice(8,10)+'.'+k.slice(4,8):(k||'Kodsuz eski kayıtlar');
 /* Adreste oturum yoksa bugünün kodsuz oturumu açılır; farklı eğitimler kendiliğinden karışmaz. */
 let oturum=q.has('oturum')?(q.get('oturum')===TUM?TUM:kodDuzelt(q.get('oturum'))||gunKodu()):gunKodu(),modF=q.get('mod')||'',turF=q.get('tur')||'',sayim={},sira=0;
-const P=['Muhafazakâr','Dengeli','Atak','Agresif'],TL=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
+const P=['Muhafazakâr','Dengeli','Atak','Agresif'],TL=n=>(Math.round(n)||0).toLocaleString('tr-TR')+' TL';
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 function bars(el,counts,total){document.getElementById(el).innerHTML=P.map((p,i)=>`<div class="r"><div class="l">${p}</div><div class="bar"><i style="width:${total?counts[i]/total*100:0}%"></i></div><div class="n">${counts[i]}</div></div>`).join('');}
-function draw(rows){
-  const n=rows.length;
+/* Oyun, sürümünü ve kimliğini "cerceve" alanında yollar: K|3|kimlik. Aynı kimlik iki kez yazılmışsa bir kez okunur.
+   Önceki sürümün kayıtları ve aynı masanın sonraki oyunları listede kalır, ortalamalara girmez. Bir masanın ilk başladığı oyun sayılır. */
+const SURUM=3,parcala=r=>{const p=String(r.cerceve==null?'':r.cerceve).split('|');return {s:+p[1]||0,id:p[2]||''};};
+function ayikla(l){
+  const gor=new Set(),o=[];l.forEach(r=>{const {s,id}=parcala(r);if(id){if(gor.has(id))return;gor.add(id);}o.push({...r,_s:s,_id:id,_not:s===SURUM?'':'önceki sürüm'});});
+  const ilk={},an=r=>r.mod==='masa'&&!r._not&&/^Masa \d+$/.test(r.takma)?[ad(r),r.takma,r.tur].join('|'):'';
+  o.forEach(r=>{const k=an(r);if(k&&(!ilk[k]||bas(r)<bas(ilk[k])))ilk[k]=r;});
+  o.forEach(r=>{const k=an(r);if(k&&ilk[k]!==r)r._not='tekrar oyun';});return o;}
+const bas=r=>parseInt(r._id.slice(0,8),36)||0;   // kimliğin ilk 8 karakteri oyunun başladığı andır
+function draw(hepsi){
+  const rows=hepsi.filter(r=>!r._not),n=rows.length;
   $('sub').textContent=(oturum===TUM?'Tüm oturumlar':'Oturum: '+kodAdi(oturum))+' · '+(modF?(modF==='masa'?'Masa modu · ':'Bireysel mod · '):'')+(turF?turF+' tur · ':'')+n+' oyun sonucu · her 6 saniyede yenilenir';
   // Bireysel ve masa oyunlarının haberleri ve fiyatları farklıdır; mod ve uzunluk grupları birleştirilmez
   const boy=[['bireysel',8],['bireysel',10],['masa',8],['masa',10]].map(([m,t])=>({ad:(m==='masa'?'Masa':'Bireysel')+' · '+t+' tur',l:rows.filter(r=>(r.mod==='masa'?'masa':'bireysel')===m&&+r.tur===t)})).filter(g=>g.l.length),
@@ -60,13 +69,16 @@ function draw(rows){
   const ort=k=>x=>avg(x.map(r=>+r[k]||0)),farkY=x=>{const f=Math.round(ort('fark')(x));return '<span class="'+(f>0?'pos':f<0?'neg':'')+'" style="color:'+(f>0?'var(--pos)':f<0?'var(--neg)':'inherit')+';font-size:inherit">'+(f>0?'+':'')+TL(f)+'</span>';};
   const uy=[];if(oturum===TUM)uy.push('Farklı eğitimlerin sonuçları birlikte gösteriliyor. Tek eğitim için yukarıdan oturum seçin.');
   if(boy.length>1)uy.push('Oyunların haberleri, fiyatları ve uzunlukları farklıdır; sonuçlar ayrı veriliyor.');
+  const tk=hepsi.filter(r=>r._not==='tekrar oyun').length,es=hepsi.length-n-tk;
+  if(tk)uy.push(tk+' tekrar oyun listede duruyor, ortalamalara girmiyor; her masanın ilk oyunu sayılır.');
+  if(es)uy.push('Önceki sürümle oynanmış '+es+' kayıt listede duruyor, ortalamalara girmiyor.');
   $('uy').textContent=uy.join(' ');$('uy').classList.toggle('hide',!uy.length);
   document.getElementById('kpi').innerHTML=
    `<div class="k"><b>${n}</b><span>Tamamlanan oyun</span></div>`+
    `<div class="k">${parca(x=>TL(ort('sonuc')(x)))}<span>Ortalama sonuç</span></div>`+
-   `<div class="k">${parca(farkY)}<span>Ortalama karar farkı<br>(hiç dokunmasaydın ile)</span></div>`+
+   `<div class="k">${parca(farkY)}<span>Ortalama fark<br>(işlem yapmama senaryosuna göre)</span></div>`+
    `<div class="k">${parca(x=>ort('islem')(x).toFixed(1).replace('.',','))}<span>Ortalama işlem kararı</span></div>`;
-  kisiler(rows,boy,ort);
+  kisiler(hepsi,boy,ort);
   const cd=[0,0,0,0],cb=[0,0,0,0];rows.forEach(r=>{const a=P.indexOf(r.davranis_profil),b=P.indexOf(r.beyan_profil);if(a>=0)cd[a]++;if(b>=0)cb[b]++;});
   bars('pd',cd,n);bars('pb',cb,n);
   const davranis=l=>{const pc=f=>l.length?Math.round(l.filter(f).length/l.length*100):0;
@@ -77,10 +89,10 @@ function draw(rows){
 }
 /* Kişi listesi: son biten oyun üstte. Adı katılımcı yazdığı için hücreler yalnızca düz metin olarak doldurulur. */
 const kim=r=>String(r.takma==null?'':r.takma).trim()||(r.mod==='masa'?'Masa (numarasız)':'Adsız');
-function satir(h,f){const tr=document.createElement('tr');h.forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.appendChild(td);});
+function satir(h,f,ayri){const tr=document.createElement('tr');if(ayri)tr.className='ayri';h.forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.appendChild(td);});
   const v=Math.round(f),k=tr.children[4];k.className=v>0?'pos':v<0?'neg':'';k.textContent=(v>0?'+':'')+TL(v);return tr;}
 function kisiler(rows,boy,ort){
-  $('kisi').replaceChildren(...rows.slice().reverse().map(r=>satir([kim(r)+(oturum===TUM?' · '+kodAdi(ad(r)):''),(r.mod==='masa'?'Masa':'Bireysel')+' · '+r.tur+' tur',TL(+r.sonuc||0),TL(+r.dokunmasa||0),'',r.davranis_profil||'-',r.beyan_profil||'-'],+r.fark||0)));
+  $('kisi').replaceChildren(...[...rows.filter(r=>r._not!=='önceki sürüm').reverse(),...rows.filter(r=>r._not==='önceki sürüm').reverse()].map(r=>satir([kim(r)+(r._not?' · '+r._not:'')+(oturum===TUM?' · '+kodAdi(ad(r)):''),(r.mod==='masa'?'Masa':'Bireysel')+' · '+r.tur+' tur',TL(+r.sonuc||0),TL(+r.dokunmasa||0),'',r.davranis_profil||'-',r.beyan_profil||'-'],+r.fark||0,r._not)));
   $('kisiO').replaceChildren(...boy.map(({ad,l:x})=>satir(['Ortalama',ad+' · '+x.length+' oyun',TL(ort('sonuc')(x)),TL(ort('dokunmasa')(x)),'','',''],ort('fark')(x))));
   if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Bu görünümde henüz biten oyun yok.';tr.appendChild(td);$('kisi').appendChild(tr);}
 }
@@ -92,11 +104,11 @@ function listele(){   // oturum listesi: E-Tablo'da kaydı olanlar, bugün ve se
   $('kod').innerHTML=/^GUN_|^\*$/.test(oturum)||!oturum?'Katılımcılar kod girmezse sonuçlar günün oturumuna yazılır. Ayrı bir eğitim için yukarıdan oturum kodu açın.':'Katılımcıların gireceği oturum kodu: <b></b>';
   const b=$('kod').querySelector('b');if(b)b.textContent=oturum;
 }
-async function say(){try{const s={};(await al('')).forEach(r=>{s[ad(r)]=(s[ad(r)]||0)+1;});sayim=s;listele();}catch(e){}}
+async function say(){try{const s={};ayikla(await al('')).forEach(r=>{s[ad(r)]=(s[ad(r)]||0)+1;});sayim=s;listele();}catch(e){}}
 async function yukle(){
   if(!api){$('sub').textContent='Adres tanımlı değil. Sayfa adresinin sonuna ?api=APPS_SCRIPT_ADRESI ekle.';return;}
   const no=++sira,o=oturum;
-  try{const d=(await al(o===TUM?'':o)).filter(r=>(o===TUM||ad(r)===o)&&(!modF||r.mod===modF)&&(!turF||String(r.tur)===turF));
+  try{const d=ayikla(await al(o===TUM?'':o)).filter(r=>(o===TUM||ad(r)===o)&&(!modF||r.mod===modF)&&(!turF||String(r.tur)===turF));
     if(no!==sira)return;   // bu arada filtre değişti
     draw(d);$('st').textContent='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR');}
   catch(e){if(no===sira)$('st').textContent='Veri alınamadı, yeniden denenecek.';}
