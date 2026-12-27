@@ -17,8 +17,8 @@ h1{font-size:28px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:18px}
 .kod{font-size:15px;color:var(--mut);margin-bottom:12px}.kod b{font-size:26px;color:var(--navy);letter-spacing:.04em}.uy{border-left:4px solid var(--gold);padding:8px 12px;background:var(--pale);border-radius:8px;font-size:14px;margin-bottom:12px}.hide{display:none}
 .k small{display:block;font-size:19px;font-weight:700;line-height:1.35}
 .tk{overflow-x:auto}.tk table{width:100%;border-collapse:collapse;font-size:16px}.tk th,.tk td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.tk th{font-size:13px;color:var(--mut);font-weight:600}
-.tk th:first-child,.tk td:first-child{text-align:left;font-weight:700;white-space:normal;overflow-wrap:anywhere;min-width:110px}.tk th:nth-child(2),.tk td:nth-child(2){text-align:left}.tk td:last-child{font-weight:700}.tk tfoot td{border-top:2px solid var(--line);border-bottom:none;font-weight:700}
-@media(max-width:600px){.tk table{font-size:12.5px}.tk th{font-size:11px}.tk th,.tk td{padding:8px 4px;white-space:normal}.tk th:first-child,.tk td:first-child{min-width:62px}.tk td:nth-child(n+3){white-space:nowrap}}
+.tk th:first-child,.tk td:first-child{text-align:left;font-weight:700;white-space:normal;overflow-wrap:anywhere;min-width:110px}.tk th:nth-child(2),.tk td:nth-child(2),.tk th:nth-child(n+6),.tk td:nth-child(n+6){text-align:left}.tk td:nth-child(5){font-weight:700}.tk th:nth-child(6),.tk td:nth-child(6){padding-left:28px}.tk tfoot td{border-top:2px solid var(--line);border-bottom:none;font-weight:700}
+@media(max-width:600px){.tk table{font-size:12.5px}.tk th{font-size:11px}.tk th,.tk td{padding:8px 4px;white-space:normal}.tk th:first-child,.tk td:first-child{min-width:62px}.tk td:nth-child(n+3){white-space:nowrap}.tk th:nth-child(6),.tk td:nth-child(6){padding-left:10px}}
 .pos{color:var(--pos)}.neg{color:var(--neg)}.st{font-size:13px;color:var(--mut);margin-top:10px}
 </style></head><body><div class="w">
 <h1>Davranış Borsası · Grup Panosu</h1><div class="sub" id="sub">Veri bekleniyor…</div>
@@ -30,7 +30,7 @@ h1{font-size:28px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:18px}
 </div>
 <div class="kod" id="kod"></div><div class="uy hide" id="uy"></div>
 <div class="g" id="kpi"></div>
-<div class="c"><h2>Kişi kişi sonuçlar</h2><div class="tk"><table><thead><tr><th>Kim</th><th>Oyun</th><th>Sonuç</th><th>Hiç dokunmasaydı</th><th>Kazanç / kayıp</th></tr></thead><tbody id="kisi"></tbody><tfoot id="kisiO"></tfoot></table></div></div>
+<div class="c"><h2>Sonuçlar</h2><div class="tk"><table><thead><tr><th>İsim</th><th>Oyun</th><th>Sonuç</th><th>Hiç dokunmasaydı</th><th>Kazanç / kayıp</th><th>Davranışa göre profil</th><th>Kendini tanımladığı profil</th></tr></thead><tbody id="kisi"></tbody><tfoot id="kisiO"></tfoot></table></div></div>
 <div class="two"><div class="c"><h2>Davranışa göre profil</h2><div id="pd"></div></div><div class="c"><h2>Kendini tanımladığı profil</h2><div id="pb"></div></div></div>
 <div class="c"><h2>Grup davranışları</h2><div id="beh"></div></div>
 <div class="st" id="st"></div></div>
@@ -75,11 +75,11 @@ function draw(rows){
 /* Kişi listesi: son biten oyun üstte. Adı katılımcı yazdığı için hücreler yalnızca düz metin olarak doldurulur. */
 const kim=r=>String(r.takma==null?'':r.takma).trim()||(r.mod==='masa'?'Masa (numarasız)':'Adsız');
 function satir(h,f){const tr=document.createElement('tr');h.forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.appendChild(td);});
-  const v=Math.round(f);tr.lastChild.className=v>0?'pos':v<0?'neg':'';tr.lastChild.textContent=(v>0?'+':'')+TL(v);return tr;}
+  const v=Math.round(f),k=tr.children[4];k.className=v>0?'pos':v<0?'neg':'';k.textContent=(v>0?'+':'')+TL(v);return tr;}
 function kisiler(rows,boy,ort){
-  $('kisi').replaceChildren(...rows.slice().reverse().map(r=>satir([kim(r)+(oturum===TUM?' · '+kodAdi(ad(r)):''),(r.mod==='masa'?'Masa':'Bireysel')+' · '+r.tur+' tur',TL(+r.sonuc||0),TL(+r.dokunmasa||0),''],+r.fark||0)));
-  $('kisiO').replaceChildren(...boy.map(t=>{const x=rows.filter(r=>+r.tur===t);return satir(['Ortalama',t+' tur · '+x.length+' oyun',TL(ort('sonuc')(x)),TL(ort('dokunmasa')(x)),''],ort('fark')(x));}));
-  if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Bu görünümde henüz biten oyun yok.';tr.appendChild(td);$('kisi').appendChild(tr);}
+  $('kisi').replaceChildren(...rows.slice().reverse().map(r=>satir([kim(r)+(oturum===TUM?' · '+kodAdi(ad(r)):''),(r.mod==='masa'?'Masa':'Bireysel')+' · '+r.tur+' tur',TL(+r.sonuc||0),TL(+r.dokunmasa||0),'',r.davranis_profil||'-',r.beyan_profil||'-'],+r.fark||0)));
+  $('kisiO').replaceChildren(...boy.map(t=>{const x=rows.filter(r=>+r.tur===t);return satir(['Ortalama',t+' tur · '+x.length+' oyun',TL(ort('sonuc')(x)),TL(ort('dokunmasa')(x)),'','',''],ort('fark')(x));}));
+  if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Bu görünümde henüz biten oyun yok.';tr.appendChild(td);$('kisi').appendChild(tr);}
 }
 const al=async o=>{const u=api+(api.includes('?')?'&':'?')+'ozet=1'+(o?'&oturum='+encodeURIComponent(o):'');return (await (await fetch(u)).json()).satirlar||[];};
 const ad=r=>String(r.oturum==null?'':r.oturum);
