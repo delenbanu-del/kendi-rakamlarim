@@ -128,10 +128,10 @@ svg{width:100%;height:auto;display:block}
         <select id="masaNo" class="fld"><option value="">Masanı seç</option></select>
       </div>
       <div id="nickBox">
-        <p style="font-size:14.5px;margin-bottom:4px"><b>Takma ad</b> <span style="color:var(--mut);font-weight:400">(isteğe bağlı)</span></p>
-        <input id="nick" class="fld" maxlength="20" placeholder="örn. Mavi">
+        <p style="font-size:14.5px;margin-bottom:4px"><b>Adın veya takma adın</b> <span style="color:var(--mut);font-weight:400">(isteğe bağlı)</span></p>
+        <input id="nick" class="fld" maxlength="20" placeholder="örn. Ayşe">
       </div>
-      <p style="font-size:12.5px;color:var(--mut);margin-bottom:14px">Oyun bitince sonucun, eğitmenin grup görünümü için isimsiz olarak gönderilir. Gerçek adın istenmez.</p>
+      <p style="font-size:12.5px;color:var(--mut);margin-bottom:14px" id="gizN">Oyun bitince sonucun, kazancın ya da kaybın, buraya yazdığın adla grup ekranında herkese görünür. Adının görünmesini istemiyorsan boş bırak; listede "Adsız" yazar.</p>
     </div>
     <button class="btn gold" id="start" disabled>Başla</button>
     <p class="foot">Kurgusal bir simülasyondur. Şirketler ve haberler gerçek değildir; yatırım tavsiyesi değildir.</p>
@@ -271,7 +271,8 @@ document.querySelectorAll('#prof button').forEach(b=>b.onclick=()=>{
   S.prof=+b.dataset.p;$('start').disabled=false;});
 function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb&&cb(b);});}
 for(let i=1;i<=30;i++){const o=document.createElement('option');o.value=i;o.textContent='Masa '+i;$('masaNo').appendChild(o);}
-seg('modeSel',b=>{const m=b.dataset.m==='masa';$('masaBox').classList.toggle('hide',!m);$('nickBox').classList.toggle('hide',m);});seg('lenSel',b=>{$('ln').textContent=b.dataset.n;});
+const GIZ=$('gizN').textContent;
+seg('modeSel',b=>{const m=b.dataset.m==='masa';$('masaBox').classList.toggle('hide',!m);$('nickBox').classList.toggle('hide',m);$('gizN').textContent=m?'Oyun bitince masanızın sonucu, kazancı ya da kaybı, masa numarasıyla grup ekranında herkese görünür.':GIZ;});seg('lenSel',b=>{$('ln').textContent=b.dataset.n;});
 (function(){if(SHEET_URL)$('sendBox').classList.remove('hide');const q=new URLSearchParams(location.search);
   if(q.get('tur')==='10'){document.querySelector('#lenSel [data-n="10"]').click();}
   if(q.get('mod')==='masa'){document.querySelector('#modeSel [data-m="masa"]').click();}
