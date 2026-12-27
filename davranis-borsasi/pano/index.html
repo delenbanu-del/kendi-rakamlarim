@@ -12,9 +12,20 @@ h1{font-size:28px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:18px}
 .c{background:var(--pale);border-radius:14px;padding:16px;margin-bottom:12px}.c h2{font-size:17px;margin:0 0 10px}
 .r{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:15px}.r .l{width:130px}.r .bar{flex:1;background:var(--line);border-radius:6px;height:18px;overflow:hidden}.r .bar i{display:block;height:100%;background:var(--navy2)}.r .n{width:70px;text-align:right}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.flt{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}.flt label{font-size:13px;color:var(--mut);display:block}
+.flt select,.flt input,.flt button{font:inherit;font-size:15px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--navy);margin-top:3px;max-width:100%}.flt button{font-weight:700;cursor:pointer}
+.kod{font-size:15px;color:var(--mut);margin-bottom:12px}.kod b{font-size:26px;color:var(--navy);letter-spacing:.04em}.uy{border-left:4px solid var(--gold);padding:8px 12px;background:var(--pale);border-radius:8px;font-size:14px;margin-bottom:12px}.hide{display:none}
+.k small{display:block;font-size:19px;font-weight:700;line-height:1.35}
 .pos{color:var(--pos)}.neg{color:var(--neg)}.st{font-size:13px;color:var(--mut);margin-top:10px}
 </style></head><body><div class="w">
 <h1>Davranış Borsası · Grup Panosu</h1><div class="sub" id="sub">Veri bekleniyor…</div>
+<div class="flt">
+<label>Eğitim oturumu<br><select id="fO"></select></label>
+<label>Yeni oturum kodu<br><input id="yO" maxlength="24" placeholder="örn. BANKA_OCAK" autocomplete="off"></label><button id="yB">Oturumu aç</button>
+<label>Oyun modu<br><select id="fM"><option value="">Bireysel ve masa</option><option value="bireysel">Bireysel</option><option value="masa">Masa</option></select></label>
+<label>Oyun uzunluğu<br><select id="fT"><option value="">8 ve 10 tur</option><option value="8">8 tur</option><option value="10">10 tur</option></select></label>
+</div>
+<div class="kod" id="kod"></div><div class="uy hide" id="uy"></div>
 <div class="g" id="kpi"></div>
 <div class="two"><div class="c"><h2>Davranışa göre profil</h2><div id="pd"></div></div><div class="c"><h2>Kendini tanımladığı profil</h2><div id="pb"></div></div></div>
 <div class="c"><h2>Grup davranışları</h2><div id="beh"></div></div>
@@ -22,30 +33,64 @@ h1{font-size:28px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:18px}
 <script>
 // Apps Script web uygulaması adresi (oyundaki SHEET_URL ile aynı). Ya da ?api=... ile verilir.
 const API='https://script.google.com/macros/s/AKfycby5IgnEAI83qT7bRUd7HDWMdAxd8b2fNMSVQ3s6nSbr1hHFt-yr_7MfOaI3auHFwlnd/exec';
-const q=new URLSearchParams(location.search),api=q.get('api')||API,oturum=q.get('oturum')||'';const modF=q.get('mod')||'';
+const q=new URLSearchParams(location.search),api=q.get('api')||API;
+/* Oyundaki kodDuzelt ile aynı kural */
+function kodDuzelt(x){
+  let k=String(x||'').trim().toLocaleUpperCase('tr-TR').replace(/[ÇĞİÖŞÜÂÎÛ]/g,c=>({'Ç':'C','Ğ':'G','İ':'I','Ö':'O','Ş':'S','Ü':'U','Â':'A','Î':'I','Û':'U'}[c]))
+    .replace(/[^A-Z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,24);
+  return k&&/^[0-9]/.test(k)?'OTURUM_'+k:k;}
+const $=id=>document.getElementById(id),TUM='*';
+const gunKodu=()=>{const d=new Date();return 'GUN_'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');};
+const kodAdi=k=>/^GUN_\d{8}$/.test(k)?'Kod girilmeyen · '+k.slice(10)+'.'+k.slice(8,10)+'.'+k.slice(4,8):(k||'Kodsuz eski kayıtlar');
+/* Adreste oturum yoksa bugünün kodsuz oturumu açılır; farklı eğitimler kendiliğinden karışmaz. */
+let oturum=q.has('oturum')?(q.get('oturum')===TUM?TUM:kodDuzelt(q.get('oturum'))||gunKodu()):gunKodu(),modF=q.get('mod')||'',turF=q.get('tur')||'',sayim={},sira=0;
 const P=['Muhafazakâr','Dengeli','Atak','Agresif'],TL=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 function bars(el,counts,total){document.getElementById(el).innerHTML=P.map((p,i)=>`<div class="r"><div class="l">${p}</div><div class="bar"><i style="width:${total?counts[i]/total*100:0}%"></i></div><div class="n">${counts[i]}</div></div>`).join('');}
 function draw(rows){
-  const n=rows.length,num=k=>rows.map(r=>+r[k]||0);
-  document.getElementById('sub').textContent=(oturum?'Oturum: '+oturum+' · ':'')+(modF?(modF==='masa'?'Masa modu · ':'Bireysel mod · '):'')+n+' katılımcı sonucu · her 6 saniyede yenilenir';
-  const fark=avg(num('fark'));
+  const n=rows.length;
+  $('sub').textContent=(oturum===TUM?'Tüm oturumlar':'Oturum: '+kodAdi(oturum))+' · '+(modF?(modF==='masa'?'Masa modu · ':'Bireysel mod · '):'')+(turF?turF+' tur · ':'')+n+' oyun sonucu · her 6 saniyede yenilenir';
+  // 8 ve 10 turluk oyunların ortalamaları birleştirilmez
+  const boy=[...new Set(rows.map(r=>+r.tur))].sort((a,b)=>a-b),parca=f=>!n?'<b>-</b>':boy.length<2?'<b>'+f(rows)+'</b>':boy.map(t=>'<small>'+t+' tur: '+f(rows.filter(r=>+r.tur===t))+'</small>').join('');
+  const ort=k=>x=>avg(x.map(r=>+r[k]||0)),farkY=x=>{const f=Math.round(ort('fark')(x));return '<span class="'+(f>0?'pos':f<0?'neg':'')+'" style="color:'+(f>0?'var(--pos)':f<0?'var(--neg)':'inherit')+';font-size:inherit">'+(f>0?'+':'')+TL(f)+'</span>';};
+  const uy=[];if(oturum===TUM)uy.push('Farklı eğitimlerin sonuçları birlikte gösteriliyor. Tek eğitim için yukarıdan oturum seçin.');
+  if(boy.length>1)uy.push('Bu görünümde 8 ve 10 turluk oyunlar var; ortalamalar ayrı ayrı veriliyor.');
+  $('uy').textContent=uy.join(' ');$('uy').classList.toggle('hide',!uy.length);
   document.getElementById('kpi').innerHTML=
    `<div class="k"><b>${n}</b><span>Tamamlanan oyun</span></div>`+
-   `<div class="k"><b>${n?TL(avg(num('sonuc'))):'-'}</b><span>Ortalama sonuç</span></div>`+
-   `<div class="k"><b class="${fark>=0?'pos':'neg'}">${n?(fark>=0?'+':'')+TL(fark):'-'}</b><span>Ortalama karar farkı<br>(hiç dokunmasaydın ile)</span></div>`+
-   `<div class="k"><b>${n?avg(num('islem')).toFixed(1):'-'}</b><span>Ortalama işlem kararı</span></div>`;
+   `<div class="k">${parca(x=>TL(ort('sonuc')(x)))}<span>Ortalama sonuç</span></div>`+
+   `<div class="k">${parca(farkY)}<span>Ortalama karar farkı<br>(hiç dokunmasaydın ile)</span></div>`+
+   `<div class="k">${parca(x=>ort('islem')(x).toFixed(1).replace('.',','))}<span>Ortalama işlem kararı</span></div>`;
   const cd=[0,0,0,0],cb=[0,0,0,0];rows.forEach(r=>{const a=P.indexOf(r.davranis_profil),b=P.indexOf(r.beyan_profil);if(a>=0)cd[a]++;if(b>=0)cb[b]++;});
   bars('pd',cd,n);bars('pb',cb,n);
   const pc=(f)=>n?Math.round(rows.filter(f).length/n*100):0;
   const items=[['Düşüş turlarında en az bir satış',pc(r=>+r.panik>=1)],['Yükselişte ek alım yapan',pc(r=>+r.fomo>=1)],['Sürüyle aynı yönde 2+ tur',pc(r=>+r.suru>=2)],['Şirket bilgisine hiç bakmayan',pc(r=>+r.sirket_bilgisi_acma===0)],['Kararlarının çoğunu veri/plana dayandıran',pc(r=>+r.gerekce_sayi>0&&+r.veri_gerekce/+r.gerekce_sayi>=.6)],['Kendini söylediği profille davranışı aynı olan',pc(r=>r.davranis_profil===r.beyan_profil)]];
   document.getElementById('beh').innerHTML=items.map(x=>`<div class="r"><div class="l" style="width:300px">${x[0]}</div><div class="bar"><i style="width:${x[1]}%"></i></div><div class="n">%${x[1]}</div></div>`).join('');
 }
-async function yukle(){
-  if(!api){document.getElementById('sub').textContent='Adres tanımlı değil. Sayfa adresinin sonuna ?api=APPS_SCRIPT_ADRESI ekle.';return;}
-  try{const u=api+(api.includes('?')?'&':'?')+'ozet=1'+(oturum?'&oturum='+encodeURIComponent(oturum):'');
-    const d=await (await fetch(u)).json();draw((d.satirlar||[]).filter(r=>!modF||r.mod===modF));document.getElementById('st').textContent='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR');}
-  catch(e){document.getElementById('st').textContent='Veri alınamadı, yeniden denenecek.';}
+const al=async o=>{const u=api+(api.includes('?')?'&':'?')+'ozet=1'+(o?'&oturum='+encodeURIComponent(o):'');return (await (await fetch(u)).json()).satirlar||[];};
+const ad=r=>String(r.oturum==null?'':r.oturum);
+function listele(){   // oturum listesi: E-Tablo'da kaydı olanlar, bugün ve seçili olan
+  const l=[...new Set([oturum,gunKodu(),...Object.keys(sayim).reverse()])].filter(k=>k!==TUM),t=Object.values(sayim).reduce((a,b)=>a+b,0),f=$('fO');
+  f.replaceChildren(...l.map(k=>new Option(kodAdi(k)+' ('+(sayim[k]||0)+')',k)),new Option('Tüm oturumlar ('+t+')',TUM));f.value=oturum;
+  $('kod').innerHTML=/^GUN_|^\*$/.test(oturum)||!oturum?'Katılımcılar kod girmezse sonuçlar günün oturumuna yazılır. Ayrı bir eğitim için yukarıdan oturum kodu açın.':'Katılımcıların gireceği oturum kodu: <b></b>';
+  const b=$('kod').querySelector('b');if(b)b.textContent=oturum;
 }
-yukle();setInterval(yukle,6000);
+async function say(){try{const s={};(await al('')).forEach(r=>{s[ad(r)]=(s[ad(r)]||0)+1;});sayim=s;listele();}catch(e){}}
+async function yukle(){
+  if(!api){$('sub').textContent='Adres tanımlı değil. Sayfa adresinin sonuna ?api=APPS_SCRIPT_ADRESI ekle.';return;}
+  const no=++sira,o=oturum;
+  try{const d=(await al(o===TUM?'':o)).filter(r=>(o===TUM||ad(r)===o)&&(!modF||r.mod===modF)&&(!turF||String(r.tur)===turF));
+    if(no!==sira)return;   // bu arada filtre değişti
+    draw(d);$('st').textContent='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR');}
+  catch(e){if(no===sira)$('st').textContent='Veri alınamadı, yeniden denenecek.';}
+}
+function sec(){   // seçim adrese yazılır; sayfa yenilenince aynı oturum açılır
+  const u=new URL(location.href);[['oturum',oturum],['mod',modF],['tur',turF]].forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));
+  history.replaceState(null,'',u);listele();$('sub').textContent='Veri bekleniyor…';yukle();
+}
+$('fM').value=modF;$('fT').value=turF;
+$('fO').onchange=e=>{oturum=e.target.value;sec();};$('fM').onchange=e=>{modF=e.target.value;sec();};$('fT').onchange=e=>{turF=e.target.value;sec();};
+$('yB').onclick=()=>{const k=kodDuzelt($('yO').value);if(!k){$('yO').focus();return;}oturum=k;$('yO').value='';sec();};
+$('yO').onkeydown=e=>{if(e.key==='Enter')$('yB').click();};
+listele();say();yukle();setInterval(yukle,6000);setInterval(say,60000);
 </script></body></html>
